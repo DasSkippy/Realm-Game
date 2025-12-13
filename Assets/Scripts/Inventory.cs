@@ -1,0 +1,53 @@
+using Unity.VisualScripting;
+using UnityEngine;
+using System.Collections.Generic;
+
+public class Inventory : MonoBehaviour
+{
+    bool empty = true;
+    public List<GameObject> items = new List<GameObject>();
+    public List<GameObject> groundItems = new List<GameObject>();
+    string itemInHand;
+
+    public Transform dropPosition;
+    public float throwStrength;
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            Drop();
+        }
+    }
+
+    public void AddItem(GameObject itemOnGround)
+    {
+        if(empty)
+        {
+            foreach(GameObject item in items)
+            {
+                if(item.name == itemOnGround.name)
+                {
+                    itemInHand = item.name;
+                    empty = false;
+                    item.SetActive(true);
+                    Destroy(itemOnGround);
+                    break;
+                }
+            }
+        }
+    }
+
+    private void Drop()
+    {
+        if(!empty)
+        {
+            GameObject drop = Instantiate(groundItems.Find(item => item.name == itemInHand), dropPosition.position, Quaternion.identity);
+            drop.name = itemInHand;
+            drop.GetComponent<Rigidbody>().AddForce(dropPosition.forward * throwStrength, ForceMode.Impulse);
+            items.Find(item => item.name == itemInHand).SetActive(false);
+            itemInHand = "";
+            empty = true;
+        }
+    }
+}
