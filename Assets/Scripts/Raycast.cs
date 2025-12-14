@@ -19,12 +19,16 @@ public class Raycast : MonoBehaviour
     private void Cast()
     {
         //Debug.DrawLine(transform.position, transform.position + transform.TransformDirection(Vector3.forward) * maxDistance, Color.red, 2f);
-        if(Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxDistance))
+        if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxDistance))
         {
             Debug.Log(hit.collider.name);
-            if(hit.collider.GetComponent<PickupItem>())
+            if (hit.collider.GetComponent<PickupItem>())
             {
                 inventory.AddItem(hit.collider.gameObject);
+            }
+            else if (hit.collider.GetComponent<CrystalAnalyzer>())
+            {
+                hit.collider.GetComponent<CrystalAnalyzer>().Interact();
             }
         }
     }
