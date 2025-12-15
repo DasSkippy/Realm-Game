@@ -29,9 +29,9 @@ public class Raycast : MonoBehaviour
             else if (hit.collider.GetComponent<CrystalAnalyzer>())
             {
                 hit.collider.GetComponent<CrystalAnalyzer>().Interact();
-            } else if (hit.collider.GetComponent<Button>())
+            } else if (hit.collider.GetComponent<ButtonBehavior>())
             {
-                hit.collider.GetComponent<Button>().PressButton();
+                hit.collider.GetComponent<ButtonBehavior>().PressButton();
             }
         }
     }
