@@ -33,7 +33,7 @@ public class PlayerController : NetworkBehaviour
     void Start()
     {
         myController = GetComponent<CharacterController>();
-        myAnimator = myCamera.GetComponentInChildren<Animator>();
+        //myAnimator = myCamera.GetComponentInChildren<Animator>();
         itemAnimator = gameObject.GetComponentInChildren<Animator>();
     }
 
