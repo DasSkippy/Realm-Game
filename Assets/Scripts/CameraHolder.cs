@@ -6,6 +6,6 @@ public class CameraHolder : MonoBehaviour
 
     private void Update()
     {
-        transform.position = myPlayerHead.position;
+        transform.position = transform.parent.Find("Body/Head Position").position;
     }
 }

@@ -14,16 +14,30 @@ public class CameraController : NetworkBehaviour
 
     CameraHolder cameraHolder;
 
+    Camera camera;
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         cameraHolder = FindFirstObjectByType<CameraHolder>();
+        if (IsLocalPlayer)
+        {
+            gameObject.SetActive(true);
+        }
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        if (!IsOwner)
+        {
+            gameObject.GetComponent<Camera>().enabled = false;
+            gameObject.GetComponent<AudioListener>().enabled = false;
+        }
     }
 
     private void Update()
     {
-        if (!IsOwner) return;
 
         if(Input.GetKeyDown(KeyCode.Escape))
         {
@@ -57,4 +71,5 @@ public class CameraController : NetworkBehaviour
             orientation.rotation = Quaternion.Euler(0, yRotation, 0);
         }
     }
+
 }
