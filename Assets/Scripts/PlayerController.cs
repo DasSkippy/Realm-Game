@@ -4,11 +4,14 @@ using Unity.Netcode;
 public class PlayerController : NetworkBehaviour
 {
     CharacterController myController;
+    Inventory myInventory;
 
     public GameObject myCamera;
     private Animator myAnimator;
     private Animator itemAnimator;
 
+    public Transform dropPosition;
+    public float throwForce = 2f;
     public float walkSpeed;
     public float sprintSpeed;
     private bool isSprinting = false;
@@ -35,6 +38,8 @@ public class PlayerController : NetworkBehaviour
         myController = GetComponent<CharacterController>();
         //myAnimator = myCamera.GetComponentInChildren<Animator>();
         itemAnimator = gameObject.GetComponentInChildren<Animator>();
+        myInventory = GetComponentInChildren<Inventory>();
+        myCamera = GetComponentInChildren<Camera>().gameObject;
     }
 
     /*public void LoadData(GameData data)
@@ -53,6 +58,11 @@ public class PlayerController : NetworkBehaviour
     void Update()
     {
         if(!IsOwner) return;
+
+        if(Input.GetKeyDown(KeyCode.Q))
+        {
+            DropServerRpc();
+        }
 
         if (!gamePaused)
         {
@@ -151,5 +161,17 @@ public class PlayerController : NetworkBehaviour
         myAnimator.SetBool("Running", isSprinting);
         /*itemAnimator.SetBool("Walking", isWalking);
         itemAnimator.SetBool("Running", isSprinting);*/
+    }
+
+    [ServerRpc]
+    private void DropServerRpc()
+    {
+        if (!myInventory.isEmpty)
+        {
+            GameObject drop = Instantiate(myInventory.currentItem.GetComponent<ItemInHand>().pickupPrefab, dropPosition.position, Quaternion.identity);
+            drop.GetComponent<Rigidbody>().AddForce(myCamera.transform.forward * throwForce, ForceMode.Impulse);
+            drop.GetComponent<NetworkObject>().Spawn(true);
+            myInventory.RemoveItem();
+        }
     }
 }

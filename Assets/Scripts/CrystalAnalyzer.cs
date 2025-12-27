@@ -8,7 +8,7 @@ public class CrystalAnalyzer : MonoBehaviour
     private Inventory inventory;
     private GameManager gameManager; 
 
-    private string activeCrystal = "";
+    private GameObject activeCrystal;
     private bool loaded = false;
 
     private void Start()
@@ -22,12 +22,12 @@ public class CrystalAnalyzer : MonoBehaviour
         {
             LoadAnalyzer();
         }
-        else if (loaded && inventory.empty)
+        else if (loaded && inventory.isEmpty)
         {
-            inventory.AddItemByName(activeCrystal);
+            inventory.AddItem(activeCrystal);
             EmptyAnalyzer();
         }
-        else if (loaded && !inventory.empty)
+        else if (loaded && !inventory.isEmpty)
         {
             gameManager.Title("Crystal Analyzer is full!", Color.red);
         }
@@ -37,12 +37,12 @@ public class CrystalAnalyzer : MonoBehaviour
     {
         foreach (GameObject crystal in crystals)
         {
-            if (inventory.itemInHand == crystal.name)
+            if (inventory.currentItem == crystal)
             {
                 crystal.SetActive(true);
                 loaded = true;
                 inventory.RemoveItem();
-                activeCrystal = crystal.name;
+                activeCrystal = crystal;
                 return;
             }
         }
@@ -53,11 +53,11 @@ public class CrystalAnalyzer : MonoBehaviour
     {
         foreach (GameObject crystal in crystals)
         {
-            if (crystal.name == activeCrystal)
+            if (crystal == activeCrystal)
             {
                 crystal.SetActive(false);
                 loaded = false;
-                activeCrystal = "";
+                activeCrystal = null;
                 return;
             }
         }

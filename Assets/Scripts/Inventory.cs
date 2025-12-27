@@ -1,80 +1,48 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Netcode;
 
-public class Inventory : MonoBehaviour
+public class Inventory : NetworkBehaviour
 {
-    public bool empty = true;
-    public List<GameObject> items = new List<GameObject>();
-    public List<GameObject> groundItems = new List<GameObject>();
-    public string itemInHand;
+    public bool isEmpty => currentItem == null;
+    public GameObject currentItem = null;
 
-    public Transform dropPosition;
-    public float throwStrength;
+    public Transform handPosition;
 
-    private void Update()
+    public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            Drop();
-        }
+        if(currentItem != null)
+            Debug.Log(currentItem.name);
     }
 
-    public void AddItem(GameObject itemOnGround)
+    public void AddItem(GameObject itemToAdd)
     {
-        if(empty)
+        if (isEmpty)
         {
-            foreach(GameObject item in items)
-            {
-                if(item.name == itemOnGround.name)
-                {
-                    itemInHand = item.name;
-                    empty = false;
-                    item.SetActive(true);
-                    Destroy(itemOnGround);
-                    break;
-                }
-            }
-        }
-    }
-
-    public void AddItemByName(string name)
-    {
-        if (empty)
-        {
-            foreach (GameObject item in items)
-            {
-                if (item.name == name)
-                {
-                    itemInHand = item.name;
-                    empty = false;
-                    item.SetActive(true);
-                    break;
-                }
-            }
+            Equip(itemToAdd);
         }
     }
 
     public void RemoveItem()
     {
-        if(!empty)
+        if (!isEmpty)
         {
-            items.Find(item => item.name == itemInHand).SetActive(false);
-            itemInHand = "";
-            empty = true;
+            UnEquip();
         }
     }
 
-    private void Drop()
+    private void Equip(GameObject item)
     {
-        if(!empty)
-        {
-            GameObject drop = Instantiate(groundItems.Find(item => item.name == itemInHand), dropPosition.position, Quaternion.identity);
-            drop.name = itemInHand;
-            drop.GetComponent<Rigidbody>().AddForce(dropPosition.forward * throwStrength, ForceMode.Impulse);
-            items.Find(item => item.name == itemInHand).SetActive(false);
-            itemInHand = "";
-            empty = true;
-        }
+        if(!IsOwner) return;
+
+        currentItem = item;
+        GameObject itemInHand = Instantiate(item, handPosition);
+    }
+
+    private void UnEquip()
+    {
+        Destroy(handPosition.GetChild(0).gameObject);
+        currentItem = null;
     }
 }

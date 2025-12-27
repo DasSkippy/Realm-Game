@@ -520,7 +520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 88770298}
   m_Layer: 0
-  m_Name: Lab Exterior
+  m_Name: Lab Structure
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12534,6 +12534,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4753765632210426138, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 28066557
+      objectReference: {fileID: 0}
+    - target: {fileID: 4753765632210426138, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4753765632210426138, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1293302337
+      objectReference: {fileID: 0}
     - target: {fileID: 6119668934461917911, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
       propertyPath: m_Name
       value: Flask
@@ -13360,6 +13372,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2830379121884981226, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1320183080
+      objectReference: {fileID: 0}
+    - target: {fileID: 2830379121884981226, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 950826096
+      objectReference: {fileID: 0}
     - target: {fileID: 8424401211070948439, guid: f57787d400387ce4a99331c220f3c795, type: 3}
       propertyPath: m_Name
       value: Red Crystal
@@ -13396,6 +13416,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -5867547022066753762, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1740792222
+      objectReference: {fileID: 0}
+    - target: {fileID: -5867547022066753762, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5867547022066753762, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3300512713
+      objectReference: {fileID: 0}
     - target: {fileID: 3119063886382680297, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
       propertyPath: m_Name
       value: Yellow Crystal
@@ -13563,6 +13595,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3454327034969439066, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3695219444
+      objectReference: {fileID: 0}
+    - target: {fileID: 3454327034969439066, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3454327034969439066, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3808171427
+      objectReference: {fileID: 0}
     - target: {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
       propertyPath: m_Name
       value: Green Crystal
@@ -13779,6 +13823,18 @@ PrefabInstance:
     - target: {fileID: 4583257591320122174, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4753765632210426138, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 318895214
+      objectReference: {fileID: 0}
+    - target: {fileID: 4753765632210426138, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4753765632210426138, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1293302337
       objectReference: {fileID: 0}
     - target: {fileID: 6119668934461917911, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
       propertyPath: m_Name
