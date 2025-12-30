@@ -34,10 +34,13 @@ public class Inventory : NetworkBehaviour
 
     private void Equip(GameObject item)
     {
-        if(!IsOwner) return;
+        // Only on local player
+        if (!IsLocalPlayer) return;
 
-        currentItem = item;
-        GameObject itemInHand = Instantiate(item, handPosition);
+        currentItem = Instantiate(item);
+        currentItem.transform.SetParent(handPosition, false);
+        currentItem.transform.localPosition = Vector3.zero;
+        currentItem.transform.localRotation = Quaternion.identity;
     }
 
     private void UnEquip()

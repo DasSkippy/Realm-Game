@@ -61,7 +61,7 @@ public class PlayerController : NetworkBehaviour
 
         if(Input.GetKeyDown(KeyCode.Q))
         {
-            DropServerRpc();
+            Drop();
         }
 
         if (!gamePaused)
@@ -161,6 +161,15 @@ public class PlayerController : NetworkBehaviour
         myAnimator.SetBool("Running", isSprinting);
         /*itemAnimator.SetBool("Walking", isWalking);
         itemAnimator.SetBool("Running", isSprinting);*/
+    }
+
+    private void Drop()
+    {
+        if (myInventory.isEmpty) return;
+
+        var pickupPrefab = myInventory.currentItem.GetComponent<ItemInHand>().pickupPrefab;
+        myInventory.RemoveItem();
+
     }
 
     [ServerRpc]

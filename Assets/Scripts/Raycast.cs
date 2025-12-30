@@ -8,7 +8,7 @@ public class Raycast : NetworkBehaviour
 
     private void Start()
     {
-        inventory = GetComponentInChildren<Inventory>();
+        inventory = GetComponentInParent<Inventory>();
     }
 
     private void Update()
@@ -19,29 +19,34 @@ public class Raycast : NetworkBehaviour
         {
             Vector3 origin = transform.position;
             Vector3 direction = transform.TransformDirection(Vector3.forward);
-            CastServerRpc(origin, direction);
+            
+            if (Physics.Raycast(origin, direction, out RaycastHit hit, maxDistance))
+            {
+                Debug.Log(hit.collider.name);
+                if (hit.collider.GetComponent<PickupItem>())
+                {
+                    inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemPrefab);
+                    DespawnServerRpc(hit.collider.GetComponent<NetworkObject>());
+                }
+                else if (hit.collider.GetComponent<CrystalAnalyzer>())
+                {
+                    hit.collider.GetComponent<CrystalAnalyzer>().Interact();
+                }
+                else if (hit.collider.GetComponent<ButtonBehavior>())
+                {
+                    hit.collider.GetComponent<ButtonBehavior>().PressButton();
+                }
+            }
         }
-    }
 
+    }
+    
     [ServerRpc]
-    private void CastServerRpc(Vector3 origin, Vector3 direction)
+    private void DespawnServerRpc(NetworkObjectReference objectReference)
     {
-        //Debug.DrawLine(transform.position, transform.position + transform.TransformDirection(Vector3.forward) * maxDistance, Color.red, 2f);
-        if (Physics.Raycast(origin, direction, out RaycastHit hit, maxDistance))
+        if (objectReference.TryGet(out NetworkObject networkObject))
         {
-            Debug.Log(hit.collider.name);
-            if (hit.collider.GetComponent<PickupItem>())
-            {
-                inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemPrefab);
-                hit.collider.GetComponent<NetworkObject>().Despawn(true);
-            }
-            else if (hit.collider.GetComponent<CrystalAnalyzer>())
-            {
-                hit.collider.GetComponent<CrystalAnalyzer>().Interact();
-            } else if (hit.collider.GetComponent<ButtonBehavior>())
-            {
-                hit.collider.GetComponent<ButtonBehavior>().PressButton();
-            }
+            networkObject.Despawn(true);
         }
     }
 }

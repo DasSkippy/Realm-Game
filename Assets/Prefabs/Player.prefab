@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2224936623888096357}
   - component: {fileID: 7040271937243799717}
   - component: {fileID: 4605797057225232361}
+  - component: {fileID: 1472514504759198863}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -160,6 +161,21 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &1472514504759198863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531032969826550599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a52e73d4ccd4f214394f58420304d9e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  currentItem: {fileID: 0}
+  handPosition: {fileID: 1756853817854497434}
 --- !u!1 &2203951419947273500
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,7 +717,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6106289797925107604}
-  - component: {fileID: 1345250287046479517}
   m_Layer: 6
   m_Name: Inventory
   m_TagString: Untagged
@@ -725,20 +740,6 @@ Transform:
   - {fileID: 1756853817854497434}
   m_Father: {fileID: 6373045250407792714}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1345250287046479517
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5898948739530143395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a52e73d4ccd4f214394f58420304d9e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentItem: {fileID: 0}
-  handPosition: {fileID: 1756853817854497434}
 --- !u!1 &6195414732916959112
 GameObject:
   m_ObjectHideFlags: 0

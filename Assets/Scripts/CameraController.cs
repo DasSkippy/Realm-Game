@@ -21,10 +21,6 @@ public class CameraController : NetworkBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         cameraHolder = FindFirstObjectByType<CameraHolder>();
-        if (IsLocalPlayer)
-        {
-            gameObject.SetActive(true);
-        }
     }
 
     public override void OnNetworkSpawn()
@@ -33,6 +29,7 @@ public class CameraController : NetworkBehaviour
         {
             gameObject.GetComponent<Camera>().enabled = false;
             gameObject.GetComponent<AudioListener>().enabled = false;
+            enabled = false;
         }
     }
 
