@@ -22,7 +22,7 @@ public class Raycast : NetworkBehaviour
             
             if (Physics.Raycast(origin, direction, out RaycastHit hit, maxDistance))
             {
-                Debug.Log(hit.collider.name);
+                //Debug.Log(hit.collider.name);
                 if (hit.collider.GetComponent<PickupItem>())
                 {
                     inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemPrefab);

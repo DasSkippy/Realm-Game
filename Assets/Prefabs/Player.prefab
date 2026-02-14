@@ -78,6 +78,11 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   myCamera: {fileID: 0}
   dropPosition: {fileID: 9186149143425157602}
+  pickupPrefabs:
+  - {fileID: 6119668934461917911, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+  - {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+  - {fileID: 8424401211070948439, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+  - {fileID: 3119063886382680297, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
   throwForce: 2
   walkSpeed: 5.5
   sprintSpeed: 8

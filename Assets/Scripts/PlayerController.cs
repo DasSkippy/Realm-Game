@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System.Collections.Generic;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -11,6 +12,7 @@ public class PlayerController : NetworkBehaviour
     private Animator itemAnimator;
 
     public Transform dropPosition;
+    public List<GameObject> pickupPrefabs = new List<GameObject>();
     public float throwForce = 2f;
     public float walkSpeed;
     public float sprintSpeed;
@@ -167,20 +169,22 @@ public class PlayerController : NetworkBehaviour
     {
         if (myInventory.isEmpty) return;
 
-        var pickupPrefab = myInventory.currentItem.GetComponent<ItemInHand>().pickupPrefab;
+        ItemType type = myInventory.currentItem.GetComponent<ItemInHand>().type;
+        Vector3 forward = myCamera.transform.forward;
+        DropServerRpc(type, forward);
         myInventory.RemoveItem();
-
+        Debug.Log(type + " : " + (int)type);
     }
 
     [ServerRpc]
-    private void DropServerRpc()
+    private void DropServerRpc(ItemType type, Vector3 forward)
     {
-        if (!myInventory.isEmpty)
-        {
-            GameObject drop = Instantiate(myInventory.currentItem.GetComponent<ItemInHand>().pickupPrefab, dropPosition.position, Quaternion.identity);
-            drop.GetComponent<Rigidbody>().AddForce(myCamera.transform.forward * throwForce, ForceMode.Impulse);
-            drop.GetComponent<NetworkObject>().Spawn(true);
-            myInventory.RemoveItem();
-        }
+        if ((int)type >= pickupPrefabs.Count) return;
+        
+        GameObject prefabToSpawn = pickupPrefabs[(int)type];
+
+        GameObject drop = Instantiate(prefabToSpawn, dropPosition.position, Quaternion.identity);
+        drop.GetComponent<Rigidbody>().AddForce(transform.forward * throwForce, ForceMode.Impulse);
+        drop.GetComponent<NetworkObject>().Spawn(true);
     }
 }

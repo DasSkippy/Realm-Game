@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pickupPrefab: {fileID: 8424401211070948439, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+  type: 2
 --- !u!33 &5211216984060203261
 MeshFilter:
   m_ObjectHideFlags: 0
