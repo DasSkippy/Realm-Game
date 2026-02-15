@@ -12,8 +12,8 @@ public class Inventory : NetworkBehaviour
 
     public void Update()
     {
-        if(currentItem != null)
-            Debug.Log(currentItem.name);
+        //if(currentItem != null)
+        //    Debug.Log(currentItem.name);
     }
 
     public void AddItem(GameObject itemToAdd)

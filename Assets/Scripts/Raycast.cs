@@ -27,10 +27,12 @@ public class Raycast : NetworkBehaviour
                 {
                     inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemPrefab);
                     DespawnServerRpc(hit.collider.GetComponent<NetworkObject>());
+                    Debug.Log("pickup item");
                 }
                 else if (hit.collider.GetComponent<CrystalAnalyzer>())
                 {
-                    hit.collider.GetComponent<CrystalAnalyzer>().Interact();
+                    hit.collider.GetComponent<CrystalAnalyzer>().Interact(GetComponentInParent<Inventory>());
+                    Debug.Log("Interacted with Crystal Analyzer");
                 }
                 else if (hit.collider.GetComponent<ButtonBehavior>())
                 {

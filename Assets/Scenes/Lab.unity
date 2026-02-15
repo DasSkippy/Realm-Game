@@ -12637,6 +12637,7 @@ GameObject:
   - component: {fileID: 2060875707}
   - component: {fileID: 2060875706}
   - component: {fileID: 2060875705}
+  - component: {fileID: 2060875710}
   - component: {fileID: 2060875709}
   m_Layer: 0
   m_Name: Crystal Analyzer
@@ -12746,10 +12747,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8ac8f2fa7b7b074eb0d7f05aa89485e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crystals:
-  - {fileID: 3555513370709298150}
-  - {fileID: 6829446857582325678}
-  - {fileID: 927713767}
+  ShowTopMostFoldoutHeaderGroup: 1
+  crystalTypes:
+  - type: 2
+    prefab: {fileID: 3555513370709298150}
+    handPrefab: {fileID: 8424401211070948439, guid: 7ad96a29614ceda42b4e2ac39ea9bc44, type: 3}
+  - type: 3
+    prefab: {fileID: 6829446857582325678}
+    handPrefab: {fileID: 3119063886382680297, guid: bce992e97e96f7a42b4601e328787430, type: 3}
+  - type: 1
+    prefab: {fileID: 927713767}
+    handPrefab: {fileID: 4628237498540202661, guid: 3891f0aff096995419ae102440340355, type: 3}
+--- !u!114 &2060875710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060875704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GlobalObjectIdHash: 2511186649
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!4 &2064505527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 377773123427760426, guid: 87e2a079dac43ff418ca1f426c71f84d, type: 3}

@@ -1,33 +1,50 @@
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Netcode;
 
-public class CrystalAnalyzer : MonoBehaviour
+[System.Serializable]
+public struct CrystalData
 {
-    public List<GameObject> crystals = new List<GameObject>();
+    public ItemType type;
+    public GameObject prefab;
+    public GameObject handPrefab;
+}
+public class CrystalAnalyzer : NetworkBehaviour
+{
+    public List<CrystalData> crystalTypes = new List<CrystalData>();
+
     private Inventory inventory;
     private GameManager gameManager; 
 
-    private GameObject activeCrystal;
-    private bool loaded = false;
+    NetworkVariable<bool> loaded = new NetworkVariable<bool>(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    private NetworkVariable<int> activeCrystalIndex = new NetworkVariable<int>(
+        -1, // initial value
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
     private void Start()
     {
-        inventory = FindFirstObjectByType<Inventory>();
         gameManager = FindFirstObjectByType<GameManager>();
     }
-    public void Interact()
+    public void Interact(Inventory playerInv)
     {
-        if (!loaded)
+        Debug.Log("called");
+        inventory = playerInv;
+        if (!loaded.Value)
         {
             LoadAnalyzer();
         }
-        else if (loaded && inventory.isEmpty)
+        else if (loaded.Value && inventory.isEmpty)
         {
-            inventory.AddItem(activeCrystal);
+            inventory.AddItem(crystalTypes[activeCrystalIndex.Value].handPrefab);
             EmptyAnalyzer();
         }
-        else if (loaded && !inventory.isEmpty)
+        else if (loaded.Value && !inventory.isEmpty)
         {
             gameManager.Title("Crystal Analyzer is full!", Color.red);
         }
@@ -35,32 +52,60 @@ public class CrystalAnalyzer : MonoBehaviour
 
     private void LoadAnalyzer()
     {
-        foreach (GameObject crystal in crystals)
+        int i = 0;
+        foreach (CrystalData crystalCurr in crystalTypes)
         {
-            if (inventory.currentItem == crystal)
+            if (inventory.isEmpty) break;
+            if (inventory.currentItem.GetComponent<ItemInHand>().type == crystalCurr.type)
             {
-                crystal.SetActive(true);
-                loaded = true;
+                LoadAnalyzerServerRpc(i);
                 inventory.RemoveItem();
-                activeCrystal = crystal;
                 return;
             }
+            i++;
         }
-        gameManager.Title("You are not holding a compatible crystal!", Color.red);
+        gameManager.Title("You are not holding a compatible crystal!", Color.red, 18f);
+        
     }
 
     private void EmptyAnalyzer()
     {
-        foreach (GameObject crystal in crystals)
+        int i = 0;
+        foreach (CrystalData crystalCurr in crystalTypes)
         {
-            if (crystal == activeCrystal)
+            if (crystalCurr.type == crystalTypes[activeCrystalIndex.Value].type)
             {
-                crystal.SetActive(false);
-                loaded = false;
-                activeCrystal = null;
+                EmptyAnalyzerServerRpc(i);
                 return;
             }
+            i++;
         }
+
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void LoadAnalyzerServerRpc(int index)
+    {
+        loaded.Value = true;
+        activeCrystalIndex.Value = index;
+
+        UpdateVisualsClientRpc(index, true); 
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void EmptyAnalyzerServerRpc(int index)
+    {
+        loaded.Value = false;
+        activeCrystalIndex.Value = -1;
+
+        UpdateVisualsClientRpc(index, false);
+    }
+
+    [ClientRpc]
+    private void UpdateVisualsClientRpc(int index, bool state)
+    {
+        crystalTypes[index].prefab.SetActive(state);
+        Debug.Log(activeCrystalIndex.Value);
     }
 }
 
