@@ -173,7 +173,7 @@ public class PlayerController : NetworkBehaviour
         Vector3 forward = myCamera.transform.forward;
         DropServerRpc(type, forward);
         myInventory.RemoveItem();
-        Debug.Log(type + " : " + (int)type);
+        //Debug.Log(type + " : " + (int)type);
     }
 
     [ServerRpc]

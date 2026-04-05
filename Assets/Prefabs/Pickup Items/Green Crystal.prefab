@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 9155105751673369373}
   - component: {fileID: 8603893200276153276}
   - component: {fileID: 3135385447251412613}
+  - component: {fileID: 3454327034969439066}
   - component: {fileID: 516420798472021152}
   - component: {fileID: 6142417975444412694}
   - component: {fileID: 153482509702433287}
-  - component: {fileID: 3454327034969439066}
   - component: {fileID: 4929665309696904714}
   m_Layer: 0
   m_Name: Green Crystal
@@ -91,6 +91,31 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3454327034969439066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4628237498540202661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GlobalObjectIdHash: 3808171427
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &516420798472021152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,7 +128,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcf6ebf06d397f43b2675c17cc6a2f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  itemType: 1
   itemPrefab: {fileID: 4628237498540202661, guid: 3891f0aff096995419ae102440340355, type: 3}
+  isPickedUp:
+    m_InternalValue: 0
 --- !u!135 &6142417975444412694
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -152,31 +181,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &3454327034969439066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4628237498540202661}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 3808171427
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &4929665309696904714
 MonoBehaviour:
   m_ObjectHideFlags: 0

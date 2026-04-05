@@ -24,6 +24,16 @@ public class Inventory : NetworkBehaviour
         }
     }
 
+    public void PickupItem(Transform itemPos)
+    {
+        Debug.Log("Picking up item: " + itemPos.name);
+        NetworkObject networkObject = itemPos.GetComponent<NetworkObject>();
+
+        networkObject.TrySetParent(gameObject.transform, false);
+        networkObject.transform.localPosition = handPosition.localPosition;
+        networkObject.transform.localRotation = handPosition.localRotation;
+    }
+
     public void RemoveItem()
     {
         if (!isEmpty)

@@ -25,9 +25,8 @@ public class Raycast : NetworkBehaviour
                 //Debug.Log(hit.collider.name);
                 if (hit.collider.GetComponent<PickupItem>())
                 {
-                    inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemPrefab);
-                    DespawnServerRpc(hit.collider.GetComponent<NetworkObject>());
-                    Debug.Log("pickup item");
+                    inventory.PickupItem(hit.collider.transform);
+                    hit.collider.GetComponent<PickupItem>().PickupServerRpc();
                 }
                 else if (hit.collider.GetComponent<CrystalAnalyzer>())
                 {
@@ -41,14 +40,5 @@ public class Raycast : NetworkBehaviour
             }
         }
 
-    }
-    
-    [ServerRpc]
-    private void DespawnServerRpc(NetworkObjectReference objectReference)
-    {
-        if (objectReference.TryGet(out NetworkObject networkObject))
-        {
-            networkObject.Despawn(true);
-        }
     }
 }
