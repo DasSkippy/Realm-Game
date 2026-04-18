@@ -2536,8 +2536,6 @@ GameObject:
   - component: {fileID: 386237531}
   - component: {fileID: 386237535}
   - component: {fileID: 386237534}
-  - component: {fileID: 386237533}
-  - component: {fileID: 386237532}
   - component: {fileID: 386237536}
   m_Layer: 0
   m_Name: Green Crystal
@@ -2561,39 +2559,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2014630334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &386237532
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386237530}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &386237533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386237530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef629b4056cb5b043a0064b25ec5bfdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!23 &386237534
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8390,8 +8355,6 @@ GameObject:
   - component: {fileID: 1306631790}
   - component: {fileID: 1306631794}
   - component: {fileID: 1306631793}
-  - component: {fileID: 1306631792}
-  - component: {fileID: 1306631791}
   - component: {fileID: 1306631795}
   m_Layer: 0
   m_Name: Yellow Crystal
@@ -8415,39 +8378,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2014630334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1306631791
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1306631789}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1306631792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1306631789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef629b4056cb5b043a0064b25ec5bfdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!23 &1306631793
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12609,6 +12539,7 @@ MonoBehaviour:
   - {fileID: 7986759560192234367, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
   myPlayer: {fileID: 103616056}
   myPrompt: {fileID: 1333162592}
+  throwStrength: 2
   HUD: {fileID: 1189524796}
   full: 0
 --- !u!1001 &2018837893
@@ -14112,27 +14043,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 259194738521025051}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &6632911299156383261
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8424401209782118976}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &6700491412494360439
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14368,8 +14278,6 @@ GameObject:
   - component: {fileID: 2365019958662635983}
   - component: {fileID: 5211216984947695338}
   - component: {fileID: 3418228731540411302}
-  - component: {fileID: 8424401209782118977}
-  - component: {fileID: 6632911299156383261}
   - component: {fileID: 8424401209782118978}
   m_Layer: 0
   m_Name: Red Crystal
@@ -14378,18 +14286,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &8424401209782118977
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8424401209782118976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef629b4056cb5b043a0064b25ec5bfdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &8424401209782118978
 MonoBehaviour:
   m_ObjectHideFlags: 0
