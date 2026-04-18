@@ -101,6 +101,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcf6ebf06d397f43b2675c17cc6a2f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  prompt: {fileID: 0}
+  itemName: yellow crystal
 --- !u!135 &8889864106939672071
 SphereCollider:
   m_ObjectHideFlags: 0
