@@ -4,11 +4,11 @@ using UnityEngine;
 public class Raycast : MonoBehaviour
 {
     public float maxDistance;
-    Inventory inventory;
+    NewInventory inventory;
 
     private void Start()
     {
-        inventory = FindFirstObjectByType<Inventory>();
+        inventory = FindFirstObjectByType<NewInventory>();
     }
 
     private void Update()
@@ -28,7 +28,8 @@ public class Raycast : MonoBehaviour
 
             if (hit.collider.GetComponent<PickupItem>())
             {
-                inventory.AddItem(hit.collider.gameObject);
+                inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemName);
+                hit.collider.GetComponent<PickupItem>().SetActive(false);
             }
             else if (hit.collider.GetComponent<CrystalAnalyzer>())
             {

@@ -2,10 +2,17 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class Crystal
+{
+    public GameObject crystalObj;
+    public string crystalName;
+}
+
 public class CrystalAnalyzer : MonoBehaviour
 {
-    public List<GameObject> crystals = new List<GameObject>();
-    private Inventory inventory;
+    public List<Crystal> crystals = new List<Crystal>();
+    private NewInventory inventory;
     private GameManager gameManager; 
 
     private string activeCrystal = "";
@@ -13,7 +20,7 @@ public class CrystalAnalyzer : MonoBehaviour
 
     private void Start()
     {
-        inventory = FindFirstObjectByType<Inventory>();
+        inventory = FindFirstObjectByType<NewInventory>();
         gameManager = FindFirstObjectByType<GameManager>();
     }
     public void Interact()
@@ -22,27 +29,27 @@ public class CrystalAnalyzer : MonoBehaviour
         {
             LoadAnalyzer();
         }
-        else if (loaded && inventory.empty)
+        else if (loaded && !inventory.full)
         {
-            inventory.AddItemByName(activeCrystal);
+            inventory.AddItem(activeCrystal);
             EmptyAnalyzer();
         }
-        else if (loaded && !inventory.empty)
+        else if (loaded && inventory.full)
         {
-            gameManager.Title("Crystal Analyzer is full!", Color.red);
+            gameManager.Title("Inventory is full!", Color.red);
         }
     }
 
     private void LoadAnalyzer()
     {
-        foreach (GameObject crystal in crystals)
+        foreach (Crystal crystal in crystals)
         {
-            if (inventory.itemInHand == crystal.name)
+            if (inventory.activeItem.itemName == crystal.crystalName)
             {
-                crystal.SetActive(true);
+                crystal.crystalObj.SetActive(true);
                 loaded = true;
                 inventory.RemoveItem();
-                activeCrystal = crystal.name;
+                activeCrystal = crystal.crystalName;
                 return;
             }
         }
@@ -51,11 +58,11 @@ public class CrystalAnalyzer : MonoBehaviour
 
     private void EmptyAnalyzer()
     {
-        foreach (GameObject crystal in crystals)
+        foreach (Crystal crystal in crystals)
         {
-            if (crystal.name == activeCrystal)
+            if (crystal.crystalName == activeCrystal)
             {
-                crystal.SetActive(false);
+                crystal.crystalObj.SetActive(false);
                 loaded = false;
                 activeCrystal = "";
                 return;

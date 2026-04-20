@@ -12,6 +12,8 @@ public class Inventory : MonoBehaviour
     public Transform dropPosition;
     public float throwStrength;
 
+    // public InventoryItem[] inventoryItems;
+
     // TODO move and change to modern input system
     private void Update()
     {
@@ -20,24 +22,28 @@ public class Inventory : MonoBehaviour
             Drop();
         }
     }
-
+    /*
     public void AddItem(GameObject itemOnGround)
     {
-        if(empty)
+        for(int i = 0; i < 4; i++)
         {
-            foreach(GameObject item in items)
+            if (inventoryItems[i] == null)
             {
-                if(item.name == itemOnGround.name)
+                foreach(GameObject item in items)
                 {
-                    itemInHand = item.name;
-                    empty = false;
-                    item.SetActive(true);
-                    Destroy(itemOnGround);
-                    break;
+                    if(item.name == itemOnGround.name)
+                    {
+                        itemInHand = item.name;
+                        empty = false;
+                        item.SetActive(true);
+                        Destroy(itemOnGround);
+                        break;
+                    }
                 }
             }
         }
     }
+    */
 
     public void AddItemByName(string name)
     {
