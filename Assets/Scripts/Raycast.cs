@@ -1,3 +1,4 @@
+using RealmGame;
 using UnityEngine;
 
 public class Raycast : MonoBehaviour
@@ -22,6 +23,9 @@ public class Raycast : MonoBehaviour
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxDistance))
         {
             Debug.Log(hit.collider.name);
+            var interact = hit.collider.GetComponent<IInteractable>();
+            interact?.OnInteract();
+
             if (hit.collider.GetComponent<PickupItem>())
             {
                 inventory.AddItem(hit.collider.gameObject);

@@ -12,6 +12,7 @@ public class Inventory : MonoBehaviour
     public Transform dropPosition;
     public float throwStrength;
 
+    // TODO move and change to modern input system
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Q))
