@@ -26,7 +26,7 @@ public class Raycast : MonoBehaviour
             var interact = hit.collider.GetComponent<IInteractable>();
             interact?.OnInteract();
 
-            if (hit.collider.GetComponent<PickupItem>())
+            if (hit.collider.GetComponent<PickupItem>() && !inventory.full)
             {
                 inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemName);
                 hit.collider.GetComponent<PickupItem>().SetActive(false);

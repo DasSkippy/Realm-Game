@@ -10,6 +10,14 @@ public class PickupItem : MonoBehaviour
 
     public string itemName;
 
+    private void Start()
+    {
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>().gameObject;
+        if (prompt == null)
+            prompt = GameObject.Find("Prompt");
+    }
+
     public void SetActive(bool value)
     {
         gameObject.SetActive(value);

@@ -86,19 +86,7 @@ public class NewInventory : MonoBehaviour
                 drop.GetComponent<PickupItem>().prompt = myPrompt;
                 drop.GetComponent<PickupItem>().SetActive(true);
 
-                activeItem.gameObject.SetActive(false);
-                currentItems--;
-
-                for (int j = 0; j < UnlockedItems.Count; j++)
-                {
-                    if (UnlockedItems[j].itemName == InvItems[currentItemNumber])
-                    {
-                        LockedItems.Add(UnlockedItems[j]);
-                        UnlockedItems.RemoveAt(j);
-                        InvItems[currentItemNumber] = empty;
-                        break;
-                    }
-                }
+                RemoveItem();
                 break;
             }
         }
@@ -115,10 +103,10 @@ public class NewInventory : MonoBehaviour
             {
                 LockedItems.Add(UnlockedItems[j]);
                 UnlockedItems.RemoveAt(j);
-                InvItems[currentItemNumber] = empty;
                 break;
             }
         }
+        InvItems[currentItemNumber] = empty;
     }
 
     private void SwitchItemPos()
@@ -189,7 +177,7 @@ public class NewInventory : MonoBehaviour
                         break;
                     }
                 }
-            }
+            } 
         }
     }
 }
