@@ -57,14 +57,14 @@ public class NewInventory : MonoBehaviour
             full = true;
         else if (currentItems < 4)
             full = false;
-        
-        if (!activeItem) return;
-
-        activeItem.transform.localPosition = Vector3.zero;
     }
-
-    private void FixedUpdate()
+    
+    // Shoutout LateUpdate
+    private void LateUpdate()
     {
+        if (!activeItem) return;
+        
+        activeItem.transform.localPosition = Vector3.zero;
     }
 
     private void SetEmpty()
