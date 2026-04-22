@@ -1,4 +1,5 @@
 using RealmGame;
+using RealmGame.Event;
 using UnityEngine;
 
 public class Raycast : MonoBehaviour
@@ -22,22 +23,15 @@ public class Raycast : MonoBehaviour
         //Debug.DrawLine(transform.position, transform.position + transform.TransformDirection(Vector3.forward) * maxDistance, Color.red, 2f);
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxDistance))
         {
+            InteractContextParameters param = null;
             Debug.Log(hit.collider.name);
             var interact = hit.collider.GetComponent<IInteractable>();
-            interact?.OnInteract();
 
-            if (hit.collider.GetComponent<PickupItem>())
+            if (hit.collider.CompareTag("Item"))
             {
-                inventory.AddItem(hit.collider.GetComponent<PickupItem>().itemName);
-                hit.collider.GetComponent<PickupItem>().SetActive(false);
+                param = new InteractWithPickupItemContextParameters(false);
             }
-            else if (hit.collider.GetComponent<CrystalAnalyzer>())
-            {
-                hit.collider.GetComponent<CrystalAnalyzer>().Interact();
-            } else if (hit.collider.GetComponent<Button>())
-            {
-                hit.collider.GetComponent<Button>().PressButton();
-            }
+            interact?.OnInteract(param);
         }
     }
 }

@@ -1,14 +1,31 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using RealmGame;
+using RealmGame.Event;
 using UnityEngine;
 
-public class PickupItem : MonoBehaviour
+public class PickupItem : MonoBehaviour, IInteractable
 {
     public GameObject player;
     public GameObject prompt;
 
+    private static GameState _gameState;
+
     public string itemName;
+
+    public void Start()
+    {
+        if (!_gameState)
+        {
+            _gameState = GameObject.Find("GameState").GetComponent<GameState>();
+        }
+    }
+
+    public virtual void OnInteract(InteractContextParameters p)
+    {
+        _gameState.inventory.TryAddItem(this.GetComponent<Item>());
+    }
 
     public void SetActive(bool value)
     {

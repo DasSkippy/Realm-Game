@@ -1224,6 +1224,52 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d04c89f8e0aaac4aa0da6cf7bbbd402, type: 3}
+--- !u!1 &161863415
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 161863417}
+  - component: {fileID: 161863416}
+  m_Layer: 0
+  m_Name: GameState
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &161863416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161863415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15ee1cbfcb72454da294f32f7e9d762c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 103616056}
+  inventory: {fileID: 2014630335}
+--- !u!4 &161863417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161863415}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12.01182, y: 2.723527, z: 51.16674}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &162309500 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5033809291163277127, guid: 396d433c1a4ffef44af4869c0e984982, type: 3}
@@ -13024,6 +13070,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Flask
       objectReference: {fileID: 0}
+    - target: {fileID: 6119668934461917911, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+      propertyPath: m_TagString
+      value: Item
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13221,12 +13271,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   crystals:
-  - crystalObj: {fileID: 3555513370709298150}
-    crystalName: red crystal
-  - crystalObj: {fileID: 6829446857582325678}
-    crystalName: yellow crystal
-  - crystalObj: {fileID: 927713767}
-    crystalName: green crystal
+  - crystalObj: {fileID: 0}
+    crystalName: 
+  - crystalObj: {fileID: 0}
+    crystalName: 
+  - crystalObj: {fileID: 0}
+    crystalName: 
 --- !u!4 &2064505527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 377773123427760426, guid: 87e2a079dac43ff418ca1f426c71f84d, type: 3}
@@ -13934,6 +13984,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Red Crystal
       objectReference: {fileID: 0}
+    - target: {fileID: 8424401211070948439, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+      propertyPath: m_TagString
+      value: Item
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14014,6 +14068,10 @@ PrefabInstance:
     - target: {fileID: 3119063886382680297, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
       propertyPath: m_Name
       value: Yellow Crystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 3119063886382680297, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
+      propertyPath: m_TagString
+      value: Item
       objectReference: {fileID: 0}
     - target: {fileID: 4198079877183610924, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14223,6 +14281,10 @@ PrefabInstance:
     - target: {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
       propertyPath: m_Name
       value: Green Crystal
+      objectReference: {fileID: 0}
+    - target: {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+      propertyPath: m_TagString
+      value: Item
       objectReference: {fileID: 0}
     - target: {fileID: 9155105751673369373, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14575,3 +14637,4 @@ SceneRoots:
   - {fileID: 6700491412494360439}
   - {fileID: 2043006907}
   - {fileID: 371377269}
+  - {fileID: 161863417}

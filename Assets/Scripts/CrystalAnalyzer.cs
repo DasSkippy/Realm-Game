@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using RealmGame;
 
 [System.Serializable]
 public class Crystal
@@ -9,7 +10,7 @@ public class Crystal
     public string crystalName;
 }
 
-public class CrystalAnalyzer : MonoBehaviour
+public class CrystalAnalyzer : MonoBehaviour, IInteractable
 {
     public List<Crystal> crystals = new List<Crystal>();
     private NewInventory inventory;
@@ -23,7 +24,8 @@ public class CrystalAnalyzer : MonoBehaviour
         inventory = FindFirstObjectByType<NewInventory>();
         gameManager = FindFirstObjectByType<GameManager>();
     }
-    public void Interact()
+
+    public virtual void OnInteract()
     {
         if (!loaded)
         {
