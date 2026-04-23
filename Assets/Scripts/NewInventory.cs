@@ -10,8 +10,9 @@ using static UnityEditor.Progress;
 public class NewInventory : MonoBehaviour
 {
     private string[] InvItems = new string[4];
-    public List<Item> LockedItems = new List<Item>();
-    public List<Item> UnlockedItems = new List<Item>();
+    //public List<Item> LockedItems = new List<Item>();
+    //public List<Item> UnlockedItems = new List<Item>();
+    public List<Item> items = new List<Item>();
     public Item activeItem;
 
     //Drop
@@ -97,15 +98,15 @@ public class NewInventory : MonoBehaviour
         activeItem.gameObject.SetActive(false);
         currentItems--;
 
-        for (int j = 0; j < UnlockedItems.Count; j++)
-        {
-            if (UnlockedItems[j].itemName == InvItems[currentItemNumber])
-            {
-                LockedItems.Add(UnlockedItems[j]);
-                UnlockedItems.RemoveAt(j);
-                break;
-            }
-        }
+        //for (int j = 0; j < UnlockedItems.Count; j++)
+        //{
+        //    if (UnlockedItems[j].itemName == InvItems[currentItemNumber])
+        //    {
+        //        LockedItems.Add(UnlockedItems[j]);
+        //        UnlockedItems.RemoveAt(j);
+        //        break;
+        //    }
+        //}
         InvItems[currentItemNumber] = empty;
     }
 
@@ -139,11 +140,11 @@ public class NewInventory : MonoBehaviour
 
         if (InvItems[currentItemNumber] != empty)
         {
-            for (int i = 0; i < UnlockedItems.Count; i++)
+            for (int i = 0; i < items.Count; i++)
             {
-                if (UnlockedItems[i].itemName == InvItems[currentItemNumber])
+                if (items[i].itemName == InvItems[currentItemNumber])
                 {
-                    activeItem = UnlockedItems[i];
+                    activeItem = items[i];
                     activeItem.gameObject.SetActive(true);
                     break;
                 }
@@ -155,29 +156,26 @@ public class NewInventory : MonoBehaviour
     {
         if (!full)
         {
-            if (LockedItems.Count > 0)
+            for (int i = 0; i < items.Count; i++)
             {
-                for (int i = 0; i < LockedItems.Count; i++)
+                if (items[i].itemName == itemName)
                 {
-                    if (LockedItems[i].itemName == itemName)
+                    //UnlockedItems.Add(LockedItems[i]);
+                    currentItems++;
+                    //LockedItems.RemoveAt(i);
+                    for (int j = 0; j < 4; j++)
                     {
-                        UnlockedItems.Add(LockedItems[i]);
-                        currentItems++;
-                        LockedItems.RemoveAt(i);
-                        for (int j = 0; j < 4; j++)
+                        if (InvItems[j] == "empty")
                         {
-                            if (InvItems[j] == "empty")
-                            {
-                                InvItems[j] = itemName;
-                                currentItemNumber = j;
-                                break;
-                            }
+                            InvItems[j] = itemName;
+                            currentItemNumber = j;
+                            break;
                         }
-                        SetActive();
-                        break;
                     }
+                    SetActive();
+                    break;
                 }
-            } 
+            }
         }
     }
 }

@@ -1,16 +1,19 @@
 using UnityEngine;
 using TMPro;
+using RealmGame;
 
-public class QuotaMachineBehavior : MonoBehaviour
+public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 {
     private int woodQuota, stoneQuota, metalQuota, plasticQuota, electronicsQuota, gemsQuota;
     private int currWoodQuota, currStoneQuota, currMetalQuota, currPlasticQuota, currElectronicsQuota, currGemsQuota;
     public TextMeshProUGUI woodText, stoneText, metalText, plasticText, electronicsText, gemsText;
+    private NewInventory inventory;
 
     private void Start()
     {
         SetQuota();
         SetDisplay();
+        inventory = FindFirstObjectByType<NewInventory>();
     }
 
     private void SetQuota()
@@ -57,5 +60,10 @@ public class QuotaMachineBehavior : MonoBehaviour
                 break;
         }
         SetDisplay();
+    }
+
+    public void OnInteract()
+    {
+        string itemToAdd;
     }
 }
