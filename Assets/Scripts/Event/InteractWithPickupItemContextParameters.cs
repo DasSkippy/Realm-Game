@@ -2,10 +2,10 @@ namespace RealmGame.Event
 {
     public class InteractWithPickupItemContextParameters : InteractContextParameters
     {
-        public bool SetActive;
-        public InteractWithPickupItemContextParameters(bool setActive)
+        public PickupItem Item;
+        public InteractWithPickupItemContextParameters(PickupItem i)
         {
-            this.SetActive = setActive;
+            this.Item = i;
         }
     }
 }

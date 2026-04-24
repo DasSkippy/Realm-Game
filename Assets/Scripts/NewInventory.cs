@@ -25,10 +25,6 @@ using static UnityEditor.Progress;
 
 public class NewInventory : MonoBehaviour
 {
-    // C style memory fart array
-    private InventoryEntry[] _data = new InventoryEntry[4];
-    private int _nextOpenSlot = 0;
-    
     private string[] InvItems = new string[4];
     public List<Item> items = new List<Item>();
     public Item activeItem;
@@ -43,7 +39,6 @@ public class NewInventory : MonoBehaviour
     private string empty = "empty";
 
     public GameObject HUD;
-    public Transform parentTransform;
 
     private int currentItems = 0;
     private int currentItemNumber = 0;
@@ -71,21 +66,12 @@ public class NewInventory : MonoBehaviour
         else if (currentItems < 4)
             full = false;
     }
-    
-    // Shoutout LateUpdate
-    private void LateUpdate()
-    {
-        if (!activeItem) return;
-        
-        activeItem.transform.localPosition = Vector3.zero;
-    }
 
     private void SetEmpty()
     {
         for (int i = 0; i < 4; i++)
         {
             InvItems[i] = empty;
-            _data[i] = null;
         }
     }
 
@@ -170,118 +156,45 @@ public class NewInventory : MonoBehaviour
         }
     }
 
-    // Returns entry found or null
-    private InventoryEntry AddIfFound(InventoryEntry entry)
+    public void AddItemFromPickup(PickupItem i)
     {
-        // Don't even bother if not stackable
-        if (!entry.Item.isStackable || IsEmpty()) return null;
-        
-        print($"stacked: {entry.Item.itemName}");
-        foreach (InventoryEntry e in _data)
+        print(i.itemName);
+        bool result = AddItem(i.itemName);
+
+        if (result)
         {
-            if (e == null) continue;
-            if (entry.Item.itemName == e.Item.itemName)
-            {
-                e.Amount++;
-                return e;
-            }
-        }
-
-        return null;
-    }
-
-    // Circular array goat loop
-    private void AddInternal(InventoryEntry entry)
-    {
-        _data[_nextOpenSlot] = entry;
-
-        for (int i = _nextOpenSlot; i < _data.Length; i++)
-        {
-            print(i % _data.Length);
-            if (_data[i % _data.Length] == null)
-            {
-                _nextOpenSlot = i % _data.Length;
-                return;
-            }
-        }
-        // No open slot bruh
-        _nextOpenSlot = -1;
-    }
-
-    // Try add bc it might fail and like not add
-    public bool TryAddItem(Item i)
-    {
-        // Add data first
-        var entry = new InventoryEntry(i);
-
-        // If it's alr in the array just add amount
-        var stackedEntry = AddIfFound(entry);
-        
-        if (stackedEntry == null)
-        {
-            if (IsFull()) return false;
-            AddInternal(entry);
-        }
-        else
-        {
-            // If stacked then destroy pickup item and switch to one already in inventory
             Destroy(i.gameObject);
         }
-        
-        if (activeItem) activeItem.gameObject.SetActive(false);
-        
-        i.gameObject.GetComponent<Rigidbody>().isKinematic = true;
-        i.transform.SetParent(this.transform);
-        i.transform.localPosition = Vector3.zero;
-
-        string itemName = i.itemName;
-        activeItem = i;
-        
-        return true;
     }
 
-    private bool IsFull()
+    public bool AddItem(string itemName)
     {
-        return _nextOpenSlot == -1;
-    }
-
-    private bool IsEmpty()
-    {
-        foreach (var entry in _data)
+        if (full)
         {
-            if (entry != null)
-            {
-                return false;
-            }
+            return false;
         }
 
-        return true;
-    }
-
-    public void AddItem(string itemName)
-    {
-        if (!full)
+        print("not full");
+        for (int i = 0; i < items.Count; i++)
         {
-            for (int i = 0; i < items.Count; i++)
+            if (items[i].itemName == itemName)
             {
-                if (items[i].itemName == itemName)
+                //UnlockedItems.Add(LockedItems[i]);
+                currentItems++;
+                //LockedItems.RemoveAt(i);
+                for (int j = 0; j < 4; j++)
                 {
-                    //UnlockedItems.Add(LockedItems[i]);
-                    currentItems++;
-                    //LockedItems.RemoveAt(i);
-                    for (int j = 0; j < 4; j++)
+                    if (InvItems[j] == "empty")
                     {
-                        if (InvItems[j] == "empty")
-                        {
-                            InvItems[j] = itemName;
-                            currentItemNumber = j;
-                            break;
-                        }
+                        InvItems[j] = itemName;
+                        currentItemNumber = j;
+                        break;
                     }
-                    SetActive();
-                    break;
                 }
+                SetActive();
+                return true;
             }
         }
+        return false;
     }
 }

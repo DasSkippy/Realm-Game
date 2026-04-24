@@ -24,7 +24,7 @@ public class ItemHolder : MonoBehaviour, IInteractable
     {
         if (GetItem())
         {
-            _gameState.inventory.TryAddItem(GetItem().GetComponent<Item>());
+            // _gameState.inventory.TryAddItem(GetItem().GetComponent<Item>());
         }
         else
         {

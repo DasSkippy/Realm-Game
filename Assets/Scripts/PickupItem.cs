@@ -24,7 +24,8 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     public virtual void OnInteract(InteractContextParameters p)
     {
-        _gameState.inventory.TryAddItem(this.GetComponent<Item>());
+        var param = (InteractWithPickupItemContextParameters) p;
+        _gameState.inventory.AddItemFromPickup(param.Item);
     }
 
     public void SetActive(bool value)

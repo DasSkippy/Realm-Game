@@ -29,7 +29,7 @@ public class Raycast : MonoBehaviour
 
             if (hit.collider.CompareTag("Item"))
             {
-                param = new InteractWithPickupItemContextParameters(false);
+                param = new InteractWithPickupItemContextParameters(hit.collider.gameObject.GetComponent<PickupItem>());
             }
             interact?.OnInteract(param);
         }

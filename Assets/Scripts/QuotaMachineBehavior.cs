@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using RealmGame;
+using RealmGame.Event;
 
 public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 {
@@ -86,7 +87,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         SetDisplay();
     }
 
-    public void OnInteract()
+    public virtual void OnInteract(InteractContextParameters p)
     {
         LoadBin(inventory.activeItem.itemName);
     }
