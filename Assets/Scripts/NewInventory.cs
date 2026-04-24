@@ -7,11 +7,23 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static UnityEditor.Progress;
 
+//-------------------------------------------//
+// INVENTORY READ ME:
+// ===================
+// When adding new inventory items you must create a pickup item with the rigidbody and collider,
+// give it the pickupItem script, and name it accordingly. Then you must add that prefab to the
+// "pItems" list on inventory under the main camera component as well as add it to the prefab folder under Assets
+//
+// Then you must create an item for the inventory to show in the players hand. To do this, add your pickup
+// item as a child under inventory. Size and position it as necessary, remove the rigidbody, collider, and
+// PickupItem components. Then add an Item script onto it, name it accordingly. Finally add it to the list
+// "Items" under the Inventory script
+//
+//-------------------------------------------//
+
 public class NewInventory : MonoBehaviour
 {
     private string[] InvItems = new string[4];
-    //public List<Item> LockedItems = new List<Item>();
-    //public List<Item> UnlockedItems = new List<Item>();
     public List<Item> items = new List<Item>();
     public Item activeItem;
 
@@ -97,16 +109,6 @@ public class NewInventory : MonoBehaviour
     {
         activeItem.gameObject.SetActive(false);
         currentItems--;
-
-        //for (int j = 0; j < UnlockedItems.Count; j++)
-        //{
-        //    if (UnlockedItems[j].itemName == InvItems[currentItemNumber])
-        //    {
-        //        LockedItems.Add(UnlockedItems[j]);
-        //        UnlockedItems.RemoveAt(j);
-        //        break;
-        //    }
-        //}
         InvItems[currentItemNumber] = empty;
     }
 

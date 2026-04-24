@@ -41,22 +41,46 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         switch (itemName)
         {
             case "wood":
-                if (currWoodQuota < woodQuota) currWoodQuota++;
+                if (currWoodQuota < woodQuota)
+                {
+                    currWoodQuota++;
+                    inventory.RemoveItem();
+                }
                 break;
             case "stone":
-                if (currStoneQuota < stoneQuota) currStoneQuota++;
+                if (currStoneQuota < stoneQuota)
+                {
+                    currStoneQuota++;
+                    inventory.RemoveItem();
+                }
                 break;
             case "metal":
-                if (currMetalQuota < metalQuota) currMetalQuota++;
+                if (currMetalQuota < metalQuota)
+                {
+                    currMetalQuota++;
+                    inventory.RemoveItem();
+                }
                 break;
             case "plastic":
-                if (currPlasticQuota < plasticQuota) currPlasticQuota++;
+                if (currPlasticQuota < plasticQuota)
+                {
+                    currPlasticQuota++;
+                    inventory.RemoveItem();
+                }
                 break;
             case "electronic":
-                if (currElectronicsQuota < electronicsQuota) currElectronicsQuota++;
+                if (currElectronicsQuota < electronicsQuota)
+                {
+                    currElectronicsQuota++;
+                    inventory.RemoveItem();
+                }
                 break;
             case "gem":
-                if (currGemsQuota < gemsQuota) currGemsQuota++;
+                if (currGemsQuota < gemsQuota)
+                {
+                    currGemsQuota++;
+                    inventory.RemoveItem();
+                }
                 break;
         }
         SetDisplay();
@@ -64,6 +88,6 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 
     public void OnInteract()
     {
-        string itemToAdd;
+        LoadBin(inventory.activeItem.itemName);
     }
 }
