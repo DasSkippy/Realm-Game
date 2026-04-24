@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Xml.Serialization;
+using RealmGame;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -23,6 +25,10 @@ using static UnityEditor.Progress;
 
 public class NewInventory : MonoBehaviour
 {
+    // C style memory fart array
+    private InventoryEntry[] _data = new InventoryEntry[4];
+    private int _nextOpenSlot = 0;
+    
     private string[] InvItems = new string[4];
     public List<Item> items = new List<Item>();
     public Item activeItem;
@@ -37,6 +43,7 @@ public class NewInventory : MonoBehaviour
     private string empty = "empty";
 
     public GameObject HUD;
+    public Transform parentTransform;
 
     private int currentItems = 0;
     private int currentItemNumber = 0;
@@ -64,12 +71,21 @@ public class NewInventory : MonoBehaviour
         else if (currentItems < 4)
             full = false;
     }
+    
+    // Shoutout LateUpdate
+    private void LateUpdate()
+    {
+        if (!activeItem) return;
+        
+        activeItem.transform.localPosition = Vector3.zero;
+    }
 
     private void SetEmpty()
     {
         for (int i = 0; i < 4; i++)
         {
             InvItems[i] = empty;
+            _data[i] = null;
         }
     }
 
@@ -152,6 +168,94 @@ public class NewInventory : MonoBehaviour
                 }
             }
         }
+    }
+
+    // Returns entry found or null
+    private InventoryEntry AddIfFound(InventoryEntry entry)
+    {
+        // Don't even bother if not stackable
+        if (!entry.Item.isStackable || IsEmpty()) return null;
+        
+        print($"stacked: {entry.Item.itemName}");
+        foreach (InventoryEntry e in _data)
+        {
+            if (e == null) continue;
+            if (entry.Item.itemName == e.Item.itemName)
+            {
+                e.Amount++;
+                return e;
+            }
+        }
+
+        return null;
+    }
+
+    // Circular array goat loop
+    private void AddInternal(InventoryEntry entry)
+    {
+        _data[_nextOpenSlot] = entry;
+
+        for (int i = _nextOpenSlot; i < _data.Length; i++)
+        {
+            print(i % _data.Length);
+            if (_data[i % _data.Length] == null)
+            {
+                _nextOpenSlot = i % _data.Length;
+                return;
+            }
+        }
+        // No open slot bruh
+        _nextOpenSlot = -1;
+    }
+
+    // Try add bc it might fail and like not add
+    public bool TryAddItem(Item i)
+    {
+        // Add data first
+        var entry = new InventoryEntry(i);
+
+        // If it's alr in the array just add amount
+        var stackedEntry = AddIfFound(entry);
+        
+        if (stackedEntry == null)
+        {
+            if (IsFull()) return false;
+            AddInternal(entry);
+        }
+        else
+        {
+            // If stacked then destroy pickup item and switch to one already in inventory
+            Destroy(i.gameObject);
+        }
+        
+        if (activeItem) activeItem.gameObject.SetActive(false);
+        
+        i.gameObject.GetComponent<Rigidbody>().isKinematic = true;
+        i.transform.SetParent(this.transform);
+        i.transform.localPosition = Vector3.zero;
+
+        string itemName = i.itemName;
+        activeItem = i;
+        
+        return true;
+    }
+
+    private bool IsFull()
+    {
+        return _nextOpenSlot == -1;
+    }
+
+    private bool IsEmpty()
+    {
+        foreach (var entry in _data)
+        {
+            if (entry != null)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void AddItem(string itemName)

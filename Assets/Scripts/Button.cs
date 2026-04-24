@@ -1,6 +1,8 @@
+using RealmGame;
+using RealmGame.Event;
 using UnityEngine;
 
-public class Button : MonoBehaviour
+public class Button : MonoBehaviour, IInteractable
 {
     private Animator myAnimator;
 
@@ -8,8 +10,8 @@ public class Button : MonoBehaviour
     {
         myAnimator = GetComponent<Animator>();
     }
-
-    public void PressButton()
+    
+    public virtual void OnInteract(InteractContextParameters p)
     {
         myAnimator.SetTrigger("Press");
     }
