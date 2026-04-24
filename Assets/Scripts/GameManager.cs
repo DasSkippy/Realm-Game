@@ -8,6 +8,12 @@ public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI titleText;
 
+    private void Start()
+    {
+        QualitySettings.vSyncCount = 0; // turn off VSync
+        Application.targetFrameRate = 60;
+    }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.T))

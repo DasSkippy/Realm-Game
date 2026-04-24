@@ -110,6 +110,7 @@ public class NewInventory : MonoBehaviour
     public void RemoveItem()
     {
         activeItem.gameObject.SetActive(false);
+        activeItem = null;
         currentItems--;
         InvItems[currentItemNumber] = empty;
     }

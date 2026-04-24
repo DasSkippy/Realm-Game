@@ -17,6 +17,11 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         inventory = FindFirstObjectByType<NewInventory>();
     }
 
+    private void Update()
+    {
+        SetBlank();
+    }
+
     private void SetQuota()
     {
         woodQuota = Random.Range(0, 10);
@@ -35,6 +40,11 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         plasticText.text = "Plastic: " + currPlasticQuota + "/" + plasticQuota;
         electronicsText.text = "Electronics: " + currElectronicsQuota + "/" + electronicsQuota;
         gemsText.text = "Gems: " + currGemsQuota + "/" + gemsQuota;
+    }
+
+    private void SetBlank()
+    {
+
     }
 
     public void LoadBin(string itemName)
@@ -89,6 +99,6 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 
     public virtual void OnInteract(InteractContextParameters p)
     {
-        LoadBin(inventory.activeItem.itemName);
+        LoadBin(inventory.activeItem?.itemName);
     }
 }
