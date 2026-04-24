@@ -68,7 +68,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
                     inventory.RemoveItem();
                 }
                 break;
-            case "electronic":
+            case "electronics":
                 if (currElectronicsQuota < electronicsQuota)
                 {
                     currElectronicsQuota++;
