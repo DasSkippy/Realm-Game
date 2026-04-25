@@ -7,6 +7,8 @@ using TMPro;
 public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI titleText;
+    public GameObject inGameUI, pauseMenu;
+    private bool paused;
 
     private void Start()
     {
@@ -21,6 +23,16 @@ public class GameManager : MonoBehaviour
             Title("Welcome to the Game!", Color.yellow);
             Debug.Log("hello");
         }
+
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            paused = !paused;
+        }
+
+        if (paused)
+            Pause();
+        else
+            Resume();
     }
 
     public void Title(string title, Color color, float size = 36f, float time = 3f)
@@ -36,5 +48,23 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         titleText.gameObject.SetActive(false);
+    }
+
+    public void Resume()
+    {
+        pauseMenu.SetActive(false);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        Time.timeScale = 1f;
+        paused = false;
+    }
+
+    private void Pause()
+    {
+        pauseMenu.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 0f;
+        paused = true;
     }
 }
