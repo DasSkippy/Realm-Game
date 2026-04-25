@@ -13,7 +13,7 @@ using static UnityEditor.Progress;
 // INVENTORY READ ME:
 // ===================
 // When adding new inventory items you must create a pickup item with the rigidbody and collider,
-// give it the pickupItem script, and name it accordingly. Then you must add that prefab to the
+// give it the pickupItem script, name it accordingly, and tag it as an Item. Then you must add that prefab to the
 // "pItems" list on inventory under the main camera component as well as add it to the prefab folder under Assets
 //
 // Then you must create an item for the inventory to show in the players hand. To do this, add your pickup
@@ -21,6 +21,8 @@ using static UnityEditor.Progress;
 // PickupItem components. Then add an Item script onto it, name it accordingly. Finally add it to the list
 // "Items" under the Inventory script
 //
+// NOTE: naming structure is as follows: All lower case, spaces are underscores
+// EXAMPLE: "Can Of Food" is named "can_of_food", "Metal is named "metal"
 //-------------------------------------------//
 
 public class NewInventory : MonoBehaviour
@@ -61,10 +63,18 @@ public class NewInventory : MonoBehaviour
             Drop();
         }
 
+        if (Input.GetMouseButtonDown(0))
+            Click();
+
         if (currentItems == 4)
             full = true;
         else if (currentItems < 4)
             full = false;
+    }
+
+    private void Click()
+    {
+        activeItem?.gameObject.GetComponent<IClickable>()?.OnClick();
     }
 
     private void SetEmpty()
