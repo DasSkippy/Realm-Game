@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using RealmGame;
+using RealmGame.Event;
 
 [System.Serializable]
 public class Crystal
@@ -25,7 +26,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
         gameManager = FindFirstObjectByType<GameManager>();
     }
 
-    public virtual void OnInteract()
+    public virtual void OnInteract(InteractContextParameters p)
     {
         if (!loaded)
         {
@@ -40,6 +41,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
         {
             gameManager.Title("Inventory is full!", Color.red);
         }
+        Debug.Log("hello");
     }
 
     private void LoadAnalyzer()

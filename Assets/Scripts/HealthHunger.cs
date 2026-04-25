@@ -22,7 +22,7 @@ public class HealthHunger : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("Hunger: " + hunger + ", Health: " + health);
+        //Debug.Log("Hunger: " + hunger + ", Health: " + health);
 
         if (hunger > maxHunger)
             hunger = maxHunger;
