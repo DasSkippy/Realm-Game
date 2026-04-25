@@ -29,7 +29,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         metalQuota = Random.Range(0, 10);
         plasticQuota = Random.Range(0, 10);
         electronicsQuota = Random.Range(0, 10);
-        gemsQuota = Random.Range(0, 5);
+        gemsQuota = Random.Range(0, 3);
     }
 
     private void SetDisplay()

@@ -3,15 +3,20 @@ using System.Collections;
 
 public class HealthHunger : MonoBehaviour
 {
-    public int health = 100;
-    public int hunger = 100;
+    public int maxHealth = 100;
+    public int maxHunger = 100;
 
-    private float hungerDecreaseRate = 1f; //Default rate: 12f
-    private float starveRate = 1f; //Default rate: 1.5f
+    [HideInInspector]
+    public int health, hunger;
+
+    public float hungerDecreaseRate = 1f; //Default rate: 12f
+    public float starveRate = 1f; //Default rate: 1.5f
     bool starving;
 
     private void Start()
     {
+        health = maxHealth;
+        hunger = maxHunger;
         StartCoroutine(GetHungry());
     }
 
@@ -19,10 +24,10 @@ public class HealthHunger : MonoBehaviour
     {
         Debug.Log("Hunger: " + hunger + ", Health: " + health);
 
-        if (hunger > 100)
-            hunger = 100;
-        if (health > 100)
-            health = 100;
+        if (hunger > maxHunger)
+            hunger = maxHunger;
+        if (health > maxHealth)
+            health = maxHealth;
 
         if (hunger <= 0 && !starving)
         {

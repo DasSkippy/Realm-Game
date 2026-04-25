@@ -145,6 +145,12 @@ public class NewInventory : MonoBehaviour
         SetActive();
     }
 
+    public void SetActiveHotbar(int index)
+    {
+        currentItemNumber = index;
+        SetActive();
+    }
+
     private void SetActive()
     {
         if (activeItem != null)
@@ -164,6 +170,9 @@ public class NewInventory : MonoBehaviour
                     break;
                 }
             }
+        } else
+        {
+            activeItem = null;
         }
     }
 
