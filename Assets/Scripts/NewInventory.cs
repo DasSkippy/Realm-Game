@@ -178,7 +178,7 @@ public class NewInventory : MonoBehaviour
 
     public void AddItemFromPickup(PickupItem i)
     {
-        print(i.itemName);
+        //print(i.itemName);
         bool result = AddItem(i.itemName);
 
         if (result)
@@ -194,7 +194,7 @@ public class NewInventory : MonoBehaviour
             return false;
         }
 
-        print("not full");
+        //print("not full");
         for (int i = 0; i < items.Count; i++)
         {
             if (items[i].itemName == itemName)
