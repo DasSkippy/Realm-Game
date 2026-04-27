@@ -1,8 +1,16 @@
 using UnityEngine;
+using System.Collections;
 
 public class BulletBehavior : MonoBehaviour
 {
+    [HideInInspector]
     public int damage;
+    public float lifeSpan;
+
+    private void Start()
+    {
+        StartCoroutine(LifeSpan());
+    }
 
     private void OnTriggerEnter(Collider hit)
     {
@@ -13,4 +21,10 @@ public class BulletBehavior : MonoBehaviour
 
         Destroy(gameObject);
     }
+
+    IEnumerator LifeSpan()
+    {
+        yield return new WaitForSeconds(lifeSpan);
+        Destroy(gameObject);
+    }    
 }
