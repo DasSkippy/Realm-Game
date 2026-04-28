@@ -133,6 +133,7 @@ public class HealthHunger : MonoBehaviour
     IEnumerator WaitToRefill()
     {
         yield return new WaitForSeconds(waitToRefill);
+        isStamEmpty = false;
         StartCoroutine(RefillStam());
     }
 }
