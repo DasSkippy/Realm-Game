@@ -5,29 +5,40 @@ public class HealthHunger : MonoBehaviour
 {
     public int maxHealth = 100;
     public int maxHunger = 100;
+    public int maxStamina = 100;
 
     [HideInInspector]
-    public int health, hunger;
+    public int health, hunger, stamina;
 
     public float hungerDecreaseRate = 1f; //Default rate: 12f
     public float starveRate = 1f; //Default rate: 1.5f
+    public float tiredRate = 0.05f; //Default rate: 0.05f
+    public float energyRate = 0.1f; //Default rate: 0.1f
+    public float waitToRefill = 2f;
     bool starving;
+
+    private PlayerController playerController;
+    private bool isTicking, isStamEmpty, ableToSprint;
 
     private void Start()
     {
+        playerController = FindFirstObjectByType<PlayerController>();
         health = maxHealth;
         hunger = maxHunger;
+        stamina = maxStamina;
         StartCoroutine(GetHungry());
     }
 
     private void Update()
     {
-        //Debug.Log("Hunger: " + hunger + ", Health: " + health);
+        Debug.Log("Stamina: " + stamina);
 
         if (hunger > maxHunger)
             hunger = maxHunger;
         if (health > maxHealth)
             health = maxHealth;
+        if (stamina > maxStamina)
+            stamina = maxStamina;
 
         if (hunger <= 0 && !starving)
         {
@@ -39,6 +50,34 @@ public class HealthHunger : MonoBehaviour
             starving = false;
             StartCoroutine(GetHungry());
         }
+
+        if (stamina <= 0f)
+        {
+            stamina = 0;
+            isStamEmpty = true;
+        }
+
+        if(!ableToSprint)
+        {
+            playerController.canSprint = false;
+            playerController.isSprinting = false;
+        } else
+        {
+            playerController.canSprint = true;
+        }
+
+        if (playerController.isSprinting && !isTicking)
+            Sprint();
+        else if (!playerController.isSprinting && !isStamEmpty && !isTicking)
+        {
+            Refill();
+        }
+        else if (isStamEmpty && !isTicking)
+        {
+            isTicking = true;
+            StartCoroutine(WaitToRefill());
+        }
+
     }
 
     IEnumerator GetHungry()
@@ -60,5 +99,40 @@ public class HealthHunger : MonoBehaviour
     public void AddHunger(int amount)
     {
         hunger += amount;
+    }
+
+    private void Sprint()
+    {
+        isTicking = true;
+        StartCoroutine(GetTired());
+    }
+
+    private void Refill()
+    {
+        isTicking = true;
+        StartCoroutine(RefillStam());
+
+    }
+
+    IEnumerator GetTired()
+    {
+        Debug.Log("drain");
+        stamina -= 1;
+        yield return new WaitForSeconds(tiredRate);
+        isTicking = false;
+    }
+
+    IEnumerator RefillStam()
+    {
+        Debug.Log("refill");
+        stamina += 1;
+        yield return new WaitForSeconds(energyRate);
+        isTicking = false;
+    }
+
+    IEnumerator WaitToRefill()
+    {
+        yield return new WaitForSeconds(waitToRefill);
+        StartCoroutine(RefillStam());
     }
 }

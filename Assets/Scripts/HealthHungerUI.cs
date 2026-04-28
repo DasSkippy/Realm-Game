@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HealthHungerUI : MonoBehaviour
 {
-    public Transform healthBar, hungerBar;
+    public Transform healthBar, hungerBar, staminaBar;
     HealthHunger healthHunger;
 
     private void Start()
@@ -14,6 +14,7 @@ public class HealthHungerUI : MonoBehaviour
     {
         SetHealth();
         SetHunger();
+        SetStamina();
     }
 
     private void SetHealth()
@@ -30,5 +31,15 @@ public class HealthHungerUI : MonoBehaviour
         if (size > 1)
             size = 1;
         hungerBar.localScale = new Vector3(size, 1, 1);
+    }
+
+    private void SetStamina()
+    {
+        float size = 1 * ((float)healthHunger.stamina / (float)healthHunger.maxStamina);
+        if (size > 1)
+            size = 1;
+        else if (size < 0)
+            size = 0;
+            staminaBar.localScale = new Vector3(size, 1, 1);
     }
 }

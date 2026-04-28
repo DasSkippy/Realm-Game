@@ -10,7 +10,10 @@ public class PlayerController : MonoBehaviour
 
     public float walkSpeed;
     public float sprintSpeed;
-    private bool isSprinting = false;
+    [HideInInspector]
+    public bool isSprinting = false;
+    [HideInInspector]
+    public bool canSprint = true;
     public float gravity = -22f;
     public float jumpHeight;
 
@@ -62,7 +65,7 @@ public class PlayerController : MonoBehaviour
             }
 
             //Check if Sprinting
-            if (Input.GetKeyDown(KeyCode.LeftShift))
+            if (Input.GetKeyDown(KeyCode.LeftShift) && canSprint)
                 isSprinting = true;
             else if (Input.GetKeyUp(KeyCode.LeftShift))
                 isSprinting = false;
