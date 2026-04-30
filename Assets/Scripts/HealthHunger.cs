@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class HealthHunger : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class HealthHunger : MonoBehaviour
 
     private PlayerController playerController;
     private bool isTicking, isStamEmpty, ableToSprint;
+    public Image bar;
+    private Color barColor;
 
     private void Start()
     {
@@ -27,6 +30,8 @@ public class HealthHunger : MonoBehaviour
         hunger = maxHunger;
         stamina = maxStamina;
         StartCoroutine(GetHungry());
+        ableToSprint = true;
+        barColor = bar.color;
     }
 
     private void Update()
@@ -57,6 +62,11 @@ public class HealthHunger : MonoBehaviour
             isStamEmpty = true;
         }
 
+        if (stamina == maxStamina)
+        {
+            ableToSprint = true;
+        }
+
         if(!ableToSprint)
         {
             playerController.canSprint = false;
@@ -76,6 +86,16 @@ public class HealthHunger : MonoBehaviour
         {
             isTicking = true;
             StartCoroutine(WaitToRefill());
+        }
+
+        if (!ableToSprint)
+        {
+            barColor.a = 0.5f;
+            bar.color = barColor;
+        }else
+        {
+            barColor.a = 1f;
+            bar.color = barColor;
         }
 
     }
@@ -133,6 +153,7 @@ public class HealthHunger : MonoBehaviour
     IEnumerator WaitToRefill()
     {
         yield return new WaitForSeconds(waitToRefill);
+        ableToSprint = false;
         isStamEmpty = false;
         StartCoroutine(RefillStam());
     }
