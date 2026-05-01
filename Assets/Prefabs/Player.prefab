@@ -112,13 +112,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myCamera: {fileID: 0}
-  walkSpeed: 5.5
-  sprintSpeed: 8
+  walkSpeed: 3
+  sprintSpeed: 5
   isSprinting: 0
   canSprint: 1
   gravity: -22
   jumpHeight: 1
-  crouchSpeed: 5
+  crouchSpeed: 1.5
   groundCheck: {fileID: 8730274015765816867}
   groundDistance: 0.2
   groundMask:

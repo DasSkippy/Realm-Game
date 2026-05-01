@@ -16941,6 +16941,10 @@ PrefabInstance:
       propertyPath: bar
       value: 
       objectReference: {fileID: 2054557801}
+    - target: {fileID: 8555439775908927009, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
+      propertyPath: hungerTickMax
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

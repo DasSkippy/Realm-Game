@@ -18,6 +18,9 @@ public class HealthHunger : MonoBehaviour
     public float waitToRefill = 2f;
     bool starving;
 
+    private int hungerTick;
+    public int hungerTickMax;
+
     private PlayerController playerController;
     private bool isTicking, isStamEmpty, ableToSprint;
     public Image bar;
@@ -36,7 +39,7 @@ public class HealthHunger : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("Stamina: " + stamina);
+        //Debug.Log("Stamina: " + stamina);
 
         if (hunger > maxHunger)
             hunger = maxHunger;
@@ -44,6 +47,11 @@ public class HealthHunger : MonoBehaviour
             health = maxHealth;
         if (stamina > maxStamina)
             stamina = maxStamina;
+
+        if (hunger < 0)
+            hunger = 0;
+        if (health < 0)
+            health = 0;
 
         if (hunger <= 0 && !starving)
         {
@@ -60,6 +68,7 @@ public class HealthHunger : MonoBehaviour
         {
             stamina = 0;
             isStamEmpty = true;
+            ableToSprint = false;
         }
 
         if (stamina == maxStamina)
@@ -78,7 +87,7 @@ public class HealthHunger : MonoBehaviour
 
         if (playerController.isSprinting && !isTicking)
             Sprint();
-        else if (!playerController.isSprinting && !isStamEmpty && !isTicking)
+        else if (!playerController.isSprinting && !isStamEmpty && !isTicking && stamina < maxStamina)
         {
             Refill();
         }
@@ -146,6 +155,12 @@ public class HealthHunger : MonoBehaviour
     {
         Debug.Log("refill");
         stamina += 1;
+        hungerTick++;
+        if (hungerTick >= hungerTickMax)
+        {
+            hungerTick = 0;
+            hunger--;
+        }
         yield return new WaitForSeconds(energyRate);
         isTicking = false;
     }
