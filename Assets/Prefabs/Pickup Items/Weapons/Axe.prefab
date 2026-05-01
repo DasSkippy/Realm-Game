@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3228017638975432286}
   - component: {fileID: 8052819143399592119}
   - component: {fileID: 3389785168744779151}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Axe
   m_TagString: Item
   m_Icon: {fileID: 0}

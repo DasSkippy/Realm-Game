@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6632911300312307722}
   - component: {fileID: 2636636133574516168}
   - component: {fileID: 8031588208968714880}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Red Crystal
   m_TagString: Item
   m_Icon: {fileID: 0}

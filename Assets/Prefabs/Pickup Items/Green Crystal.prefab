@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6142417975444412694}
   - component: {fileID: 153482509702433287}
   - component: {fileID: -8446975095351526817}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Green Crystal
   m_TagString: Item
   m_Icon: {fileID: 0}

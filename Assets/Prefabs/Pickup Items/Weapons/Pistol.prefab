@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1874744317622073816}
   - component: {fileID: 6438126415736774837}
   - component: {fileID: 8413149943525646709}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pistol_01_C1_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 3218707600607057290}
   - component: {fileID: 8878326888696667850}
   - component: {fileID: 5159266496158684557}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pistol
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -199,7 +199,7 @@ GameObject:
   - component: {fileID: 2188041137495663400}
   - component: {fileID: 9217859570243137799}
   - component: {fileID: 3220216698961552155}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pistol_01_C1_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +285,7 @@ GameObject:
   - component: {fileID: 7303000337301399943}
   - component: {fileID: 1001907259291924398}
   - component: {fileID: 2399855497907375651}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pistol_01_C1_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -371,7 +371,7 @@ GameObject:
   - component: {fileID: 659355902210668883}
   - component: {fileID: 7616147515436068617}
   - component: {fileID: 1374813341146429987}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pistol_01_C1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

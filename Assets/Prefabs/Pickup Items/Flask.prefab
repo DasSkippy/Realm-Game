@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5145069789860766359}
   - component: {fileID: 6294172237717407022}
   - component: {fileID: -6638300098730774572}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Flask
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -168,4 +168,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: flask
-  isStackable: 1

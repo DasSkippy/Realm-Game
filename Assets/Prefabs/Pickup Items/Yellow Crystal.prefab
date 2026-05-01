@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8889864106939672071}
   - component: {fileID: 6373525111130096203}
   - component: {fileID: 6796145529629714640}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Yellow Crystal
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -166,4 +166,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: yellow_crystal
-  isStackable: 1
