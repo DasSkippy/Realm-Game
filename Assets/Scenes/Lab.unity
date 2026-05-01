@@ -16529,10 +16529,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 97242790560957571, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 488095930019253665, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: HUD
       value: 
@@ -16545,34 +16541,14 @@ PrefabInstance:
       propertyPath: myPrompt
       value: 
       objectReference: {fileID: 8687357447167722672}
-    - target: {fileID: 670861657082062030, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: itemName
-      value: cave_key
-      objectReference: {fileID: 0}
-    - target: {fileID: 1026974338750934118, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: m_Name
-      value: Cave Key
-      objectReference: {fileID: 0}
-    - target: {fileID: 1026974338750934118, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position
       objectReference: {fileID: 0}
-    - target: {fileID: 3776049032275951208, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 4e85b0a7e7e5af24dabd171dad16cae5, type: 2}
     - target: {fileID: 3784891948937773559, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: myPlayerHead
       value: 
       objectReference: {fileID: 755862677}
-    - target: {fileID: 4109065063055428276, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: b1e2356b70432984a8bfbc467684e684, type: 2}
     - target: {fileID: 7594892082770774004, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: orientation
       value: 
