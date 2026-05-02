@@ -8,19 +8,17 @@ using System.Collections;
 public class ReturnPlatform : MonoBehaviour, IInteractable
 {
     private Animator myAnimator;
-    private GameStatus gameStatus;
 
     void Start()
     {
         myAnimator = GetComponent<Animator>();
-        gameStatus = FindFirstObjectByType<GameStatus>();
 
     }
 
     public void OnInteract(InteractContextParameters p)
     {
         myAnimator.SetTrigger("Press");
-        gameStatus.Save();
+        GameStatus.Instance.Save();
         StartCoroutine(DelayedLoad());
     }
 

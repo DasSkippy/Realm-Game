@@ -119,6 +119,7 @@ public class NewInventory : MonoBehaviour
 
     public void RemoveItem()
     {
+        print("here3");
         activeItem.gameObject.SetActive(false);
         activeItem = null;
         currentItems--;

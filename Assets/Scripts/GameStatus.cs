@@ -1,22 +1,52 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System;
+
+public class CurPickupItem
+{
+    public string prefabName;
+    public Vector3 position;
+    public Quaternion rotation;
+    public bool stored;
+};
 
 public class GameStatus : MonoBehaviour
 {
-    static GameStatus ThisIsTheOneAndOnlyGameStatus;
+    public static GameStatus Instance;
     private bool saved;
 
     private string[] currentItems = new string[4];
     private int curHealth, curHunger, curStam;
     public int curMinute, curSecond; 
 
+    //PickupItems
+    private List<CurPickupItem> curPickupItems = new List<CurPickupItem>();
+    public List<GameObject> prefabs = new List<GameObject>();
+    private Dictionary<string, GameObject> prefabLookup;
+
+
+    private void Awake()
+    {
+        prefabLookup = new Dictionary<string, GameObject>();
+
+        foreach (GameObject prefab in prefabs)
+        {
+            PickupItem p = prefab.GetComponent<PickupItem>();
+            if (p != null)
+            {
+                prefabLookup[p.itemName] = prefab;
+            }
+        }
+    }
+
     private void Start()
     {
-        if(ThisIsTheOneAndOnlyGameStatus != null)
+        if(Instance != null)
         {
             Destroy(this.gameObject);
             return;
         }
-        ThisIsTheOneAndOnlyGameStatus = this;
+        Instance = this;
         GameObject.DontDestroyOnLoad(this.gameObject);
     }
 
@@ -32,6 +62,7 @@ public class GameStatus : MonoBehaviour
     {
         if (saved)
         {
+            print("load");
             //Inv items
             NewInventory inventory = FindFirstObjectByType<NewInventory>();
             inventory.LoadInventory(currentItems);
@@ -46,7 +77,16 @@ public class GameStatus : MonoBehaviour
             TimerBehavior timerBehavior = FindFirstObjectByType<TimerBehavior>();
             timerBehavior.currentMinute = curMinute;
             timerBehavior.currentSecond = curSecond;
+
         }
+    }
+
+    public void LoadLab()
+    {
+        //Pickup Items
+        LoadPickupItems();
+
+
     }
 
     public void Save()
@@ -64,5 +104,39 @@ public class GameStatus : MonoBehaviour
         TimerBehavior timerBehavior = FindFirstObjectByType<TimerBehavior>();
         curMinute = timerBehavior.currentMinute;
         curSecond = timerBehavior.currentSecond;
+
+    }
+
+    public void SaveLab()
+    {
+        SavePickupItems();
+    }
+
+    private void SavePickupItems()
+    {
+        PickupItem[] findAllItems = FindObjectsByType<PickupItem>(FindObjectsSortMode.None);
+        foreach (PickupItem item in findAllItems)
+        {
+            CurPickupItem curItem = new CurPickupItem();
+            curItem.prefabName = item.itemName;
+            curItem.position = item.transform.position;
+            curItem.rotation = item.transform.rotation;
+            curItem.stored = item.stored;
+            curPickupItems.Add(curItem);
+        }
+    }
+
+    private void LoadPickupItems()
+    {
+        foreach (CurPickupItem item in curPickupItems)
+        {
+            if (prefabLookup.TryGetValue(item.prefabName, out GameObject prefab))
+            {
+                GameObject newItem = Instantiate(prefab, item.position, item.rotation);
+                newItem.GetComponent<PickupItem>().stored = item.stored;
+            }
+        }
+
+        curPickupItems.Clear();
     }
 }

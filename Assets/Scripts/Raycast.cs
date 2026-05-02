@@ -24,7 +24,7 @@ public class Raycast : MonoBehaviour
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxDistance))
         {
             InteractContextParameters param = null;
-            Debug.Log(hit.collider.name);
+            //Debug.Log(hit.collider.name);
             var interact = hit.collider.GetComponent<IInteractable>();
 
             if (!hit.collider.CompareTag("Item"))
@@ -37,14 +37,14 @@ public class Raycast : MonoBehaviour
         if(Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit2, maxDistance, LayerMask.GetMask("Item")))
         {
             InteractContextParameters param = null;
-            Debug.Log(hit2.collider.name);
+            //Debug.Log(hit2.collider.name);
             var interact = hit2.collider.GetComponent<IInteractable>();
 
             if (hit2.collider.CompareTag("Item"))
             {
                 param = new InteractWithPickupItemContextParameters(hit2.collider.gameObject.GetComponent<PickupItem>());
+                interact?.OnInteract(param);
             }
-            interact?.OnInteract(param);
         }
     }
 }

@@ -3,13 +3,13 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI titleText;
     public GameObject inGameUI, pauseMenu;
     private bool paused;
-    private GameStatus gameStatus;
 
     private void Start()
     {
@@ -41,8 +41,11 @@ public class GameManager : MonoBehaviour
     {
         yield return null; // wait 1 frame
 
-        gameStatus = FindFirstObjectByType<GameStatus>();
-        gameStatus.Load();
+        GameStatus.Instance.Load();
+        if(SceneManager.GetActiveScene().name == "Lab")
+        {
+            GameStatus.Instance.LoadLab();
+        }
     }
 
     public void Title(string title, Color color, float size = 36f, float time = 3f)

@@ -8,12 +8,10 @@ public class Button : MonoBehaviour, IInteractable
 {
     private Animator myAnimator;
     public CrystalAnalyzer analyzer;
-    private GameStatus gameStatus;
 
     private void Start()
     {
         myAnimator = GetComponent<Animator>();
-        gameStatus = FindFirstObjectByType<GameStatus>();
     }
     
     public virtual void OnInteract(InteractContextParameters p)
@@ -27,7 +25,8 @@ public class Button : MonoBehaviour, IInteractable
         if(analyzer.loaded)
         {
             string scene = analyzer.GetScene();
-            gameStatus.Save();
+            GameStatus.Instance.Save();
+            GameStatus.Instance.SaveLab();
             StartCoroutine(DelayedLoad(scene));
         }
     }

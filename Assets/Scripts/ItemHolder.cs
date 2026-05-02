@@ -21,6 +21,7 @@ public class ItemHolder : MonoBehaviour, IInteractable
     {
         if (hasItem && !_gameState.inventory.full)
         {
+            Debug.Log("here4");
             _gameState.inventory.AddItem(itemStored.GetComponent<PickupItem>().itemName);
             RemoveItem();
         }
@@ -28,15 +29,18 @@ public class ItemHolder : MonoBehaviour, IInteractable
         {
             foreach (PickupItem pickupItem in _gameState.inventory.pItems)
             {
+                print("here1");
                 if (pickupItem.itemName == _gameState.inventory.activeItem.itemName)
                 {
+                    print("here2");
                     _gameState.inventory.RemoveItem();
                     itemToStore = pickupItem.gameObject;
                     break;
                 }
             }
-            itemStored = Instantiate(itemToStore, transform.position, Quaternion.identity);
-            itemStored.GetComponent<Rigidbody>().isKinematic = true;
+            itemStored = Instantiate(itemToStore, transform);
+            itemStored.GetComponent<Collider>().enabled = false;
+            itemStored.GetComponent<PickupItem>().stored = true;
             hasItem = true;
         }
     }
