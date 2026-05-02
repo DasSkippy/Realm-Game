@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 516420798472021152}
   - component: {fileID: 6142417975444412694}
   - component: {fileID: 153482509702433287}
-  - component: {fileID: -8446975095351526817}
   m_Layer: 7
   m_Name: Green Crystal
   m_TagString: Item
@@ -104,7 +103,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   prompt: {fileID: 0}
-  itemName: green_crystal
+  itemName: forrest_key
 --- !u!135 &6142417975444412694
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -153,16 +152,3 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &-8446975095351526817
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4628237498540202661}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 262f964e34396744a9940ccfb9e357af, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemName: green_crystal

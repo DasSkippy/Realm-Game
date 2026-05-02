@@ -7696,7 +7696,7 @@ GameObject:
   - component: {fileID: 927713769}
   - component: {fileID: 927713768}
   m_Layer: 0
-  m_Name: Green Crystal
+  m_Name: Forrest Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15328,8 +15328,8 @@ MonoBehaviour:
     crystalName: yellow_crystal
     sceneName: 
   - crystalObj: {fileID: 927713767}
-    crystalName: green_crystal
-    sceneName: 
+    crystalName: forrest_key
+    sceneName: Forrest Dimension
   activeCrystal:
     crystalObj: {fileID: 0}
     crystalName: 
@@ -16538,6 +16538,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 97242790560957571, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
+      propertyPath: m_Name
+      value: Forrest Key
+      objectReference: {fileID: 0}
     - target: {fileID: 488095930019253665, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: HUD
       value: 
@@ -16550,6 +16554,10 @@ PrefabInstance:
       propertyPath: myPrompt
       value: 
       objectReference: {fileID: 8687357447167722672}
+    - target: {fileID: 1352094962937363371, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
+      propertyPath: itemName
+      value: forrest_key
+      objectReference: {fileID: 0}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position
@@ -16800,7 +16808,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
       propertyPath: m_Name
-      value: Green Crystal
+      value: Forrest Key
       objectReference: {fileID: 0}
     - target: {fileID: 9155105751673369373, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
       propertyPath: m_LocalPosition.x
