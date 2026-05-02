@@ -113,7 +113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   myCamera: {fileID: 0}
   walkSpeed: 3
-  sprintSpeed: 5
+  sprintSpeed: 6
   isSprinting: 0
   canSprint: 1
   gravity: -22
@@ -173,6 +173,7 @@ MonoBehaviour:
   tiredRate: 0.05
   energyRate: 0.1
   waitToRefill: 2
+  hungerTickMax: 8
   bar: {fileID: 0}
 --- !u!1 &8657170816771454273
 GameObject:

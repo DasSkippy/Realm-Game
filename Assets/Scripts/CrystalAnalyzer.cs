@@ -9,6 +9,7 @@ public class Crystal
 {
     public GameObject crystalObj;
     public string crystalName;
+    public string sceneName;
 }
 
 public class CrystalAnalyzer : MonoBehaviour, IInteractable
@@ -17,8 +18,8 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     private NewInventory inventory;
     private GameManager gameManager; 
 
-    private string activeCrystal = "";
-    private bool loaded = false;
+    public Crystal activeCrystal = null;
+    public bool loaded = false;
 
     private void Start()
     {
@@ -34,7 +35,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
         }
         else if (loaded && !inventory.full)
         {
-            inventory.AddItem(activeCrystal);
+            inventory.AddItem(activeCrystal.crystalName);
             EmptyAnalyzer();
         }
         else if (loaded && inventory.full)
@@ -53,7 +54,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
                 crystal.crystalObj.SetActive(true);
                 loaded = true;
                 inventory.RemoveItem();
-                activeCrystal = crystal.crystalName;
+                activeCrystal = crystal;
                 return;
             }
         }
@@ -64,14 +65,19 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     {
         foreach (Crystal crystal in crystals)
         {
-            if (crystal.crystalName == activeCrystal)
+            if (crystal.crystalName == activeCrystal.crystalName)
             {
                 crystal.crystalObj.SetActive(false);
                 loaded = false;
-                activeCrystal = "";
+                activeCrystal = null;
                 return;
             }
         }
+    }
+
+    public string GetScene()
+    {
+        return activeCrystal.sceneName;
     }
 }
 

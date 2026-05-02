@@ -13242,6 +13242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 072249fb5d39f5b4aaef43c1e0f923c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  analyzer: {fileID: 2060875709}
 --- !u!1001 &1811942176
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15322,10 +15323,18 @@ MonoBehaviour:
   crystals:
   - crystalObj: {fileID: 3555513370709298150}
     crystalName: cave_key
+    sceneName: Cave Dimension
   - crystalObj: {fileID: 6829446857582325678}
     crystalName: yellow_crystal
+    sceneName: 
   - crystalObj: {fileID: 927713767}
     crystalName: green_crystal
+    sceneName: 
+  activeCrystal:
+    crystalObj: {fileID: 0}
+    crystalName: 
+    sceneName: 
+  loaded: 0
 --- !u!4 &2064505527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 377773123427760426, guid: 87e2a079dac43ff418ca1f426c71f84d, type: 3}
@@ -16917,10 +16926,6 @@ PrefabInstance:
       propertyPath: bar
       value: 
       objectReference: {fileID: 2054557801}
-    - target: {fileID: 8555439775908927009, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
-      propertyPath: hungerTickMax
-      value: 8
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
