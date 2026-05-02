@@ -9,11 +9,14 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI titleText;
     public GameObject inGameUI, pauseMenu;
     private bool paused;
+    private GameStatus gameStatus;
 
     private void Start()
     {
         QualitySettings.vSyncCount = 0; // turn off VSync
         Application.targetFrameRate = 60;
+        StartCoroutine(DelayedLoad());
+        Debug.Log("HELLO");
     }
 
     private void Update()
@@ -21,7 +24,6 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.T))
         {
             Title("Welcome to the Game!", Color.yellow);
-            Debug.Log("hello");
         }
 
         if(Input.GetKeyDown(KeyCode.Escape))
@@ -33,6 +35,14 @@ public class GameManager : MonoBehaviour
             Pause();
         else
             Resume();
+    }
+
+    IEnumerator DelayedLoad()
+    {
+        yield return null; // wait 1 frame
+
+        gameStatus = FindFirstObjectByType<GameStatus>();
+        gameStatus.Load();
     }
 
     public void Title(string title, Color color, float size = 36f, float time = 3f)

@@ -6,30 +6,33 @@ public class TimerBehavior : MonoBehaviour
 {
     int startingMinute = 20;
     int startingSecond = 0;
-    int currentMinute;
-    int currentSecond;
+    public int currentMinute;
+    public int currentSecond;
 
     TextMeshProUGUI myText;
     bool stop;
 
     private void Start()
     {
+        currentMinute = startingMinute;
+        currentSecond = startingSecond;
         myText = GetComponent<TextMeshProUGUI>();
         StartCoroutine(Tick());
+
     }
 
     private void Update()
     {
-        myText.text = startingMinute.ToString("D2") + ":" + startingSecond.ToString("D2");  
+        myText.text = currentMinute.ToString("D2") + ":" + currentSecond.ToString("D2");  
     }
 
     IEnumerator Tick()
     {
-        if(startingSecond < 0 && startingMinute > 0)
+        if(currentSecond < 0 && currentMinute > 0)
         {
-            startingSecond = 59;
-            startingMinute--;
-        } else if (startingSecond == 0 && startingMinute == 0)
+            currentSecond = 59;
+            currentMinute--;
+        } else if (currentSecond == 0 && currentMinute == 0)
         {
             TimesUp();
         }
@@ -37,7 +40,7 @@ public class TimerBehavior : MonoBehaviour
 
         if (!stop)
         {
-            startingSecond--;
+            currentSecond--;
             StartCoroutine(Tick());
         }
     }

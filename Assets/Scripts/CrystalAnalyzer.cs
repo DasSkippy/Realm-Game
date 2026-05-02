@@ -42,7 +42,6 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
         {
             gameManager.Title("Inventory is full!", Color.red);
         }
-        Debug.Log("hello");
     }
 
     private void LoadAnalyzer()

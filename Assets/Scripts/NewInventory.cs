@@ -27,7 +27,7 @@ using static UnityEditor.Progress;
 
 public class NewInventory : MonoBehaviour
 {
-    private string[] InvItems = new string[4];
+    public string[] InvItems = new string[4];
     public List<Item> items = new List<Item>();
     public Item activeItem;
 
@@ -216,5 +216,14 @@ public class NewInventory : MonoBehaviour
             }
         }
         return false;
+    }
+
+    //For loading
+    public void LoadInventory(string[] items)
+    {
+        foreach (string item in items)
+        {
+            AddItem(item);
+        }
     }
 }
