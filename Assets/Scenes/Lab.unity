@@ -1474,6 +1474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myText: {fileID: 1706661668}
+  totalQuota: 0
 --- !u!4 &204187898
 Transform:
   m_ObjectHideFlags: 0

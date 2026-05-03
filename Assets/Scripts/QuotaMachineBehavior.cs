@@ -8,6 +8,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 {   
     public TextMeshProUGUI myText;
     private NewInventory inventory;
+    public int totalQuota;
     public Dictionary<string, int> maxQuota = new Dictionary<string, int>();
     public Dictionary<string, int> curQuota = new Dictionary<string, int>()
     {
@@ -36,6 +37,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
     private void SetQuota()
     {
         int day = GameStatus.Instance.day;
+        totalQuota = 0;
         maxQuota.Add("Wood", Random.Range(0, 10 + (day * 2)));
         maxQuota.Add("Stone", Random.Range(0, 10 + (day * 2)));
         maxQuota.Add("Plastic", Random.Range(0, 10 + (day * 2)));
@@ -44,14 +46,24 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         maxQuota.Add("Gems", Random.Range(0, (day + 1) / 3));
     }
 
+    private void SetQuotaDebug()
+    {
+        int day = GameStatus.Instance.day;
+        totalQuota = 0;
+        maxQuota.Add("Wood", 1);
+        maxQuota.Add("Stone", 1);
+    }
+
     public void SetDisplay()
     {
+        totalQuota = 0;
         myText.text = "";
         foreach (KeyValuePair<string, int> pair in maxQuota)
         {
             if(pair.Value > 0)
             {
                 myText.text += pair.Key + ": " + curQuota[pair.Key] + "/" + pair.Value + "\n \n";
+                totalQuota++;
             }
         }
     }
@@ -109,10 +121,31 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
                 break;
         }
         SetDisplay();
+        CheckQuota();
     }
 
     public virtual void OnInteract(InteractContextParameters p)
     {
         LoadBin(inventory.activeItem?.itemName);
+    }
+
+    private void CheckQuota()
+    {
+        int index = 0;
+        foreach(KeyValuePair<string, int> pair in maxQuota)
+        {
+            if(pair.Value == curQuota[pair.Key])
+            {
+                index++;
+                Debug.Log(curQuota[pair.Key] + "/" + pair.Value);
+            }
+            if (index == totalQuota)
+                QuotaMet();
+        }
+    }
+
+    private void QuotaMet()
+    {
+        myText.text = "QUOTA MET!";
     }
 }
