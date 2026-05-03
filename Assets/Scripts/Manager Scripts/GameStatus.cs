@@ -165,6 +165,7 @@ public class GameStatus : MonoBehaviour
         {
             Instantiate(obj, returnItemsSpawn);
         }
+        returnItems.Clear();
     }
 
     private void LoadPlayer()
