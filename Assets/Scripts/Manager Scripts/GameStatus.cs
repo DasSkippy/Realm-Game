@@ -14,6 +14,9 @@ public class GameStatus : MonoBehaviour
 {
     public static GameStatus Instance;
     private bool saved;
+    public bool hasLoaded;
+
+    public int day;
 
     private string[] currentItems = new string[4];
     private int curHealth, curHunger, curStam;
@@ -32,6 +35,10 @@ public class GameStatus : MonoBehaviour
     private Vector3 playerPos = new Vector3(-2, 1, 40.3f);
     private Quaternion playerRot;
     private Transform player;
+
+    //Quota
+    public Dictionary<string, int> maxQuotaGS = new Dictionary<string, int>();
+    public Dictionary<string, int> curQuotaGS = new Dictionary<string, int>();
 
     private void Awake()
     {
@@ -89,15 +96,6 @@ public class GameStatus : MonoBehaviour
         }
     }
 
-    public void LoadLab()
-    {
-        //Pickup Items
-        LoadPickupItems();
-        //Return Items
-        LoadReturnItems();
-        //Player
-        LoadPlayer();
-    }
 
     public void Save()
     {
@@ -121,6 +119,19 @@ public class GameStatus : MonoBehaviour
     {
         SavePickupItems();
         SavePlayer();
+        SaveQuota();
+    }
+
+    public void LoadLab()
+    {
+        //Pickup Items
+        LoadPickupItems();
+        //Return Items
+        LoadReturnItems();
+        //Player
+        LoadPlayer();
+        //Quota
+        LoadQuota();
     }
 
     private void SavePickupItems()
@@ -142,6 +153,13 @@ public class GameStatus : MonoBehaviour
         player = GameObject.Find("Player").transform;
         playerPos = player.position;
         playerRot = player.rotation;
+    }
+
+    private void SaveQuota()
+    {
+        var quotaMachine = FindFirstObjectByType<QuotaMachineBehavior>();
+        maxQuotaGS = new Dictionary<string, int>(quotaMachine.maxQuota);
+        curQuotaGS = new Dictionary<string, int>(quotaMachine.curQuota);
     }
 
     private void LoadPickupItems()
@@ -173,5 +191,17 @@ public class GameStatus : MonoBehaviour
         player = GameObject.Find("Player").transform;
         player.position = playerPos;
         player.rotation = playerRot;
+    }
+
+    private void LoadQuota()
+    {
+        if(saved)
+        {
+            hasLoaded = true;
+            var quotaMachine = FindFirstObjectByType<QuotaMachineBehavior>();
+            quotaMachine.maxQuota = new Dictionary<string, int>(maxQuotaGS);
+            quotaMachine.curQuota = new Dictionary<string, int>(curQuotaGS);
+            quotaMachine.SetDisplay();
+        }
     }
 }

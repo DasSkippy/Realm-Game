@@ -1,18 +1,29 @@
 using UnityEngine;
 using TMPro;
 using RealmGame;
+using System.Collections.Generic;
 using RealmGame.Event;
 
 public class QuotaMachineBehavior : MonoBehaviour, IInteractable
-{
-    private int woodQuota, stoneQuota, metalQuota, plasticQuota, electronicsQuota, gemsQuota;
-    private int currWoodQuota, currStoneQuota, currMetalQuota, currPlasticQuota, currElectronicsQuota, currGemsQuota;
-    public TextMeshProUGUI woodText, stoneText, metalText, plasticText, electronicsText, gemsText;
+{   
+    public TextMeshProUGUI myText;
     private NewInventory inventory;
+    public Dictionary<string, int> maxQuota = new Dictionary<string, int>();
+    public Dictionary<string, int> curQuota = new Dictionary<string, int>()
+    {
+        {"Wood", 0},
+        {"Stone", 0},
+        {"Plastic", 0},
+        {"Metal", 0},
+        {"Electronics", 0},
+        {"Gems", 0}
+    };
 
     private void Start()
     {
-        SetQuota();
+        if(!GameStatus.Instance.hasLoaded)
+            SetQuota();
+        
         SetDisplay();
         inventory = FindFirstObjectByType<NewInventory>();
     }
@@ -24,22 +35,25 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 
     private void SetQuota()
     {
-        woodQuota = Random.Range(0, 10);
-        stoneQuota = Random.Range(0, 10);
-        metalQuota = Random.Range(0, 10);
-        plasticQuota = Random.Range(0, 10);
-        electronicsQuota = Random.Range(0, 10);
-        gemsQuota = Random.Range(0, 3);
+        int day = GameStatus.Instance.day;
+        maxQuota.Add("Wood", Random.Range(0, 10 + (day * 2)));
+        maxQuota.Add("Stone", Random.Range(0, 10 + (day * 2)));
+        maxQuota.Add("Plastic", Random.Range(0, 10 + (day * 2)));
+        maxQuota.Add("Metal", Random.Range(0, 7 + (day * 2)));
+        maxQuota.Add("Electronics", Random.Range(0, 5 + (day * 2)));
+        maxQuota.Add("Gems", Random.Range(0, (day + 1) / 3));
     }
 
-    private void SetDisplay()
+    public void SetDisplay()
     {
-        woodText.text = "Wood: " + currWoodQuota + "/" + woodQuota;
-        stoneText.text = "Stone: " + currStoneQuota + "/" + stoneQuota;
-        metalText.text = "Metal: " + currMetalQuota + "/" + metalQuota;
-        plasticText.text = "Plastic: " + currPlasticQuota + "/" + plasticQuota;
-        electronicsText.text = "Electronics: " + currElectronicsQuota + "/" + electronicsQuota;
-        gemsText.text = "Gems: " + currGemsQuota + "/" + gemsQuota;
+        myText.text = "";
+        foreach (KeyValuePair<string, int> pair in maxQuota)
+        {
+            if(pair.Value > 0)
+            {
+                myText.text += pair.Key + ": " + curQuota[pair.Key] + "/" + pair.Value + "\n \n";
+            }
+        }
     }
 
     private void SetBlank()
@@ -52,44 +66,44 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         switch (itemName)
         {
             case "wood":
-                if (currWoodQuota < woodQuota)
+                if (curQuota["Wood"] < maxQuota["Wood"])
                 {
-                    currWoodQuota++;
+                    curQuota["Wood"]++;
                     inventory.RemoveItem();
                 }
                 break;
             case "stone":
-                if (currStoneQuota < stoneQuota)
+                if (curQuota["Stone"] < maxQuota["Stone"])
                 {
-                    currStoneQuota++;
+                    curQuota["Stone"]++;
                     inventory.RemoveItem();
                 }
                 break;
             case "metal":
-                if (currMetalQuota < metalQuota)
+                if (curQuota["Metal"] < maxQuota["Metal"])
                 {
-                    currMetalQuota++;
+                    curQuota["Metal"]++;
                     inventory.RemoveItem();
                 }
                 break;
             case "plastic":
-                if (currPlasticQuota < plasticQuota)
+                if (curQuota["Plastic"] < maxQuota["Plastic"])
                 {
-                    currPlasticQuota++;
+                    curQuota["Plastic"]++;
                     inventory.RemoveItem();
                 }
                 break;
             case "electronics":
-                if (currElectronicsQuota < electronicsQuota)
+                if (curQuota["Electronics"] < maxQuota["Electronics"])
                 {
-                    currElectronicsQuota++;
+                    curQuota["Electronics"]++;
                     inventory.RemoveItem();
                 }
                 break;
             case "gem":
-                if (currGemsQuota < gemsQuota)
+                if (curQuota["Gems"] < maxQuota["Gems"])
                 {
-                    currGemsQuota++;
+                    curQuota["Gems"]++;
                     inventory.RemoveItem();
                 }
                 break;
