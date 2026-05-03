@@ -16505,6 +16505,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 1007709463387873591, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_margin.x
+      value: -103.68773
+      objectReference: {fileID: 0}
+    - target: {fileID: 1007709463387873591, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_margin.y
+      value: -61.305977
+      objectReference: {fileID: 0}
     - target: {fileID: 1416719887877981046, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -16584,6 +16592,18 @@ PrefabInstance:
     - target: {fileID: 1416719887877981046, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3903833814777581468, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7995072065672409547, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 194
+      objectReference: {fileID: 0}
+    - target: {fileID: 7995072065672409547, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -247
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
