@@ -1,4 +1,3 @@
-using System;
 using RealmGame;
 using RealmGame.Event;
 using UnityEngine;
@@ -6,9 +5,11 @@ using UnityEngine;
 public class ItemHolder : MonoBehaviour, IInteractable
 {
     private static GameState _gameState;
-    private GameObject itemToStore, itemStored;
-    private bool hasItem;
-    
+
+    private GameObject itemStored;
+
+    private bool HasItem => itemStored != null;
+
     public void Start()
     {
         if (!_gameState)
@@ -17,37 +18,55 @@ public class ItemHolder : MonoBehaviour, IInteractable
         }
     }
 
+    public void Update()
+    {
+        Debug.Log("HasItem: " + HasItem);
+    }
+
     public virtual void OnInteract(InteractContextParameters p)
     {
-        if (hasItem && !_gameState.inventory.full)
+        // PUT ITEM BACK INTO INVENTORY
+        if (HasItem && !_gameState.inventory.full)
         {
-            Debug.Log("here4");
-            _gameState.inventory.AddItem(itemStored.GetComponent<PickupItem>().itemName);
+            Debug.Log("Removing item from shelf");
+
+            _gameState.inventory.AddItem(
+                itemStored.GetComponent<PickupItem>().itemName
+            );
+
             RemoveItem();
         }
-        else if (_gameState.inventory.activeItem != null && !hasItem)
+        // PLACE ITEM ON SHELF
+        else if (!HasItem && _gameState.inventory.activeItem != null)
         {
-            foreach (PickupItem pickupItem in _gameState.inventory.pItems)
+            Debug.Log("Placing item on shelf");
+            PickupItem prefab = new PickupItem();
+            foreach(PickupItem item in _gameState.inventory.pItems)
             {
-                print("here1");
-                if (pickupItem.itemName == _gameState.inventory.activeItem.itemName)
+                if(_gameState.inventory.activeItem.itemName == item.itemName)
                 {
-                    print("here2");
-                    _gameState.inventory.RemoveItem();
-                    itemToStore = pickupItem.gameObject;
+                    prefab = item;
                     break;
                 }
             }
-            itemStored = Instantiate(itemToStore, transform);
+
+            _gameState.inventory.RemoveItem();
+
+            itemStored = Instantiate(prefab.gameObject, transform);
+            itemStored.transform.localPosition = Vector3.zero;
+            itemStored.transform.localRotation = Quaternion.identity;
+
             itemStored.GetComponent<Collider>().enabled = false;
             itemStored.GetComponent<PickupItem>().stored = true;
-            hasItem = true;
         }
     }
 
     private void RemoveItem()
     {
-        Destroy(itemStored);
-        hasItem = false;
+        if (itemStored != null)
+        {
+            Destroy(itemStored);
+            itemStored = null;
+        }
     }
 }
