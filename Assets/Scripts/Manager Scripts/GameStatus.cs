@@ -24,6 +24,8 @@ public class GameStatus : MonoBehaviour
     public List<GameObject> prefabs = new List<GameObject>();
     private Dictionary<string, GameObject> prefabLookup;
 
+    public List<PickupItem> returnItems = new List<PickupItem>();
+    public Transform returnItemsSpawn;
 
     private void Awake()
     {
@@ -86,7 +88,7 @@ public class GameStatus : MonoBehaviour
         //Pickup Items
         LoadPickupItems();
 
-
+        LoadReturnItems();
     }
 
     public void Save()
@@ -138,5 +140,14 @@ public class GameStatus : MonoBehaviour
         }
 
         curPickupItems.Clear();
+    }
+
+    private void LoadReturnItems()
+    {
+        returnItemsSpawn = GameObject.Find("Return Item Spawn").transform;
+        foreach (PickupItem obj in returnItems)
+        {
+            Instantiate(obj, returnItemsSpawn);
+        }
     }
 }
