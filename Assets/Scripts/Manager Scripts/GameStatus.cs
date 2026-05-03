@@ -24,8 +24,14 @@ public class GameStatus : MonoBehaviour
     public List<GameObject> prefabs = new List<GameObject>();
     private Dictionary<string, GameObject> prefabLookup;
 
+    //Return Box
     public List<PickupItem> returnItems = new List<PickupItem>();
-    public Transform returnItemsSpawn;
+    private Transform returnItemsSpawn;
+
+    //Player
+    private Vector3 playerPos = new Vector3(-2, 1, 40.3f);
+    private Quaternion playerRot;
+    private Transform player;
 
     private void Awake()
     {
@@ -87,8 +93,10 @@ public class GameStatus : MonoBehaviour
     {
         //Pickup Items
         LoadPickupItems();
-
+        //Return Items
         LoadReturnItems();
+        //Player
+        LoadPlayer();
     }
 
     public void Save()
@@ -112,6 +120,7 @@ public class GameStatus : MonoBehaviour
     public void SaveLab()
     {
         SavePickupItems();
+        SavePlayer();
     }
 
     private void SavePickupItems()
@@ -126,6 +135,13 @@ public class GameStatus : MonoBehaviour
             curItem.stored = item.stored;
             curPickupItems.Add(curItem);
         }
+    }
+
+    private void SavePlayer()
+    {
+        player = GameObject.Find("Player").transform;
+        playerPos = player.position;
+        playerRot = player.rotation;
     }
 
     private void LoadPickupItems()
@@ -149,5 +165,12 @@ public class GameStatus : MonoBehaviour
         {
             Instantiate(obj, returnItemsSpawn);
         }
+    }
+
+    private void LoadPlayer()
+    {
+        player = GameObject.Find("Player").transform;
+        player.position = playerPos;
+        player.rotation = playerRot;
     }
 }

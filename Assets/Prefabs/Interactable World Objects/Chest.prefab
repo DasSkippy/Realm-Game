@@ -265,8 +265,6 @@ MonoBehaviour:
     weight: 15
   - prefab: {fileID: 7694665465538564645, guid: f9a7bbda82b4e3b4d8c44cafac7e6c6a, type: 3}
     weight: 40
-  - prefab: {fileID: 216804285663558891, guid: 5c6327f293ae8a542a9126a5e934091e, type: 3}
-    weight: 15
   - prefab: {fileID: 4761314869518491733, guid: ecb7eed51bfef924780e69e905415b74, type: 3}
     weight: 3
   largeTreasureTable:
@@ -277,7 +275,6 @@ MonoBehaviour:
   - {fileID: 6897942754524888272}
   - {fileID: 4642026409763907405}
   - {fileID: 1580469441909225130}
-  - {fileID: 882220727101558424}
   largeSpawn: {fileID: 882220727101558424}
 --- !u!65 &6920572253742143776
 BoxCollider:
