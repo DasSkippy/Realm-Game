@@ -32,12 +32,12 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
         {
             LoadAnalyzer();
         }
-        else if (loaded && !inventory.full)
+        else if (loaded && !inventory.IsFull())
         {
             inventory.AddItem(activeCrystal);
             EmptyAnalyzer();
         }
-        else if (loaded && inventory.full)
+        else if (loaded && inventory.IsFull())
         {
             gameManager.Title("Inventory is full!", Color.red);
         }

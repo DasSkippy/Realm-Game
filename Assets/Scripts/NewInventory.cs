@@ -1,13 +1,7 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.ExceptionServices;
-using System.Xml.Serialization;
 using RealmGame;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using static UnityEditor.Progress;
+using UnityEngine.InputSystem;
 
 //-------------------------------------------//
 // INVENTORY READ ME:
@@ -41,11 +35,43 @@ public class NewInventory : MonoBehaviour
     private string empty = "empty";
 
     public GameObject HUD;
+    private PlayerControls _controls;
+    private InputAction _drop;
+    private InputAction _scroll;
+    private InputAction _click;
 
     private int currentItems = 0;
     private int currentItemNumber = 0;
 
-    public bool full;
+    void Awake()
+    {
+        _controls = new();
+        _drop = _controls.Default.Drop;
+        _scroll = _controls.Default.Scroll;
+        _click = _controls.Default.Click;
+    }
+
+    private void OnEnable()
+    {
+        _drop.Enable();
+        _scroll.Enable();
+        _click.Enable();
+        
+        _drop.performed += OnDrop;
+        _scroll.performed += OnScroll;
+        _click.performed += OnClick;
+    }
+
+    private void OnDisable()
+    {
+        _drop.Disable();
+        _scroll.Disable();
+        _click.Disable();
+        
+        _drop.performed -= OnDrop;
+        _scroll.performed -= OnScroll;
+        _click.performed -= OnClick;
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -53,26 +79,7 @@ public class NewInventory : MonoBehaviour
         SetEmpty();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        Scroll();
-
-        if (Input.GetKeyDown(KeyCode.Q) && activeItem != null)
-        {
-            Drop();
-        }
-
-        if (Input.GetMouseButtonDown(0))
-            Click();
-
-        if (currentItems == 4)
-            full = true;
-        else if (currentItems < 4)
-            full = false;
-    }
-
-    private void Click()
+    private void OnClick(InputAction.CallbackContext context)
     {
         activeItem?.gameObject.GetComponent<IClickable>()?.OnClick();
     }
@@ -85,22 +92,28 @@ public class NewInventory : MonoBehaviour
         }
     }
 
-    private void Scroll()
+    private void OnScroll(InputAction.CallbackContext context)
     {
-        if (Input.GetAxis("Mouse ScrollWheel") > 0f)
+        float dir = _scroll.ReadValue<float>();
+        if (dir > 0f)
         {
             HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetNextScrollPos();
             SwitchItemPos();
         }
-        if (Input.GetAxis("Mouse ScrollWheel") < 0f)
+        if (dir < 0f)
         {
             HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetNextScrollNeg();
             SwitchItemNeg();
         }
     }
 
-    private void Drop()
+    private void OnDrop(InputAction.CallbackContext context)
     {
+        if (activeItem == null)
+        {
+            return;
+        }
+        
         for (int i = 0; i < pItems.Count; i++)
         {
             if (activeItem.itemName == pItems[i].itemName)
@@ -189,7 +202,7 @@ public class NewInventory : MonoBehaviour
 
     public bool AddItem(string itemName)
     {
-        if (full)
+        if (IsFull())
         {
             return false;
         }
@@ -216,5 +229,10 @@ public class NewInventory : MonoBehaviour
             }
         }
         return false;
+    }
+
+    public bool IsFull()
+    {
+        return currentItems == 4;
     }
 }

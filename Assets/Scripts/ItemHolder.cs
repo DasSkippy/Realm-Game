@@ -19,7 +19,7 @@ public class ItemHolder : MonoBehaviour, IInteractable
 
     public virtual void OnInteract(InteractContextParameters p)
     {
-        if (hasItem && !_gameState.inventory.full)
+        if (hasItem && !_gameState.inventory.IsFull())
         {
             _gameState.inventory.AddItem(itemStored.GetComponent<PickupItem>().itemName);
             RemoveItem();

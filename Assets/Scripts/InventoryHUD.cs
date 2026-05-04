@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class InventoryHUD : MonoBehaviour
@@ -11,9 +12,29 @@ public class InventoryHUD : MonoBehaviour
     public List<Transform> slot = new List<Transform>();
     public float percentScale;
     private NewInventory inventory;
+    private PlayerControls _controls;
+    private InputAction _hotbar;
 
     private int nextScroll;
     private int currentScroll;
+
+    private void Awake()
+    {
+        _controls = new();
+        _hotbar = _controls.Default.Hotbar;
+    }
+
+    private void OnEnable()
+    {
+        _hotbar.Enable();
+        _hotbar.performed += OnHotbar;
+    }
+    
+    private void OnDisable()
+    {
+        _hotbar.Disable();
+        _hotbar.performed -= OnHotbar;
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -24,26 +45,11 @@ public class InventoryHUD : MonoBehaviour
         currentScroll = 0;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnHotbar(InputAction.CallbackContext context)
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            inventory.SetActiveHotbar(0);
-            Highlight(0);
-        } else if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            inventory.SetActiveHotbar(1);
-            Highlight(1);
-        } else if (Input.GetKeyDown (KeyCode.Alpha3))
-        {
-            inventory.SetActiveHotbar(2);
-            Highlight(2);
-        } else if (Input.GetKey(KeyCode.Alpha4))
-        {
-            inventory.SetActiveHotbar(3);
-            Highlight(3);
-        }
+        int val = (int) _hotbar.ReadValue<float>();
+        inventory.SetActiveHotbar(val - 1);
+        Highlight(val - 1);
     }
 
     public void SetNextScrollPos()

@@ -116,6 +116,7 @@ MonoBehaviour:
   sprintSpeed: 8
   gravity: -22
   jumpHeight: 1
+  maxRaycastDistance: 5
   crouchSpeed: 5
   groundCheck: {fileID: 8730274015765816867}
   groundDistance: 0.2
