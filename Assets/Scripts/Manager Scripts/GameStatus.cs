@@ -16,7 +16,7 @@ public class GameStatus : MonoBehaviour
     private bool saved;
     public bool hasLoaded;
 
-    public int day;
+    public int day = 1;
 
     private string[] currentItems = new string[4];
     private int curHealth, curHunger, curStam;
@@ -75,6 +75,13 @@ public class GameStatus : MonoBehaviour
         //{
         //    Load();
         //}
+    }
+
+    public void NextDay()
+    {
+        day++;
+        FindFirstObjectByType<QuotaMachineBehavior>().SetQuota();
+        FindFirstObjectByType<TimerBehavior>().ResetTimer();
     }
 
     public void Load()

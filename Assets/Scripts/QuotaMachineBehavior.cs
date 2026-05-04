@@ -9,8 +9,10 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
     public TextMeshProUGUI myText;
     private NewInventory inventory;
     public int totalQuota;
+    public bool quotaMet;
     public Dictionary<string, int> maxQuota = new Dictionary<string, int>();
-    public Dictionary<string, int> curQuota = new Dictionary<string, int>()
+    public Dictionary<string, int> curQuota = new Dictionary<string, int>();
+    public Dictionary<string, int> originalCurData = new Dictionary<string, int>()
     {
         {"Wood", 0},
         {"Stone", 0},
@@ -23,9 +25,10 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
     private void Start()
     {
         if(!GameStatus.Instance.hasLoaded)
+        {
             SetQuota();
-        
-        SetDisplay();
+        }
+
         inventory = FindFirstObjectByType<NewInventory>();
     }
 
@@ -34,16 +37,20 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         SetBlank();
     }
 
-    private void SetQuota()
+    public void SetQuota()
     {
+        print("set quota");
+        maxQuota.Clear();
+        curQuota = new Dictionary<string, int>(originalCurData);
         int day = GameStatus.Instance.day;
         totalQuota = 0;
         maxQuota.Add("Wood", Random.Range(0, 10 + (day * 2)));
         maxQuota.Add("Stone", Random.Range(0, 10 + (day * 2)));
-        maxQuota.Add("Plastic", Random.Range(0, 10 + (day * 2)));
-        maxQuota.Add("Metal", Random.Range(0, 7 + (day * 2)));
-        maxQuota.Add("Electronics", Random.Range(0, 5 + (day * 2)));
+        maxQuota.Add("Plastic", Random.Range(0, (day * 3) / 6));
+        maxQuota.Add("Metal", Random.Range(0, 5 + (day * 2)));
+        maxQuota.Add("Electronics", Random.Range(0, (day * 3) / 6));
         maxQuota.Add("Gems", Random.Range(0, (day + 1) / 3));
+        SetDisplay();
     }
 
     private void SetQuotaDebug()
@@ -147,5 +154,6 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
     private void QuotaMet()
     {
         myText.text = "QUOTA MET!";
+        quotaMet = true;
     }
 }

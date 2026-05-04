@@ -53,4 +53,10 @@ public class TimerBehavior : MonoBehaviour
         gameManager.Lose("You Ran Out Of Time!");
         stop = true;
     }
+
+    public void ResetTimer()
+    {
+        currentMinute = startingMinute;
+        currentSecond = startingSecond;
+    }
 }

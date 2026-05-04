@@ -90,4 +90,9 @@ public class GameManager : MonoBehaviour
         loseMenu.transform.Find("Lose Text").GetComponent<TextMeshProUGUI>().text = text;
         loseMenu.SetActive(true);
     }
+
+    public void NextDay()
+    {
+        GameStatus.Instance.NextDay();
+    }
 }

@@ -11,6 +11,8 @@ public class CameraController : MonoBehaviour
 
     float xRotation, yRotation;
 
+    public bool canControl = true;
+
     CameraHolder cameraHolder;
 
     private void Start()
@@ -22,7 +24,7 @@ public class CameraController : MonoBehaviour
 
     private void Update()
     {
-        if (!gamePaused)
+        if (!gamePaused && canControl)
         {
             // get mouse input
             float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * sensX;
@@ -37,5 +39,11 @@ public class CameraController : MonoBehaviour
             transform.rotation = Quaternion.Euler(xRotation, yRotation, 0);
             orientation.rotation = Quaternion.Euler(0, yRotation, 0);
         }
+    }
+
+    public void Awaken()
+    {
+        print("awaken");
+        cameraHolder.Awaken();
     }
 }

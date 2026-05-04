@@ -41,6 +41,7 @@ public class PlayerController : MonoBehaviour
     bool isGrounded = true;
 
     public bool gamePaused;
+    public bool canControl = true;
 
     void Awake()
     {
@@ -134,7 +135,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!gamePaused)
+        if (!gamePaused && canControl)
         {
             Gravity();
             MyInput();
