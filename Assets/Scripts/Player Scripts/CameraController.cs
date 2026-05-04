@@ -45,5 +45,6 @@ public class CameraController : MonoBehaviour
     {
         print("awaken");
         cameraHolder.Awaken();
+        FindFirstObjectByType<BedBehavior>().Awaken();
     }
 }

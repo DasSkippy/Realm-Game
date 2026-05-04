@@ -137,6 +137,11 @@ public class HealthHunger : MonoBehaviour
         hunger += amount;
     }
 
+    public void AddHealth(int amount)
+    {
+        health += amount;
+    }
+
     private void Sprint()
     {
         isTicking = true;

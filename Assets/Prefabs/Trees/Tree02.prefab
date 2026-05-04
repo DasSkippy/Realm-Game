@@ -128,6 +128,7 @@ MonoBehaviour:
   - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
   - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
   - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
+  - {fileID: 3660957849926950260, guid: ce6ee63828691eb46b1d2a52ad4fcc93, type: 3}
   dropSpot: {fileID: 5897690129251528405}
   myAnimator: {fileID: 0}
 --- !u!95 &3315859821252826196

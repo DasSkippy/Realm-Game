@@ -580,6 +580,121 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: electronics
+--- !u!1 &1503306563008479067
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7945069823405715448}
+  - component: {fileID: 3017873386643917147}
+  - component: {fileID: 7947710939426810083}
+  - component: {fileID: 4494309866682476354}
+  - component: {fileID: 4312674808529323787}
+  m_Layer: 7
+  m_Name: Apple
+  m_TagString: Item
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &7945069823405715448
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503306563008479067}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.575, y: 0.202, z: 1.421}
+  m_LocalScale: {x: 3.2804, y: 3.2804, z: 3.2804}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4424035161355191035}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &3017873386643917147
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503306563008479067}
+  m_Mesh: {fileID: -472147775963580301, guid: 12bf7c0de8c3b5b4bb67f4f585d5a093, type: 3}
+--- !u!23 &7947710939426810083
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503306563008479067}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 257
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: df7fe48a4062d5448bff2a0f1470487e, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4494309866682476354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503306563008479067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 262f964e34396744a9940ccfb9e357af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemName: apple
+--- !u!114 &4312674808529323787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503306563008479067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1331882c715f34fa1b340b56481f5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  feedAmount: 15
+  healAmount: 10
 --- !u!1 &1894425052708732388
 GameObject:
   m_ObjectHideFlags: 0
@@ -1446,6 +1561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   feedAmount: 50
+  healAmount: 0
 --- !u!1 &4791128244344629472
 GameObject:
   m_ObjectHideFlags: 0
@@ -1676,6 +1792,7 @@ Transform:
   - {fileID: 307197367529666575}
   - {fileID: 6499892052914142736}
   - {fileID: 2062070207875055387}
+  - {fileID: 7945069823405715448}
   m_Father: {fileID: 3211723644681083519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &488095930019253665
@@ -1710,6 +1827,7 @@ MonoBehaviour:
   - {fileID: 1458648683492694423}
   - {fileID: 3596200557682337125}
   - {fileID: 1508024956631364211}
+  - {fileID: 4494309866682476354}
   activeItem: {fileID: 0}
   dropLocation: {fileID: 9115980986046165144}
   pItems:
@@ -1727,6 +1845,7 @@ MonoBehaviour:
   - {fileID: 3389785168744779151, guid: 5c6327f293ae8a542a9126a5e934091e, type: 3}
   - {fileID: 8878326888696667850, guid: ecb7eed51bfef924780e69e905415b74, type: 3}
   - {fileID: 3685633226267339638, guid: b919ac6ebff25634aaa46affb7dc9710, type: 3}
+  - {fileID: 3078261580412199031, guid: ce6ee63828691eb46b1d2a52ad4fcc93, type: 3}
   myPlayer: {fileID: 0}
   myPrompt: {fileID: 0}
   throwStrength: 2

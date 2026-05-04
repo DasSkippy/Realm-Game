@@ -7,6 +7,7 @@ public class BedBehavior : MonoBehaviour, IInteractable
     public QuotaMachineBehavior quotaMachine;
     public GameObject myCamera;
     public Transform sleepPos;
+    public int minHungerDrain, maxHungerDrain;
 
     public void OnInteract(InteractContextParameters p)
     {
@@ -25,5 +26,10 @@ public class BedBehavior : MonoBehaviour, IInteractable
     private void Sleep()
     {
         myCamera.GetComponent<CameraHolder>().Sleep(sleepPos);
+    }
+
+    public void Awaken()
+    {
+        FindFirstObjectByType<HealthHunger>().AddHunger(-Random.Range(minHungerDrain, maxHungerDrain));
     }
 }

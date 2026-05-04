@@ -5,6 +5,7 @@ using RealmGame.Event;
 public class FoodBehavior : MonoBehaviour, IClickable
 {
     public int feedAmount;
+    public int healAmount;
     HealthHunger healthHunger;
     NewInventory inventory;
 
@@ -18,5 +19,6 @@ public class FoodBehavior : MonoBehaviour, IClickable
     {
         inventory.RemoveItem();
         healthHunger.AddHunger(feedAmount);
+        healthHunger.AddHealth(healAmount);
     }
 }
