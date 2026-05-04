@@ -25,7 +25,7 @@ public class ItemHolder : MonoBehaviour, IInteractable
 
     public virtual void OnInteract(InteractContextParameters p)
     {
-        if (hasItem && !_gameState.inventory.IsFull())
+        if (HasItem && !_gameState.inventory.IsFull())
         {
             Debug.Log("Removing item from shelf");
 
