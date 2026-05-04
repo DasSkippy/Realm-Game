@@ -15492,6 +15492,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2318551461042174055}
     - target: {fileID: 5147093692110245453, guid: 3b98d698b8bce434ca5a8e58f8a7f0b1, type: 3}
+      propertyPath: loseMenu
+      value: 
+      objectReference: {fileID: 4303258872413150606}
+    - target: {fileID: 5147093692110245453, guid: 3b98d698b8bce434ca5a8e58f8a7f0b1, type: 3}
       propertyPath: pauseMenu
       value: 
       objectReference: {fileID: 2083787562132396062}
@@ -15615,11 +15619,55 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2350180483457872564, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4303258872413150607}
+    - target: {fileID: 2350180483457872564, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 2350180483457872564, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LoseUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4547146125875515624, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4303258872413150607}
+    - target: {fileID: 4547146125875515624, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: MainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4547146125875515624, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LoseUI, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7459112254906015050, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4303258872413150607}
   m_SourcePrefab: {fileID: 100100000, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+--- !u!1 &4303258872413150606 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7459112254906015050, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+  m_PrefabInstance: {fileID: 4303258872413150605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4303258872413150607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4303258872413150606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d5b13a4a685f9043b112c9ddcf6b2d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &4605675437836904169
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -8,12 +8,14 @@ public class TimerBehavior : MonoBehaviour
     int startingSecond = 0;
     public int currentMinute;
     public int currentSecond;
+    private GameManager gameManager;
 
     TextMeshProUGUI myText;
     bool stop;
 
     private void Start()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
         currentMinute = startingMinute;
         currentSecond = startingSecond;
         myText = GetComponent<TextMeshProUGUI>();
@@ -48,6 +50,7 @@ public class TimerBehavior : MonoBehaviour
     private void TimesUp()
     {
         Debug.Log("Times up");
+        gameManager.Lose("You Ran Out Of Time!");
         stop = true;
     }
 }

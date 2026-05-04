@@ -8,8 +8,8 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI titleText;
-    public GameObject inGameUI, pauseMenu;
-    private bool paused;
+    public GameObject inGameUI, pauseMenu, loseMenu;
+    private bool paused, stopGame;
 
     private void Start()
     {
@@ -26,14 +26,14 @@ public class GameManager : MonoBehaviour
             Title("Welcome to the Game!", Color.yellow);
         }
 
-        if(Input.GetKeyDown(KeyCode.Escape))
+        if(Input.GetKeyDown(KeyCode.Escape) && !stopGame)
         {
             paused = !paused;
         }
 
-        if (paused)
+        if (paused && !stopGame)
             Pause();
-        else
+        else if (!paused && !stopGame)
             Resume();
     }
 
@@ -79,5 +79,15 @@ public class GameManager : MonoBehaviour
         Cursor.visible = true;
         Time.timeScale = 0f;
         paused = true;
+    }
+
+    public void Lose(string text)
+    {
+        stopGame = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 0f;
+        loseMenu.transform.Find("Lose Text").GetComponent<TextMeshProUGUI>().text = text;
+        loseMenu.SetActive(true);
     }
 }

@@ -26,6 +26,8 @@ public class HealthHunger : MonoBehaviour
     public Image bar;
     private Color barColor;
 
+    private GameManager gameManager;
+
     private void Start()
     {
         playerController = FindFirstObjectByType<PlayerController>();
@@ -35,6 +37,7 @@ public class HealthHunger : MonoBehaviour
         StartCoroutine(GetHungry());
         ableToSprint = true;
         barColor = bar.color;
+        gameManager = FindFirstObjectByType<GameManager>();
     }
 
     private void Update()
@@ -52,6 +55,10 @@ public class HealthHunger : MonoBehaviour
             hunger = 0;
         if (health < 0)
             health = 0;
+        if(health == 0)
+        {
+            Die();
+        }
 
         if (hunger <= 0 && !starving)
         {
@@ -171,5 +178,10 @@ public class HealthHunger : MonoBehaviour
         ableToSprint = false;
         isStamEmpty = false;
         StartCoroutine(RefillStam());
+    }
+
+    private void Die()
+    {
+        gameManager.Lose("You Died!");
     }
 }

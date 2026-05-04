@@ -519,6 +519,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1136386474}
     - target: {fileID: 5147093692110245453, guid: 3b98d698b8bce434ca5a8e58f8a7f0b1, type: 3}
+      propertyPath: loseMenu
+      value: 
+      objectReference: {fileID: 281458245}
+    - target: {fileID: 5147093692110245453, guid: 3b98d698b8bce434ca5a8e58f8a7f0b1, type: 3}
       propertyPath: pauseMenu
       value: 
       objectReference: {fileID: 1085636796}
@@ -724,6 +728,11 @@ PrefabInstance:
 --- !u!1 &281458244 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 689794847834531883, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+  m_PrefabInstance: {fileID: 281458243}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &281458245 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7459112254906015050, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
   m_PrefabInstance: {fileID: 281458243}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &289794868 stripped
