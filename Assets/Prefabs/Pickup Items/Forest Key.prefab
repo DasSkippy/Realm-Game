@@ -106,6 +106,7 @@ MonoBehaviour:
   stored: 0
   spawnedInScene: 0
   itemName: forest_key
+  hotBarName: Forrest Key
 --- !u!135 &6142417975444412694
 SphereCollider:
   m_ObjectHideFlags: 0

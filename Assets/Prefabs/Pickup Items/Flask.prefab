@@ -155,7 +155,9 @@ MonoBehaviour:
   player: {fileID: 0}
   prompt: {fileID: 0}
   stored: 0
+  spawnedInScene: 0
   itemName: flask
+  hotBarName: Flask
 --- !u!114 &-6638300098730774572
 MonoBehaviour:
   m_ObjectHideFlags: 0

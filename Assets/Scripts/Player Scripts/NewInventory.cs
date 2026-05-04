@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Globalization;
 using RealmGame;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 //-------------------------------------------//
 // INVENTORY READ ME:
@@ -31,6 +33,7 @@ public class NewInventory : MonoBehaviour
     PickupItem drop;
     public GameObject myPlayer, myPrompt;
     public float throwStrength;
+    public GameObject myHotbarText;
 
     private string empty = "empty";
 
@@ -76,6 +79,7 @@ public class NewInventory : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        myHotbarText = GameObject.Find("Hotbar Text");
         SetEmpty();
     }
 
@@ -180,6 +184,7 @@ public class NewInventory : MonoBehaviour
                 {
                     activeItem = items[i];
                     activeItem.gameObject.SetActive(true);
+                    DisplayHotbarText();
                     break;
                 }
             }
@@ -243,5 +248,21 @@ public class NewInventory : MonoBehaviour
         {
             AddItem(item);
         }
+    }
+
+    public static string ToTitleCase(string input)
+    {
+        if (string.IsNullOrEmpty(input))
+            return input;
+
+        string withSpaces = input.Replace("_", " ");
+        TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
+
+        return textInfo.ToTitleCase(withSpaces);
+    }
+
+    private void DisplayHotbarText()
+    {
+        myHotbarText.GetComponent<FadeTextLoop>().Show(ToTitleCase(activeItem.itemName));
     }
 }

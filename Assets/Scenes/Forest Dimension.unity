@@ -1461,6 +1461,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+--- !u!1 &957343513 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8625896400137204803, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+  m_PrefabInstance: {fileID: 957343512}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &959551008
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2371,6 +2376,10 @@ PrefabInstance:
       propertyPath: HUD
       value: 
       objectReference: {fileID: 2028950969}
+    - target: {fileID: 488095930019253665, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
+      propertyPath: myHotbarText
+      value: 
+      objectReference: {fileID: 957343513}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position

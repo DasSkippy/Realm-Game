@@ -104,7 +104,9 @@ MonoBehaviour:
   player: {fileID: 0}
   prompt: {fileID: 0}
   stored: 0
+  spawnedInScene: 0
   itemName: yellow_crystal
+  hotBarName: Yellow Crystal
 --- !u!135 &8889864106939672071
 SphereCollider:
   m_ObjectHideFlags: 0

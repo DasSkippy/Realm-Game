@@ -4921,6 +4921,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2080083236463441959, guid: 40d47deaca22b9e4cbe24ddd6fc02670, type: 3}
   m_PrefabInstance: {fileID: 293900302}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &650332569 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8625896400137204803, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+  m_PrefabInstance: {fileID: 4303258872413150605}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &660778578
 GameObject:
   m_ObjectHideFlags: 0
@@ -15530,14 +15535,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 1007709463387873591, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_margin.x
-      value: -103.68773
-      objectReference: {fileID: 0}
-    - target: {fileID: 1007709463387873591, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_margin.y
-      value: -61.305977
-      objectReference: {fileID: 0}
     - target: {fileID: 1416719887877981046, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -15618,18 +15615,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3903833814777581468, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7995072065672409547, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 194
-      objectReference: {fileID: 0}
-    - target: {fileID: 7995072065672409547, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -247
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15655,6 +15640,10 @@ PrefabInstance:
       propertyPath: myPrompt
       value: 
       objectReference: {fileID: 8687357447167722672}
+    - target: {fileID: 488095930019253665, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
+      propertyPath: myHotbarText
+      value: 
+      objectReference: {fileID: 650332569}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position
