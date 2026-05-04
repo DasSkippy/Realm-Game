@@ -35,6 +35,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
     private void Update()
     {
         SetBlank();
+        print("TotalQuota: " + totalQuota);
     }
 
     public void SetQuota()
@@ -43,7 +44,6 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         maxQuota.Clear();
         curQuota = new Dictionary<string, int>(originalCurData);
         int day = GameStatus.Instance.day;
-        totalQuota = 0;
         maxQuota.Add("Wood", Random.Range(0, 10 + (day * 2)));
         maxQuota.Add("Stone", Random.Range(0, 10 + (day * 2)));
         maxQuota.Add("Plastic", Random.Range(0, (day * 3) / 6));
@@ -141,7 +141,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
         int index = 0;
         foreach(KeyValuePair<string, int> pair in maxQuota)
         {
-            if(pair.Value == curQuota[pair.Key])
+            if(pair.Value != 0 && pair.Value == curQuota[pair.Key])
             {
                 index++;
                 Debug.Log(curQuota[pair.Key] + "/" + pair.Value);

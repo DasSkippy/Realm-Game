@@ -4,7 +4,7 @@ using RealmGame.Event;
 
 public class BedBehavior : MonoBehaviour, IInteractable
 {
-    QuotaMachineBehavior quotaMachine;
+    public QuotaMachineBehavior quotaMachine;
     public GameObject myCamera;
     public Transform sleepPos;
 
