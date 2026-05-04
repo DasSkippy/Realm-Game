@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using TMPro;
 
 public class CurPickupItem
 {
@@ -16,7 +17,7 @@ public class GameStatus : MonoBehaviour
     private bool saved;
     public bool hasLoaded;
 
-    public int day = 1;
+    public int day;
 
     private string[] currentItems = new string[4];
     private int curHealth, curHunger, curStam;
@@ -60,6 +61,7 @@ public class GameStatus : MonoBehaviour
 
     private void Start()
     {
+        day = 1;
         if(Instance != null)
         {
             Destroy(this.gameObject);
@@ -71,10 +73,7 @@ public class GameStatus : MonoBehaviour
 
     private void Update()
     {
-        //if(Input.GetKeyDown(KeyCode.P))
-        //{
-        //    Load();
-        //}
+        GameObject.Find("Day Text").GetComponent<TextMeshProUGUI>().text = "Day: " + day;
     }
 
     public void NextDay()
