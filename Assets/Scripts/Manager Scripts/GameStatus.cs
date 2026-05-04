@@ -20,12 +20,12 @@ public class GameStatus : MonoBehaviour
 
     private string[] currentItems = new string[4];
     private int curHealth, curHunger, curStam;
-    public int curMinute, curSecond; 
+    private int curMinute, curSecond; 
 
     //PickupItems
     private List<CurPickupItem> curPickupItems = new List<CurPickupItem>();
-    public List<GameObject> prefabs = new List<GameObject>();
-    private Dictionary<string, GameObject> prefabLookup;
+    public List<PickupItem> prefabs = new List<PickupItem>();
+    private Dictionary<string, PickupItem> prefabLookup;
 
     //Return Box
     public List<PickupItem> returnItems = new List<PickupItem>();
@@ -37,16 +37,20 @@ public class GameStatus : MonoBehaviour
     private Transform player;
 
     //Quota
-    public Dictionary<string, int> maxQuotaGS = new Dictionary<string, int>();
-    public Dictionary<string, int> curQuotaGS = new Dictionary<string, int>();
+    private Dictionary<string, int> maxQuotaGS = new Dictionary<string, int>();
+    private Dictionary<string, int> curQuotaGS = new Dictionary<string, int>();
+
+    //Analyzer
+    private string crystalName;
 
     private void Awake()
     {
-        prefabLookup = new Dictionary<string, GameObject>();
+        prefabLookup = new Dictionary<string, PickupItem>();
+        prefabs = FindFirstObjectByType<NewInventory>().pItems;
 
-        foreach (GameObject prefab in prefabs)
+        foreach (PickupItem prefab in prefabs)
         {
-            PickupItem p = prefab.GetComponent<PickupItem>();
+            PickupItem p = prefab;
             if (p != null)
             {
                 prefabLookup[p.itemName] = prefab;
@@ -120,6 +124,7 @@ public class GameStatus : MonoBehaviour
         SavePickupItems();
         SavePlayer();
         SaveQuota();
+        crystalName = FindFirstObjectByType<CrystalAnalyzer>().activeCrystal?.crystalName;
     }
 
     public void LoadLab()
@@ -132,6 +137,8 @@ public class GameStatus : MonoBehaviour
         LoadPlayer();
         //Quota
         LoadQuota();
+        //Analyzer
+        FindFirstObjectByType<CrystalAnalyzer>().LoadAnalyzerFromGS(crystalName);
     }
 
     private void SavePickupItems()
@@ -139,6 +146,7 @@ public class GameStatus : MonoBehaviour
         PickupItem[] findAllItems = FindObjectsByType<PickupItem>(FindObjectsSortMode.None);
         foreach (PickupItem item in findAllItems)
         {
+            if(item.spawnedInScene) { continue; }
             CurPickupItem curItem = new CurPickupItem();
             curItem.prefabName = item.itemName;
             curItem.position = item.transform.position;
@@ -166,9 +174,9 @@ public class GameStatus : MonoBehaviour
     {
         foreach (CurPickupItem item in curPickupItems)
         {
-            if (prefabLookup.TryGetValue(item.prefabName, out GameObject prefab))
+            if (prefabLookup.TryGetValue(item.prefabName, out PickupItem prefab))
             {
-                GameObject newItem = Instantiate(prefab, item.position, item.rotation);
+                GameObject newItem = Instantiate(prefab.gameObject, item.position, item.rotation);
                 newItem.GetComponent<PickupItem>().stored = item.stored;
             }
         }

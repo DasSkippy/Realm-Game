@@ -37,7 +37,7 @@ public class Raycast : MonoBehaviour
         if(Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit hit2, maxDistance, LayerMask.GetMask("Item")))
         {
             InteractContextParameters param = null;
-            //Debug.Log(hit2.collider.name);
+            Debug.Log(hit2.collider.name);
             var interact = hit2.collider.GetComponent<IInteractable>();
 
             if (hit2.collider.CompareTag("Item"))

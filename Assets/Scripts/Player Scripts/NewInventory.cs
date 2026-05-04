@@ -13,7 +13,7 @@ using static UnityEditor.Progress;
 // INVENTORY READ ME:
 // ===================
 // When adding new inventory items you must create a pickup item with the rigidbody and collider,
-// give it the pickupItem script, name it accordingly, and tag it as an Item. Then you must add that prefab to the
+// give it the pickupItem script, name it accordingly, tag and layer it as an Item. Then you must add that prefab to the
 // "pItems" list on inventory under the main camera component as well as add it to the prefab folder under Assets
 //
 // Then you must create an item for the inventory to show in the players hand. To do this, add your pickup
@@ -119,7 +119,6 @@ public class NewInventory : MonoBehaviour
 
     public void RemoveItem()
     {
-        print("here3");
         activeItem.gameObject.SetActive(false);
         activeItem = null;
         currentItems--;
@@ -179,7 +178,7 @@ public class NewInventory : MonoBehaviour
 
     public void AddItemFromPickup(PickupItem i)
     {
-        //print(i.itemName);
+        print(i.itemName);
         bool result = AddItem(i.itemName);
 
         if (result)

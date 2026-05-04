@@ -31,7 +31,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     {
         if (!loaded)
         {
-            LoadAnalyzer();
+            LoadAnalyzer(inventory.activeItem.itemName);
         }
         else if (loaded && !inventory.full)
         {
@@ -44,11 +44,11 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
         }
     }
 
-    private void LoadAnalyzer()
+    private void LoadAnalyzer(string crystalName)
     {
         foreach (Crystal crystal in crystals)
         {
-            if (inventory.activeItem.itemName == crystal.crystalName)
+            if (crystalName == crystal.crystalName)
             {
                 crystal.crystalObj.SetActive(true);
                 loaded = true;
@@ -58,6 +58,20 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
             }
         }
         gameManager.Title("You are not holding a compatible crystal!", Color.red);
+    }
+
+    public void LoadAnalyzerFromGS(string crystalName)
+    {
+        foreach (Crystal crystal in crystals)
+        {
+            if (crystalName == crystal.crystalName)
+            {
+                crystal.crystalObj.SetActive(true);
+                loaded = true;
+                activeCrystal = crystal;
+                return;
+            }
+        }
     }
 
     private void EmptyAnalyzer()

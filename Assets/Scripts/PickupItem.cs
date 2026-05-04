@@ -12,6 +12,7 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     public bool stored;
     private Rigidbody rb;
+    public bool spawnedInScene;
 
     private static GameState _gameState;
 

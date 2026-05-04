@@ -15409,6 +15409,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3605682554810988650, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+      propertyPath: spawnedInScene
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8424401211070948439, guid: f57787d400387ce4a99331c220f3c795, type: 3}
       propertyPath: m_Name
       value: Cave Key
@@ -15845,6 +15849,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 977335203}
     m_Modifications:
+    - target: {fileID: 516420798472021152, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+      propertyPath: spawnedInScene
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
       propertyPath: m_Name
       value: Forrest Key
