@@ -7301,7 +7301,7 @@ GameObject:
   - component: {fileID: 927713769}
   - component: {fileID: 927713768}
   m_Layer: 0
-  m_Name: Forrest Key
+  m_Name: Forest Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14525,8 +14525,8 @@ MonoBehaviour:
     crystalName: yellow_crystal
     sceneName: 
   - crystalObj: {fileID: 927713767}
-    crystalName: forrest_key
-    sceneName: Forrest Dimension
+    crystalName: forest_key
+    sceneName: Forest Dimension
   activeCrystal:
     crystalObj: {fileID: 0}
     crystalName: 
@@ -15643,10 +15643,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 97242790560957571, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: m_Name
-      value: Forrest Key
-      objectReference: {fileID: 0}
     - target: {fileID: 488095930019253665, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: HUD
       value: 
@@ -15659,10 +15655,6 @@ PrefabInstance:
       propertyPath: myPrompt
       value: 
       objectReference: {fileID: 8687357447167722672}
-    - target: {fileID: 1352094962937363371, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: itemName
-      value: forrest_key
-      objectReference: {fileID: 0}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position
@@ -15715,8 +15707,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3724911486964922628, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

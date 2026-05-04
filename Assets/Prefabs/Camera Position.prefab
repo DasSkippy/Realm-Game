@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3776049032275951208}
   - component: {fileID: 1352094962937363371}
   m_Layer: 0
-  m_Name: Green Crystal
+  m_Name: Forest Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 262f964e34396744a9940ccfb9e357af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemName: green_crystal
+  itemName: forest_key
 --- !u!1 &514421939046714621
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,7 +113,6 @@ GameObject:
   - component: {fileID: 409651807076475213}
   - component: {fileID: 6700920029719203463}
   - component: {fileID: 7594892082770774004}
-  - component: {fileID: 3724911486964922628}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -177,7 +176,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 447
+    m_Bits: 959
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -257,19 +256,6 @@ MonoBehaviour:
   sensY: 200
   orientation: {fileID: 0}
   gamePaused: 0
---- !u!114 &3724911486964922628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 514421939046714621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e822966e51d73064c864ca750a8916ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxDistance: 5
 --- !u!1 &997477748486168534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,7 +1179,7 @@ GameObject:
   - component: {fileID: 3927812562872449128}
   - component: {fileID: 1458648683492694423}
   - component: {fileID: 8263603981766547788}
-  - component: {fileID: 2062754818802709110}
+  - component: {fileID: 3162481980461587945}
   m_Layer: 0
   m_Name: Axe
   m_TagString: Item
@@ -1304,7 +1290,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2062754818802709110
+--- !u!114 &3162481980461587945
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1313,12 +1299,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4752460417981286164}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f037c3c7a6cbc946997df9ae20a7740, type: 3}
+  m_Script: {fileID: 11500000, guid: 2664a9632b5941c449f16338e864ed6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 20
-  maxDistance: 4
-  myCamera: {fileID: 3211723644681083519}
+  maxDistance: 5
+  breakTime: 4
+  damage: 10
 --- !u!1 &4781748268501383126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1718,7 +1704,6 @@ MonoBehaviour:
   myPrompt: {fileID: 0}
   throwStrength: 2
   HUD: {fileID: 0}
-  full: 0
 --- !u!1 &5718611620366402578
 GameObject:
   m_ObjectHideFlags: 0

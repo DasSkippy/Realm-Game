@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Cave Dimension.unity
     guid: d2956f595eb0d42449f678c82b22dfc1
   - enabled: 1
-    path: Assets/Scenes/Forrest Dimension.unity
+    path: Assets/Scenes/Forest Dimension.unity
     guid: 573da943e6bc8414fbbae5164973d29e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
