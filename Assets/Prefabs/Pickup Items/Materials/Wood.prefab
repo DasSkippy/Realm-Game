@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3146732745966886725}
   - component: {fileID: 8402501494395801801}
   - component: {fileID: 5655354204274125842}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wood
   m_TagString: Item
   m_Icon: {fileID: 0}
@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 9194279779972074425}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.268413, y: 0.609, z: 58.990032}
-  m_LocalScale: {x: 0.31193182, y: 0.31193182, z: 0.31193182}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.24908799, y: 0.24908799, z: 0.24908799}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -124,6 +124,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   prompt: {fileID: 0}
+  stored: 0
+  spawnedInScene: 0
   itemName: wood
 --- !u!54 &5655354204274125842
 Rigidbody:
@@ -148,7 +150,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1

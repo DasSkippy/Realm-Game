@@ -1,0 +1,26 @@
+using UnityEngine;
+using RealmGame;
+using RealmGame.Event;
+
+public class ReturnBoxBehavior : MonoBehaviour, IInteractable
+{
+    private NewInventory inventory;
+
+    private void Start()
+    {
+        inventory = FindFirstObjectByType<NewInventory>();
+    }
+
+    public void OnInteract(InteractContextParameters p)
+    {
+        foreach (PickupItem item in inventory.pItems)
+        {
+            if(inventory.activeItem?.itemName == item.itemName)
+            {
+                GameStatus.Instance.returnItems.Add(item);
+                inventory.RemoveItem();
+                break;
+            }
+        }
+    }
+}

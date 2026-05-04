@@ -9,6 +9,7 @@ public class Crystal
 {
     public GameObject crystalObj;
     public string crystalName;
+    public string sceneName;
 }
 
 public class CrystalAnalyzer : MonoBehaviour, IInteractable
@@ -17,8 +18,8 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     private NewInventory inventory;
     private GameManager gameManager; 
 
-    private string activeCrystal = "";
-    private bool loaded = false;
+    public Crystal activeCrystal = null;
+    public bool loaded = false;
 
     private void Start()
     {
@@ -30,48 +31,66 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     {
         if (!loaded)
         {
-            LoadAnalyzer();
+            LoadAnalyzer(inventory.activeItem.itemName);
         }
         else if (loaded && !inventory.IsFull())
         {
-            inventory.AddItem(activeCrystal);
+            inventory.AddItem(activeCrystal.crystalName);
             EmptyAnalyzer();
         }
         else if (loaded && inventory.IsFull())
         {
             gameManager.Title("Inventory is full!", Color.red);
         }
-        Debug.Log("hello");
     }
 
-    private void LoadAnalyzer()
+    private void LoadAnalyzer(string crystalName)
     {
         foreach (Crystal crystal in crystals)
         {
-            if (inventory.activeItem.itemName == crystal.crystalName)
+            if (crystalName == crystal.crystalName)
             {
                 crystal.crystalObj.SetActive(true);
                 loaded = true;
                 inventory.RemoveItem();
-                activeCrystal = crystal.crystalName;
+                activeCrystal = crystal;
                 return;
             }
         }
         gameManager.Title("You are not holding a compatible crystal!", Color.red);
     }
 
+    public void LoadAnalyzerFromGS(string crystalName)
+    {
+        foreach (Crystal crystal in crystals)
+        {
+            if (crystalName == crystal.crystalName)
+            {
+                crystal.crystalObj.SetActive(true);
+                loaded = true;
+                activeCrystal = crystal;
+                return;
+            }
+        }
+    }
+
     private void EmptyAnalyzer()
     {
         foreach (Crystal crystal in crystals)
         {
-            if (crystal.crystalName == activeCrystal)
+            if (crystal.crystalName == activeCrystal.crystalName)
             {
                 crystal.crystalObj.SetActive(false);
                 loaded = false;
-                activeCrystal = "";
+                activeCrystal = null;
                 return;
             }
         }
+    }
+
+    public string GetScene()
+    {
+        return activeCrystal.sceneName;
     }
 }
 

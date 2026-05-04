@@ -10,16 +10,30 @@ public class PickupItem : MonoBehaviour, IInteractable
     public GameObject player;
     public GameObject prompt;
 
+    public bool stored;
+    private Rigidbody rb;
+    public bool spawnedInScene;
+
     private static GameState _gameState;
 
     public string itemName;
 
     public void Start()
     {
+        rb = GetComponent<Rigidbody>();
+
         if (!_gameState)
         {
             _gameState = GameObject.Find("GameState").GetComponent<GameState>();
         }
+    }
+
+    private void Update()
+    {
+        if (stored)
+            rb.isKinematic = true;
+        else
+            rb.isKinematic = false;
     }
 
     public virtual void OnInteract(InteractContextParameters p)

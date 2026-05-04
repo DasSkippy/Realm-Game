@@ -1,0 +1,215 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System;
+
+public class CurPickupItem
+{
+    public string prefabName;
+    public Vector3 position;
+    public Quaternion rotation;
+    public bool stored;
+};
+
+public class GameStatus : MonoBehaviour
+{
+    public static GameStatus Instance;
+    private bool saved;
+    public bool hasLoaded;
+
+    public int day;
+
+    private string[] currentItems = new string[4];
+    private int curHealth, curHunger, curStam;
+    private int curMinute, curSecond; 
+
+    //PickupItems
+    private List<CurPickupItem> curPickupItems = new List<CurPickupItem>();
+    public List<PickupItem> prefabs = new List<PickupItem>();
+    private Dictionary<string, PickupItem> prefabLookup;
+
+    //Return Box
+    public List<PickupItem> returnItems = new List<PickupItem>();
+    private Transform returnItemsSpawn;
+
+    //Player
+    private Vector3 playerPos = new Vector3(-2, 1, 40.3f);
+    private Quaternion playerRot;
+    private Transform player;
+
+    //Quota
+    private Dictionary<string, int> maxQuotaGS = new Dictionary<string, int>();
+    private Dictionary<string, int> curQuotaGS = new Dictionary<string, int>();
+
+    //Analyzer
+    private string crystalName;
+
+    private void Awake()
+    {
+        prefabLookup = new Dictionary<string, PickupItem>();
+        prefabs = FindFirstObjectByType<NewInventory>().pItems;
+
+        foreach (PickupItem prefab in prefabs)
+        {
+            PickupItem p = prefab;
+            if (p != null)
+            {
+                prefabLookup[p.itemName] = prefab;
+            }
+        }
+    }
+
+    private void Start()
+    {
+        if(Instance != null)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+        GameObject.DontDestroyOnLoad(this.gameObject);
+    }
+
+    private void Update()
+    {
+        //if(Input.GetKeyDown(KeyCode.P))
+        //{
+        //    Load();
+        //}
+    }
+
+    public void Load()
+    {
+        if (saved)
+        {
+            print("load");
+            //Inv items
+            NewInventory inventory = FindFirstObjectByType<NewInventory>();
+            inventory.LoadInventory(currentItems);
+
+            //health, hunger, stamina
+            HealthHunger healthHunger = FindFirstObjectByType<HealthHunger>();
+            healthHunger.health = curHealth;
+            healthHunger.hunger = curHunger;
+            healthHunger.stamina = curStam;
+
+            //Timer
+            TimerBehavior timerBehavior = FindFirstObjectByType<TimerBehavior>();
+            timerBehavior.currentMinute = curMinute;
+            timerBehavior.currentSecond = curSecond;
+
+        }
+    }
+
+
+    public void Save()
+    {
+        print("saved");
+        saved = true;
+        NewInventory inventory = FindFirstObjectByType<NewInventory>();
+        currentItems = inventory.InvItems;
+
+        HealthHunger healthHunger = FindFirstObjectByType<HealthHunger>();
+        curHealth = healthHunger.health;
+        curHunger = healthHunger.hunger;
+        curStam = healthHunger.stamina;
+
+        TimerBehavior timerBehavior = FindFirstObjectByType<TimerBehavior>();
+        curMinute = timerBehavior.currentMinute;
+        curSecond = timerBehavior.currentSecond;
+
+    }
+
+    public void SaveLab()
+    {
+        SavePickupItems();
+        SavePlayer();
+        SaveQuota();
+        crystalName = FindFirstObjectByType<CrystalAnalyzer>().activeCrystal?.crystalName;
+    }
+
+    public void LoadLab()
+    {
+        //Pickup Items
+        LoadPickupItems();
+        //Return Items
+        LoadReturnItems();
+        //Player
+        LoadPlayer();
+        //Quota
+        LoadQuota();
+        //Analyzer
+        FindFirstObjectByType<CrystalAnalyzer>().LoadAnalyzerFromGS(crystalName);
+    }
+
+    private void SavePickupItems()
+    {
+        PickupItem[] findAllItems = FindObjectsByType<PickupItem>(FindObjectsSortMode.None);
+        foreach (PickupItem item in findAllItems)
+        {
+            if(item.spawnedInScene) { continue; }
+            CurPickupItem curItem = new CurPickupItem();
+            curItem.prefabName = item.itemName;
+            curItem.position = item.transform.position;
+            curItem.rotation = item.transform.rotation;
+            curItem.stored = item.stored;
+            curPickupItems.Add(curItem);
+        }
+    }
+
+    private void SavePlayer()
+    {
+        player = GameObject.Find("Player").transform;
+        playerPos = player.position;
+        playerRot = player.rotation;
+    }
+
+    private void SaveQuota()
+    {
+        var quotaMachine = FindFirstObjectByType<QuotaMachineBehavior>();
+        maxQuotaGS = new Dictionary<string, int>(quotaMachine.maxQuota);
+        curQuotaGS = new Dictionary<string, int>(quotaMachine.curQuota);
+    }
+
+    private void LoadPickupItems()
+    {
+        foreach (CurPickupItem item in curPickupItems)
+        {
+            if (prefabLookup.TryGetValue(item.prefabName, out PickupItem prefab))
+            {
+                GameObject newItem = Instantiate(prefab.gameObject, item.position, item.rotation);
+                newItem.GetComponent<PickupItem>().stored = item.stored;
+            }
+        }
+
+        curPickupItems.Clear();
+    }
+
+    private void LoadReturnItems()
+    {
+        returnItemsSpawn = GameObject.Find("Return Item Spawn").transform;
+        foreach (PickupItem obj in returnItems)
+        {
+            Instantiate(obj, returnItemsSpawn);
+        }
+        returnItems.Clear();
+    }
+
+    private void LoadPlayer()
+    {
+        player = GameObject.Find("Player").transform;
+        player.position = playerPos;
+        player.rotation = playerRot;
+    }
+
+    private void LoadQuota()
+    {
+        if(saved)
+        {
+            hasLoaded = true;
+            var quotaMachine = FindFirstObjectByType<QuotaMachineBehavior>();
+            quotaMachine.maxQuota = new Dictionary<string, int>(maxQuotaGS);
+            quotaMachine.curQuota = new Dictionary<string, int>(curQuotaGS);
+            quotaMachine.SetDisplay();
+        }
+    }
+}

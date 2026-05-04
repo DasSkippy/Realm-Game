@@ -1,0 +1,208 @@
+using RealmGame;
+using RealmGame.Event;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
+
+public class PlayerController : MonoBehaviour
+{
+    CharacterController myController;
+
+    public GameObject myCamera;
+    private Animator myAnimator;
+    private Animator itemAnimator;
+    private PlayerControls _controls;
+    private InputAction _move;
+    private InputAction _interact;
+    private InputAction _jump;
+    private InputAction _crouch;
+    private InputAction _sprint;
+
+    public float walkSpeed;
+    public float sprintSpeed;
+    [HideInInspector]
+    public bool isSprinting = false;
+    [HideInInspector]
+    public bool canSprint = true;
+    public float gravity = -22f;
+    public float jumpHeight;
+    [FormerlySerializedAs("maxDistance")] public float maxRaycastDistance;
+
+    Vector3 velocity;
+
+    private bool isCrouching = false;
+    private bool isWalking = false;
+    public float crouchSpeed;
+    Vector3 crouch;
+
+    public Transform groundCheck;
+    public float groundDistance = 0.2f;
+    public LayerMask groundMask;
+    bool isGrounded = true;
+
+    public bool gamePaused;
+
+    void Awake()
+    {
+        _controls = new();
+        _interact = _controls.Default.Interact;
+        _move = _controls.Default.Movement;
+        _jump = _controls.Default.Jump;
+        _crouch = _controls.Default.Crouch;
+        _sprint = _controls.Default.Sprint;
+    }
+
+    private void OnEnable()
+    {
+        _interact.Enable();
+        _jump.Enable();
+        _controls.Enable();
+        _sprint.Enable();
+        _move.Enable();
+        _interact.performed += OnInteract;
+        _jump.performed += OnJump;
+    }
+
+    private void OnDisable()
+    {
+        _interact.Disable();
+        _jump.Disable();
+        _sprint.Disable();
+        _controls.Disable();
+        _move.Disable();
+        _interact.performed -= OnInteract;
+        _jump.performed -= OnJump;
+    }
+    
+    // Start is called before the first frame update
+    void Start()
+    {
+        myController = GetComponent<CharacterController>();
+        myAnimator = myCamera.GetComponentInChildren<Animator>();
+        itemAnimator = gameObject.GetComponentInChildren<Animator>();
+    }
+
+    /*public void LoadData(GameData data)
+    {
+        this.transform.position = data.playerPosition;
+        this.transform.rotation = data.playerRotation;
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.playerPosition = this.transform.position;
+        data.playerRotation = this.transform.rotation;
+    }*/
+
+    private void OnInteract(InputAction.CallbackContext context)
+    {
+        print("EIORGB");
+        Debug.DrawRay(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward) * maxRaycastDistance, Color.blue, 100f);
+        if (Physics.Raycast(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward) * maxRaycastDistance, out RaycastHit hit, maxRaycastDistance))
+        {
+            InteractContextParameters param = null;
+            Debug.Log(hit.collider.name);
+            var interact = hit.collider.GetComponent<IInteractable>();
+
+            if (hit.collider.CompareTag("Item"))
+            {
+                param = new InteractWithPickupItemContextParameters(hit.collider.gameObject.GetComponent<PickupItem>());
+            }
+            interact?.OnInteract(param);
+        }
+    }
+    
+    private void OnJump(InputAction.CallbackContext context)
+    {
+        if (!isGrounded) return;
+        Jump();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (!gamePaused)
+        {
+            Gravity();
+            MyInput();
+            //Animate();
+            
+            // sprint check
+            isSprinting = _sprint.IsPressed();
+
+            //Check if Crouching
+            isCrouching = _crouch.IsPressed();
+            if (_crouch.WasPerformedThisFrame() || _crouch.WasReleasedThisFrame()) Crouch();
+        }
+    }
+
+    private void Crouch()
+    {
+        Vector3 currentScale = transform.localScale;
+        if (isCrouching)
+        {
+            currentScale.y /= 2;
+        }
+        else if (!isCrouching)
+        {
+            currentScale.y *= 2;
+        }
+        transform.localScale = currentScale;
+    }
+
+    private void Jump()
+    {
+        velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+    }
+
+    private void Gravity()
+    {
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+
+        if (isGrounded && velocity.y < 0)
+        {
+            velocity.y = 0f;
+        }
+
+        velocity.y += gravity * Time.deltaTime;
+
+        myController.Move(velocity * Time.deltaTime);
+    }
+
+    private void MyInput()
+    {
+        Vector2 movement = _move.ReadValue<Vector2>();
+        float x = movement.x;
+        float z = movement.y;
+
+        Vector3 move = transform.right * x + transform.forward * z;
+
+        if (move.magnitude == 0f)
+        {
+            isWalking = false;
+        }
+
+        if (isSprinting && !isCrouching)
+        {
+            myController.Move(move * (sprintSpeed * Time.deltaTime));
+        }
+        else if (!isSprinting && !isCrouching)
+        {
+            myController.Move(move * (walkSpeed * Time.deltaTime));
+            if (move.magnitude > 0f)
+                isWalking = true;
+        }
+        else if (isCrouching)
+        {
+            myController.Move(move * (crouchSpeed * Time.deltaTime));
+        }
+    }
+
+    private void Animate()
+    {
+        myAnimator.SetBool("Walking", isWalking);
+        myAnimator.SetBool("Running", isSprinting);
+        /*itemAnimator.SetBool("Walking", isWalking);
+        itemAnimator.SetBool("Running", isSprinting);*/
+    }
+}
