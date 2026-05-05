@@ -149,6 +149,7 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
             if (index == totalQuota)
                 QuotaMet();
         }
+        Debug.Log(index + "/" +  totalQuota);
     }
 
     private void QuotaMet()

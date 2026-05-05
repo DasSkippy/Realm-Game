@@ -13,6 +13,9 @@ public class CurPickupItem
 
 public class GameStatus : MonoBehaviour
 {
+    public List<PickupItem> startItems = new List<PickupItem>();
+    public Transform startItemSpawn;
+
     public static GameStatus Instance;
     private bool saved;
     public bool hasLoaded;
@@ -54,6 +57,7 @@ public class GameStatus : MonoBehaviour
         Instance = this;
         GameObject.DontDestroyOnLoad(this.gameObject);
 
+        SpawnStartItems();
         prefabLookup = new Dictionary<string, PickupItem>();
         prefabs = FindFirstObjectByType<NewInventory>().pItems;
 
@@ -82,6 +86,14 @@ public class GameStatus : MonoBehaviour
         day++;
         FindFirstObjectByType<QuotaMachineBehavior>().SetQuota();
         FindFirstObjectByType<TimerBehavior>().ResetTimer();
+    }
+
+    private void SpawnStartItems()
+    {
+        foreach(PickupItem item in startItems)
+        {
+            Instantiate(item.gameObject, startItemSpawn);
+        }
     }
 
     public void Load()

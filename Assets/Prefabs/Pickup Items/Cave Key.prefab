@@ -106,7 +106,6 @@ MonoBehaviour:
   stored: 0
   spawnedInScene: 0
   itemName: cave_key
-  hotBarName: Cave Key
 --- !u!135 &6632911300312307722
 SphereCollider:
   m_ObjectHideFlags: 0
