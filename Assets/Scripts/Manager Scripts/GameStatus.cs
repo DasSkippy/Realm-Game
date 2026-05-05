@@ -46,6 +46,14 @@ public class GameStatus : MonoBehaviour
 
     private void Awake()
     {
+        if(Instance != null)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+        GameObject.DontDestroyOnLoad(this.gameObject);
+
         prefabLookup = new Dictionary<string, PickupItem>();
         prefabs = FindFirstObjectByType<NewInventory>().pItems;
 
@@ -62,13 +70,6 @@ public class GameStatus : MonoBehaviour
     private void Start()
     {
         day = 1;
-        if(Instance != null)
-        {
-            Destroy(this.gameObject);
-            return;
-        }
-        Instance = this;
-        GameObject.DontDestroyOnLoad(this.gameObject);
     }
 
     private void Update()

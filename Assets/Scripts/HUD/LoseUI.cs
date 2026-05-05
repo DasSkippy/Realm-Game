@@ -11,6 +11,7 @@ public class LoseUI : MonoBehaviour
 
     public void MainMenu()
     {
-        Application.Quit();
+        Destroy(GameStatus.Instance.gameObject);
+        SceneManager.LoadScene("Main Menu");
     }
 }

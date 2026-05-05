@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PauseUI : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class PauseUI : MonoBehaviour
 
     public void MainMenu()
     {
-        Application.Quit();
+        Destroy(GameStatus.Instance.gameObject);
+        SceneManager.LoadScene("Main Menu");
     }
 }
