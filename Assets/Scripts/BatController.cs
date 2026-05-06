@@ -9,6 +9,7 @@ namespace RealmGame
         public enum BatState
         {
             SLEEP,
+            STOP,
             PURSUIT,
             HUNTING,
             ATTACK
@@ -16,6 +17,7 @@ namespace RealmGame
         
         public float moveSpeed = 0.05f;
         public float stoppingDist = 10f;
+        public float lostDist = 50f;
         public float biteDist = 1f;
         public float retreatSpeed = 0.1f;
         public int huntCooldown = 60;
@@ -26,6 +28,12 @@ namespace RealmGame
         private BatState _currentState = BatState.SLEEP;
         private float _lastHuntY = 0;
         private bool _retreatFlag = false;
+        private Vector3 _startingPos;
+
+        public void Start()
+        {
+            _startingPos = transform.position;
+        }
         public void OnTriggerEnter(Collider other)
         {
             // reverse osmosis
@@ -45,6 +53,9 @@ namespace RealmGame
 
             switch (_currentState)
             {
+                case BatState.STOP:
+                    StopUpdate();
+                    break;
                 case BatState.PURSUIT:
                     PursuitUpdate(dist);
                     break;
@@ -60,9 +71,31 @@ namespace RealmGame
             }
         }
 
+        private void StopUpdate()
+        {
+            float dist = (_startingPos - transform.position).sqrMagnitude;
+
+            if (dist < 1)
+            {
+                _currentState = BatState.SLEEP;
+                return;
+            }
+            
+            transform.position = Vector3.MoveTowards(
+                transform.position, 
+                _startingPos, 
+                moveSpeed);
+        }
+
         private void PursuitUpdate(float dist)
         {
             print(dist);
+
+            if (dist > lostDist)
+            {
+                _currentState = BatState.STOP;
+                return;
+            }
             if (dist > stoppingDist)
             {
                 transform.position = Vector3.MoveTowards(
@@ -117,7 +150,7 @@ namespace RealmGame
                 _target.transform.position.z + -pursuitDir.z * 10 
                 ) : _target.transform.position + Vector3.up;
             
-            float ramping = Mathf.Clamp(dist, moveSpeed, 10);    
+            float ramping = Mathf.Clamp(dist, moveSpeed, 10);
             
             transform.position = Vector3.MoveTowards(
                 transform.position, 
@@ -131,7 +164,7 @@ namespace RealmGame
                 return;
             }
             
-            if (dist <= biteDist)
+            if (!_retreatFlag && dist <= biteDist)
             {
                 print("ow");
                 _target.GetComponent<HealthHunger>().health -= damage;
