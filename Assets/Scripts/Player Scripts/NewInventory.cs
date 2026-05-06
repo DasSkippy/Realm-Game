@@ -46,6 +46,11 @@ public class NewInventory : MonoBehaviour
     private int currentItems = 0;
     private int currentItemNumber = 0;
 
+    //Pickup and throw audio
+    private AudioSource sfxSource;
+    private AudioClip pickupClip;
+    private AudioClip throwClip;
+
     void Awake()
     {
         _controls = new();
@@ -81,6 +86,22 @@ public class NewInventory : MonoBehaviour
     {
         myHotbarText = GameObject.Find("Hotbar Text");
         SetEmpty();
+
+        //Setup pickup and throw audio from Resources folder
+        pickupClip = Resources.Load<AudioClip>("pickup");
+        throwClip = Resources.Load<AudioClip>("throw");
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.loop = false;
+        sfxSource.spatialBlend = 0f;
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip != null && sfxSource != null)
+        {
+            sfxSource.PlayOneShot(clip);
+        }
     }
 
     private void OnClick(InputAction.CallbackContext context)
@@ -128,6 +149,7 @@ public class NewInventory : MonoBehaviour
                 drop.GetComponent<PickupItem>().prompt = myPrompt;
                 drop.GetComponent<PickupItem>().SetActive(true);
 
+                PlaySound(throwClip);
                 RemoveItem();
                 break;
             }
@@ -201,6 +223,7 @@ public class NewInventory : MonoBehaviour
 
         if (result)
         {
+            PlaySound(pickupClip);
             Destroy(i.gameObject);
         }
     }

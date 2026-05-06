@@ -43,6 +43,13 @@ public class PlayerController : MonoBehaviour
     public bool gamePaused;
     public bool canControl = true;
 
+    //Footstep audio
+    private AudioSource footstepSource;
+    private AudioClip footstepClip;
+    public float walkStepRate = 0.5f;
+    public float sprintStepRate = 0.3f;
+    private float stepTimer;
+
     void Awake()
     {
         _controls = new();
@@ -81,6 +88,15 @@ public class PlayerController : MonoBehaviour
         myController = GetComponent<CharacterController>();
         myAnimator = myCamera.GetComponentInChildren<Animator>();
         itemAnimator = gameObject.GetComponentInChildren<Animator>();
+
+        //Setup footstep audio from Resources folder
+        footstepClip = Resources.Load<AudioClip>("footsteps");
+        footstepSource = gameObject.AddComponent<AudioSource>();
+        footstepSource.clip = footstepClip;
+        footstepSource.playOnAwake = false;
+        footstepSource.loop = false;
+        footstepSource.volume = 0.5f;
+        footstepSource.spatialBlend = 0f;
     }
 
     /*public void LoadData(GameData data)
@@ -147,6 +163,28 @@ public class PlayerController : MonoBehaviour
             //Check if Crouching
             isCrouching = _crouch.IsPressed();
             if (_crouch.WasPerformedThisFrame() || _crouch.WasReleasedThisFrame()) Crouch();
+
+            HandleFootsteps();
+        }
+    }
+
+    private void HandleFootsteps()
+    {
+        bool moving = _move.ReadValue<Vector2>().magnitude > 0.1f && isGrounded;
+
+        if (moving)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f)
+            {
+                footstepSource.pitch = Random.Range(0.9f, 1.1f);
+                footstepSource.Play();
+                stepTimer = isSprinting ? sprintStepRate : walkStepRate;
+            }
+        }
+        else
+        {
+            stepTimer = 0f;
         }
     }
 
