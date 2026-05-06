@@ -145,7 +145,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 0.05
-  stoppingDist: 10
+  stoppingDist: 8
+  lostDist: 50
   biteDist: 1
   retreatSpeed: 0.1
   huntCooldown: 240
