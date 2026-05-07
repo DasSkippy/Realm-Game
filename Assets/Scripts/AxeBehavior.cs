@@ -11,6 +11,10 @@ public class AxeBehavior : MonoBehaviour
     private float holdTimer = 0f;
     private GameObject currentTarget;
 
+    //Woodcutting audio
+    private AudioSource chopSource;
+    private AudioClip chopClip;
+
     void OnEnable()
     {
         myAnimator = GetComponent<Animator>();
@@ -22,6 +26,15 @@ public class AxeBehavior : MonoBehaviour
     {
         myAnimator = GetComponent<Animator>();
         myCamera = GameObject.Find("Main Camera").transform;
+
+        //Setup woodcutting audio from Resources folder
+        chopClip = Resources.Load<AudioClip>("woodcutting");
+        chopSource = gameObject.AddComponent<AudioSource>();
+        chopSource.clip = chopClip;
+        chopSource.playOnAwake = false;
+        chopSource.loop = true;
+        chopSource.volume = 0.6f;
+        chopSource.spatialBlend = 0f;
     }
 
     void Update()
@@ -39,6 +52,11 @@ public class AxeBehavior : MonoBehaviour
                 if (hitObject == currentTarget)
                 {
                     animator.SetBool("isShaking", true);
+
+                    if (!chopSource.isPlaying)
+                    {
+                        chopSource.Play();
+                    }
 
                     holdTimer += Time.deltaTime;
 
@@ -73,6 +91,10 @@ public class AxeBehavior : MonoBehaviour
     {
         holdTimer = 0f;
         currentTarget = null;
+        if (chopSource != null && chopSource.isPlaying)
+        {
+            chopSource.Stop();
+        }
     }
 
     void BreakObject(GameObject obj)
