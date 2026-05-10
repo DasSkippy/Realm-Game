@@ -6,6 +6,7 @@ public class NewCraftingItemHolders : MonoBehaviour, IInteractable
 {
     public bool loaded;
     public string currentItemName;
+    public int index;
     NewInventory inventory;
     public GameObject currentItem;
     CraftingStation craftingStation;
@@ -37,6 +38,7 @@ public class NewCraftingItemHolders : MonoBehaviour, IInteractable
                 currentItem = Instantiate(item.gameObject, transform);
                 currentItem.GetComponent<PickupItem>().stored = true;
                 currentItem.GetComponent<PickupItem>().canGrab = false;
+                currentItem.GetComponent<PickupItem>().skipSaveItem = true;
                 currentItemName = currentItem.GetComponent<PickupItem>().itemName;
                 break;
             }
@@ -67,5 +69,24 @@ public class NewCraftingItemHolders : MonoBehaviour, IInteractable
         loaded = false;
         currentItem = null;
         currentItemName = "";
+    }
+
+    public void LoadFromSave()
+    {
+        foreach(var item in inventory.pItems)
+        {
+            if(item.itemName == currentItemName)
+            {
+                currentItem = Instantiate(item.gameObject, transform);
+                currentItem.GetComponent<PickupItem>().stored = true;
+                currentItem.GetComponent<PickupItem>().canGrab = false;
+                currentItem.GetComponent<PickupItem>().skipSaveItem = true;
+                break;
+            }
+        }
+        if (currentItem == null)
+            return;
+        craftingStation.currentItems.Add(currentItem.GetComponent<PickupItem>());
+        craftingStation.CheckCraft();
     }
 }

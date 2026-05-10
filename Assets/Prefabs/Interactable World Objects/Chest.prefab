@@ -253,6 +253,8 @@ MonoBehaviour:
   treasureTable:
   - prefab: {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
     weight: 50
+  - prefab: {fileID: 1818092557761358755, guid: e777379201b84b642aa022a2b765e82a, type: 3}
+    weight: 50
   - prefab: {fileID: 7789153376897233415, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
     weight: 50
   - prefab: {fileID: 1635009213616362911, guid: e59e3c21600ef9142a950e335a818b81, type: 3}
@@ -267,9 +269,7 @@ MonoBehaviour:
     weight: 40
   - prefab: {fileID: 4761314869518491733, guid: ecb7eed51bfef924780e69e905415b74, type: 3}
     weight: 3
-  largeTreasureTable:
-  - prefab: {fileID: 216804285663558891, guid: 5c6327f293ae8a542a9126a5e934091e, type: 3}
-    weight: 15
+  largeTreasureTable: []
   spawnPoints:
   - {fileID: 2239576990870868783}
   - {fileID: 6897942754524888272}

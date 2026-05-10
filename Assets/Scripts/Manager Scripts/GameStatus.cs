@@ -11,6 +11,13 @@ public class CurPickupItem
     public bool stored;
 };
 
+public class CraftingHolderSaveData
+{
+    public int index;
+    public bool loaded;
+    public string currentItemName;
+}
+
 public class GameStatus : MonoBehaviour
 {
     public List<PickupItem> startItems = new List<PickupItem>();
@@ -46,6 +53,12 @@ public class GameStatus : MonoBehaviour
 
     //Analyzer
     private string crystalName;
+
+    //CraftingStation
+    private List<CraftingHolderSaveData> craftingHolders = new List<CraftingHolderSaveData>();
+
+    //Blueprints
+    public List<Recipes> blueprints = new List<Recipes>();
 
     private void Awake()
     {
@@ -144,6 +157,7 @@ public class GameStatus : MonoBehaviour
         SavePlayer();
         SaveQuota();
         crystalName = FindFirstObjectByType<CrystalAnalyzer>().activeCrystal?.crystalName;
+        SaveCraftingStation();
     }
 
     public void LoadLab()
@@ -158,6 +172,8 @@ public class GameStatus : MonoBehaviour
         LoadQuota();
         //Analyzer
         FindFirstObjectByType<CrystalAnalyzer>().LoadAnalyzerFromGS(crystalName);
+        //Crafting
+        LoadCraftingStation();
     }
 
     private void SavePickupItems()
@@ -165,7 +181,7 @@ public class GameStatus : MonoBehaviour
         PickupItem[] findAllItems = FindObjectsByType<PickupItem>(FindObjectsSortMode.None);
         foreach (PickupItem item in findAllItems)
         {
-            if(item.spawnedInScene) { continue; }
+            if(item.skipSaveItem) { continue; }
             CurPickupItem curItem = new CurPickupItem();
             curItem.prefabName = item.itemName;
             curItem.position = item.transform.position;
@@ -230,5 +246,40 @@ public class GameStatus : MonoBehaviour
             quotaMachine.curQuota = new Dictionary<string, int>(curQuotaGS);
             quotaMachine.SetDisplay();
         }
+    }
+
+    private void SaveCraftingStation()
+    {
+        NewCraftingItemHolders[] findAllHolders = FindObjectsByType<NewCraftingItemHolders>(FindObjectsSortMode.None);
+        foreach (var holder in findAllHolders)
+        {
+            //Debug.Log(holder.name + " " + holder.currentItemName);
+            CraftingHolderSaveData curHolder = new CraftingHolderSaveData();
+            curHolder.index = holder.index;
+            curHolder.loaded = holder.loaded;
+            curHolder.currentItemName = holder.currentItemName;
+            craftingHolders.Add(curHolder);
+            //Debug.Log($"SAVING holder {holder.index} name: '{holder.currentItemName}'");
+        }
+    }
+
+    private void LoadCraftingStation()
+    {
+        NewCraftingItemHolders[] findAllHolders = FindObjectsByType<NewCraftingItemHolders>(FindObjectsSortMode.None);
+        foreach (var holder in findAllHolders)
+        {
+            foreach(var curHolder in craftingHolders)
+            {
+                if(curHolder.index == holder.index)
+                {
+                    Debug.Log("Loading: " + curHolder.currentItemName);
+                    holder.currentItemName = curHolder.currentItemName;
+                    holder.loaded = curHolder.loaded;
+                    holder.LoadFromSave();
+                    break;
+                }
+            }
+        }
+        craftingHolders.Clear();
     }
 }

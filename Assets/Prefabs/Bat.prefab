@@ -165,3 +165,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 30
   health: 0
+  drops:
+  - {fileID: 8837042914615861787, guid: 59ff3d49b1802e54da2c79374620f28e, type: 3}

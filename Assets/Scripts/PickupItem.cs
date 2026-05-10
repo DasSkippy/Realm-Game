@@ -13,7 +13,7 @@ public class PickupItem : MonoBehaviour, IInteractable
     public bool stored;
     public bool canGrab = true;
     private Rigidbody rb;
-    public bool spawnedInScene;
+    public bool skipSaveItem;
 
     private static GameState _gameState;
 

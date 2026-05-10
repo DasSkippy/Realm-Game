@@ -15,8 +15,9 @@ public class ChestBehavior : MonoBehaviour, IInteractable
     private Animator myAnimator;
     public List<LootEntry> treasureTable = new List<LootEntry>();
     public List<LootEntry> largeTreasureTable = new List<LootEntry>();
-    public List<Transform> spawnPoints = new List<Transform>();
+    public bool canSpawnLarge;
     public Transform largeSpawn;
+    public List<Transform> spawnPoints = new List<Transform>();
 
     private void Start()
     {
@@ -31,7 +32,7 @@ public class ChestBehavior : MonoBehaviour, IInteractable
     public void SpawnTreasure()
     {
         int spawnAxe = Random.Range(1, 6);
-        if (spawnAxe == 5)
+        if (spawnAxe == 5 && canSpawnLarge)
             SpawnLarge();
         else
         {

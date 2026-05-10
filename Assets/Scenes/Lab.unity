@@ -2698,6 +2698,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loaded: 0
   currentItemName: 
+  index: 1
   currentItem: {fileID: 0}
 --- !u!65 &303814850
 BoxCollider:
@@ -4721,7 +4722,7 @@ GameObject:
   - component: {fileID: 565252237}
   - component: {fileID: 565252236}
   m_Layer: 0
-  m_Name: Item Section (4)
+  m_Name: Item Section (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4756,6 +4757,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loaded: 0
   currentItemName: 
+  index: 5
   currentItem: {fileID: 0}
 --- !u!65 &565252237
 BoxCollider:
@@ -6106,6 +6108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loaded: 0
   currentItemName: 
+  index: 6
   currentItem: {fileID: 0}
 --- !u!65 &711691225
 BoxCollider:
@@ -7252,6 +7255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   health: 0
+  drops: []
 --- !u!65 &838178160
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8108,7 +8112,7 @@ GameObject:
   - component: {fileID: 915205900}
   - component: {fileID: 915205899}
   m_Layer: 0
-  m_Name: Item Section (5)
+  m_Name: Item Section (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8143,6 +8147,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loaded: 0
   currentItemName: 
+  index: 3
   currentItem: {fileID: 0}
 --- !u!65 &915205900
 BoxCollider:
@@ -10315,36 +10320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8a536aae8ed8b04498769797db178a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lockedRecipes:
-  - itemName: pickaxe
-    requiredMaterials:
-    - {fileID: 8402501494395801801, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
-    - {fileID: 8402501494395801801, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
-    - {fileID: 1619034757393687962, guid: e777379201b84b642aa022a2b765e82a, type: 3}
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    craftedItem: {fileID: 3685633226267339638, guid: b919ac6ebff25634aaa46affb7dc9710, type: 3}
-  - itemName: cave_key
-    requiredMaterials:
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    - {fileID: 8147610247215281678, guid: 1ca01e14e6b4d4b4c96e303486f8b910, type: 3}
-    craftedItem: {fileID: 3605682554810988650, guid: f57787d400387ce4a99331c220f3c795, type: 3}
-  unlockedRecipes:
-  - itemName: pickaxe
-    requiredMaterials:
-    - {fileID: 8402501494395801801, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
-    - {fileID: 8402501494395801801, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
-    - {fileID: 1619034757393687962, guid: e777379201b84b642aa022a2b765e82a, type: 3}
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    craftedItem: {fileID: 3685633226267339638, guid: b919ac6ebff25634aaa46affb7dc9710, type: 3}
-  - itemName: cave_key
-    requiredMaterials:
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
-    - {fileID: 8147610247215281678, guid: 1ca01e14e6b4d4b4c96e303486f8b910, type: 3}
-    craftedItem: {fileID: 3605682554810988650, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+  unlockedRecipes: []
   currentItems: []
   hammer: {fileID: 3346082188412723564}
   correctItems: 0
@@ -12352,7 +12328,7 @@ GameObject:
   - component: {fileID: 1492930780}
   - component: {fileID: 1492930779}
   m_Layer: 0
-  m_Name: Item Section (3)
+  m_Name: Item Section (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12387,6 +12363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loaded: 0
   currentItemName: 
+  index: 2
   currentItem: {fileID: 0}
 --- !u!65 &1492930780
 BoxCollider:
@@ -12616,7 +12593,7 @@ GameObject:
   - component: {fileID: 1553733432}
   - component: {fileID: 1553733431}
   m_Layer: 0
-  m_Name: Item Section (2)
+  m_Name: Item Section (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12651,6 +12628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loaded: 0
   currentItemName: 
+  index: 4
   currentItem: {fileID: 0}
 --- !u!65 &1553733432
 BoxCollider:
@@ -17489,6 +17467,10 @@ PrefabInstance:
       propertyPath: myHotbarText
       value: 
       objectReference: {fileID: 650332569}
+    - target: {fileID: 2130904933337883425, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position

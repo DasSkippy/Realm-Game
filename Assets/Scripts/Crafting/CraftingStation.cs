@@ -12,7 +12,7 @@ public class Recipes
 
 public class CraftingStation : MonoBehaviour
 {
-    public List<Recipes> lockedRecipes = new List<Recipes>();
+    //public List<Recipes> lockedRecipes = new List<Recipes>();
     public List<Recipes> unlockedRecipes = new List<Recipes>();
     public List<PickupItem> currentItems = new List<PickupItem>();
     private Recipes itemToCraft;
@@ -22,6 +22,11 @@ public class CraftingStation : MonoBehaviour
     public Transform craftedItemLoc;
 
     public List<NewCraftingItemHolders> craftingHolders = new List<NewCraftingItemHolders>();
+
+    private void Start()
+    {
+        unlockedRecipes = GameStatus.Instance.blueprints;
+    }
 
     public void CheckCraft()
     {
