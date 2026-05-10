@@ -16,7 +16,6 @@ public class GameManager : MonoBehaviour
         QualitySettings.vSyncCount = 0; // turn off VSync
         Application.targetFrameRate = 60;
         StartCoroutine(DelayedLoad());
-        Debug.Log("HELLO");
     }
 
     private void Update()

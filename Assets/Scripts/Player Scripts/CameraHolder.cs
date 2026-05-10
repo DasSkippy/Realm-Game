@@ -23,7 +23,7 @@ public class CameraHolder : MonoBehaviour
 
     private void BackToPlayer()
     {
-        print("back to player");
+        //print("back to player");
         transform.position = myPlayerHead.position;
     }
 

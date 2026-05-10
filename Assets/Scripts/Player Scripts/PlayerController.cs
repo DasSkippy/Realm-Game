@@ -113,8 +113,22 @@ public class PlayerController : MonoBehaviour
 
     private void OnInteract(InputAction.CallbackContext context)
     {
-        print("EIORGB");
+        //print("EIORGB");
         Debug.DrawRay(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward) * maxRaycastDistance, Color.blue, 100f);
+        if (Physics.Raycast(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward), out RaycastHit hit2, maxRaycastDistance, LayerMask.GetMask("Item")))
+        {
+            InteractContextParameters param = null;
+            //Debug.Log(hit2.collider.name);
+            var interact = hit2.collider.GetComponent<IInteractable>();
+
+            if (hit2.collider.CompareTag("Item"))
+            {
+                param = new InteractWithPickupItemContextParameters(hit2.collider.gameObject.GetComponent<PickupItem>());
+                interact?.OnInteract(param);
+                //return;
+            }
+        }
+
         if (Physics.Raycast(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxRaycastDistance))
         {
             InteractContextParameters param = null;
@@ -128,18 +142,6 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        if(Physics.Raycast(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward), out RaycastHit hit2, maxRaycastDistance, LayerMask.GetMask("Item")))
-        {
-            InteractContextParameters param = null;
-            Debug.Log(hit2.collider.name);
-            var interact = hit2.collider.GetComponent<IInteractable>();
-
-            if (hit2.collider.CompareTag("Item"))
-            {
-                param = new InteractWithPickupItemContextParameters(hit2.collider.gameObject.GetComponent<PickupItem>());
-                interact?.OnInteract(param);
-            }
-        }
     }
     
     private void OnJump(InputAction.CallbackContext context)

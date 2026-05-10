@@ -11,6 +11,7 @@ public class PickupItem : MonoBehaviour, IInteractable
     public GameObject prompt;
 
     public bool stored;
+    public bool canGrab = true;
     private Rigidbody rb;
     public bool spawnedInScene;
 
@@ -38,8 +39,11 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     public virtual void OnInteract(InteractContextParameters p)
     {
-        var param = (InteractWithPickupItemContextParameters) p;
-        _gameState.inventory.AddItemFromPickup(param.Item);
+        if(canGrab)
+        {
+            var param = (InteractWithPickupItemContextParameters) p;
+            _gameState.inventory.AddItemFromPickup(param.Item);
+        }
     }
 
     public void SetActive(bool value)

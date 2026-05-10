@@ -20,7 +20,7 @@ public class ItemHolder : MonoBehaviour, IInteractable
 
     public void Update()
     {
-        Debug.Log("HasItem: " + HasItem);
+        //Debug.Log("HasItem: " + HasItem);
     }
 
     public virtual void OnInteract(InteractContextParameters p)

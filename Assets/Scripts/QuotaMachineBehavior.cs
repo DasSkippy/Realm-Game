@@ -35,12 +35,12 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
     private void Update()
     {
         SetBlank();
-        print("TotalQuota: " + totalQuota);
+        //print("TotalQuota: " + totalQuota);
     }
 
     public void SetQuota()
     {
-        print("set quota");
+        //print("set quota");
         maxQuota.Clear();
         curQuota = new Dictionary<string, int>(originalCurData);
         int day = GameStatus.Instance.day;
@@ -144,12 +144,12 @@ public class QuotaMachineBehavior : MonoBehaviour, IInteractable
             if(pair.Value != 0 && pair.Value == curQuota[pair.Key])
             {
                 index++;
-                Debug.Log(curQuota[pair.Key] + "/" + pair.Value);
+                //Debug.Log(curQuota[pair.Key] + "/" + pair.Value);
             }
             if (index == totalQuota)
                 QuotaMet();
         }
-        Debug.Log(index + "/" +  totalQuota);
+        //Debug.Log(index + "/" +  totalQuota);
     }
 
     private void QuotaMet()
