@@ -272,7 +272,7 @@ public class GameStatus : MonoBehaviour
             {
                 if(curHolder.index == holder.index)
                 {
-                    Debug.Log("Loading: " + curHolder.currentItemName);
+                    //Debug.Log("Loading: " + curHolder.currentItemName);
                     holder.currentItemName = curHolder.currentItemName;
                     holder.loaded = curHolder.loaded;
                     holder.LoadFromSave();
