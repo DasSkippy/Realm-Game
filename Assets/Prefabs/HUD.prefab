@@ -1260,6 +1260,7 @@ GameObject:
   - component: {fileID: 9033208854638304259}
   - component: {fileID: 3995961045127729219}
   - component: {fileID: 4133649079537691075}
+  - component: {fileID: 36555728644872150}
   m_Layer: 5
   m_Name: Button Right
   m_TagString: Untagged
@@ -1325,6 +1326,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &36555728644872150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840143968197875851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95f8958315be3948a9e8792b4fd7cab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blueprintUI: {fileID: 0}
+  pageIncrement: 1
 --- !u!1 &2024651629716053369
 GameObject:
   m_ObjectHideFlags: 0
@@ -1570,6 +1585,7 @@ GameObject:
   - component: {fileID: 8317008920407244709}
   - component: {fileID: 608979414011162890}
   - component: {fileID: 4860027078858169084}
+  - component: {fileID: 9130196428692285596}
   m_Layer: 5
   m_Name: Button Left
   m_TagString: Untagged
@@ -1635,6 +1651,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9130196428692285596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3274789753641863826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95f8958315be3948a9e8792b4fd7cab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blueprintUI: {fileID: 0}
+  pageIncrement: -1
 --- !u!1 &3302973356619255299
 GameObject:
   m_ObjectHideFlags: 0
@@ -2299,7 +2329,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6468774613984133181
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2641,7 +2671,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8511660800885455456
 RectTransform:
   m_ObjectHideFlags: 0

@@ -4,6 +4,7 @@ using RealmGame;
 using System.Collections.Generic;
 using RealmGame.Event;
 
+
 public class QuotaMachineBehavior : MonoBehaviour, IInteractable
 {   
     public TextMeshProUGUI myText;

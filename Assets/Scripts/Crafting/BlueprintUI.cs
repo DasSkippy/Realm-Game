@@ -74,7 +74,7 @@ public class BlueprintUI : MonoBehaviour, IInteractable
         itemDescriptionText.text = "";
         Recipes recipe = recipes[currentPage - 1];
 
-        itemNameText.text = gameManager.SetItemText(recipe.itemName);
+        itemNameText.text = gameManager.FormalizeText(recipe.itemName);
         foreach (var material in recipe.materialCounts)
         {
             itemDescriptionText.text += "- x" + material.amount + " " + material.materialName + "\n";

@@ -1613,8 +1613,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 204187898}
-  - component: {fileID: 204187897}
   - component: {fileID: 204187899}
+  - component: {fileID: 204187900}
   m_Layer: 0
   m_Name: Quota Machine
   m_TagString: Untagged
@@ -1622,21 +1622,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &204187897
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 204187896}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b290a866ddd835145b1bbd83cfd0d8fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  myText: {fileID: 1706661668}
-  totalQuota: 0
-  quotaMet: 0
 --- !u!4 &204187898
 Transform:
   m_ObjectHideFlags: 0
@@ -1675,6 +1660,66 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.01, y: 5.02, z: 1}
   m_Center: {x: -0.05, y: 1.94, z: 0.53}
+--- !u!114 &204187900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 204187896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19ef9ffc871df2c468556290839b397e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dailyQuota:
+  - day: 1
+    quotaMats:
+    - matName: Apple
+      minAmount: 1
+      maxAmount: 3
+    - matName: Wood
+      minAmount: 4
+      maxAmount: 8
+    - matName: Fiber
+      minAmount: 2
+      maxAmount: 3
+  - day: 2
+    quotaMats:
+    - matName: Wood
+      minAmount: 3
+      maxAmount: 8
+    - matName: Stone
+      minAmount: 3
+      maxAmount: 6
+    - matName: Fiber
+      minAmount: 2
+      maxAmount: 4
+  - day: 3
+    quotaMats:
+    - matName: Stone
+      minAmount: 7
+      maxAmount: 12
+    - matName: Metal
+      minAmount: 3
+      maxAmount: 5
+  - day: 3
+    quotaMats:
+    - matName: Wood
+      minAmount: 7
+      maxAmount: 12
+    - matName: Stone
+      minAmount: 7
+      maxAmount: 12
+    - matName: Metal
+      minAmount: 4
+      maxAmount: 8
+    - matName: Plastic
+      minAmount: 1
+      maxAmount: 3
+  totalQuota: 0
+  quotaMet: 0
+  myText: {fileID: 1706661668}
 --- !u!1 &209563053
 GameObject:
   m_ObjectHideFlags: 0
@@ -13997,25 +14042,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 396d433c1a4ffef44af4869c0e984982, type: 3}
---- !u!1 &1848563599 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3274789753641863826, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-  m_PrefabInstance: {fileID: 4303258872413150605}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1848563603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1848563599}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d95f8958315be3948a9e8792b4fd7cab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  blueprintUI: {fileID: 8868869422646760300}
-  pageIncrement: -1
 --- !u!1001 &1851349946
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15992,25 +16018,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5033809291163277127, guid: 396d433c1a4ffef44af4869c0e984982, type: 3}
   m_PrefabInstance: {fileID: 271200465}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2092567455 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1840143968197875851, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-  m_PrefabInstance: {fileID: 4303258872413150605}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2092567459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092567455}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d95f8958315be3948a9e8792b4fd7cab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  blueprintUI: {fileID: 8868869422646760300}
-  pageIncrement: 1
 --- !u!1001 &2100359288
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17112,6 +17119,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 36555728644872150, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: blueprintUI
+      value: 
+      objectReference: {fileID: 8868869422646760300}
     - target: {fileID: 689794847834531883, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: m_Name
       value: HUD
@@ -17196,24 +17207,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3935777650163987226, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5273856027265429594, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 9130196428692285596, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: blueprintUI
+      value: 
+      objectReference: {fileID: 8868869422646760300}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1840143968197875851, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2092567459}
-    - targetCorrespondingSourceObject: {fileID: 3274789753641863826, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1848563603}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
 --- !u!1 &4303258872413150606 stripped
 GameObject:
@@ -17358,7 +17359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b3e5b81db9b2fd41ae45e81b821c4a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  quotaMachine: {fileID: 204187897}
+  quotaMachine: {fileID: 204187900}
   myCamera: {fileID: 905144805}
   sleepPos: {fileID: 805992897}
   minHungerDrain: 10

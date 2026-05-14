@@ -104,7 +104,8 @@ MonoBehaviour:
   player: {fileID: 0}
   prompt: {fileID: 0}
   stored: 0
-  spawnedInScene: 0
+  canGrab: 1
+  skipSaveItem: 0
   itemName: cave_key
 --- !u!135 &6632911300312307722
 SphereCollider:

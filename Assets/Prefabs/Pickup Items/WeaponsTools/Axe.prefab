@@ -153,4 +153,6 @@ MonoBehaviour:
   player: {fileID: 0}
   prompt: {fileID: 0}
   stored: 0
+  canGrab: 1
+  skipSaveItem: 0
   itemName: axe

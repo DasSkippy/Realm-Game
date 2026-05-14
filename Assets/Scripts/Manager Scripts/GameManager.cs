@@ -96,8 +96,10 @@ public class GameManager : MonoBehaviour
         GameStatus.Instance.NextDay();
     }
 
-    public string SetItemText(string text)
+    public string FormalizeText(string text)
     {
+        if (text == null)
+            return "";
         string[] words = text.Split('_');
 
         for (int i = 0; i < words.Length; i++)

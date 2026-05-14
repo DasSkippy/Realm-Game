@@ -18,6 +18,7 @@ public class ReturnBoxBehavior : MonoBehaviour, IInteractable
             if(inventory.activeItem?.itemName == item.itemName)
             {
                 GameStatus.Instance.returnItems.Add(item);
+                Debug.Log("added " + item.itemName);
                 inventory.RemoveItem();
                 break;
             }

@@ -67,6 +67,7 @@ public class GameStatus : MonoBehaviour
             Destroy(this.gameObject);
             return;
         }
+        day = 1;
         Instance = this;
         GameObject.DontDestroyOnLoad(this.gameObject);
 
@@ -84,11 +85,6 @@ public class GameStatus : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        day = 1;
-    }
-
     private void Update()
     {
         GameObject.Find("Day Text").GetComponent<TextMeshProUGUI>().text = "Day: " + day;
@@ -97,7 +93,7 @@ public class GameStatus : MonoBehaviour
     public void NextDay()
     {
         day++;
-        FindFirstObjectByType<QuotaMachineBehavior>().SetQuota();
+        FindFirstObjectByType<SmartQuotaMachine>().SetQuota();
         FindFirstObjectByType<TimerBehavior>().ResetTimer();
     }
 
@@ -200,7 +196,7 @@ public class GameStatus : MonoBehaviour
 
     private void SaveQuota()
     {
-        var quotaMachine = FindFirstObjectByType<QuotaMachineBehavior>();
+        var quotaMachine = FindFirstObjectByType<SmartQuotaMachine>();
         maxQuotaGS = new Dictionary<string, int>(quotaMachine.maxQuota);
         curQuotaGS = new Dictionary<string, int>(quotaMachine.curQuota);
     }
@@ -224,6 +220,7 @@ public class GameStatus : MonoBehaviour
         returnItemsSpawn = GameObject.Find("Return Item Spawn").transform;
         foreach (PickupItem obj in returnItems)
         {
+            Debug.Log(obj.name + returnItems.Count);
             Instantiate(obj, returnItemsSpawn);
         }
         returnItems.Clear();
@@ -241,7 +238,7 @@ public class GameStatus : MonoBehaviour
         if(saved)
         {
             hasLoaded = true;
-            var quotaMachine = FindFirstObjectByType<QuotaMachineBehavior>();
+            var quotaMachine = FindFirstObjectByType<SmartQuotaMachine>();
             quotaMachine.maxQuota = new Dictionary<string, int>(maxQuotaGS);
             quotaMachine.curQuota = new Dictionary<string, int>(curQuotaGS);
             quotaMachine.SetDisplay();
