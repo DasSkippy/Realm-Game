@@ -4,12 +4,13 @@ using System.Collections.Generic;
 using System.Collections;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System.Globalization;
 
 public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI titleText;
     public GameObject inGameUI, pauseMenu, loseMenu;
-    private bool paused, stopGame;
+    public bool paused, stopGame;
 
     private void Start()
     {
@@ -93,5 +94,18 @@ public class GameManager : MonoBehaviour
     public void NextDay()
     {
         GameStatus.Instance.NextDay();
+    }
+
+    public string SetItemText(string text)
+    {
+        string[] words = text.Split('_');
+
+        for (int i = 0; i < words.Length; i++)
+        {
+            words[i] = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(words[i]);
+        }
+
+        string finalName = string.Join(" ", words);
+        return finalName;
     }
 }

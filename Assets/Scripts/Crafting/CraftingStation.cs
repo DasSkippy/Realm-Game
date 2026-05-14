@@ -8,6 +8,15 @@ public class Recipes
     public string itemName;
     public List<PickupItem> requiredMaterials = new List<PickupItem>();
     public PickupItem craftedItem;
+    public List<MaterialAmount> materialCounts = new List<MaterialAmount>();
+}
+
+[System.Serializable]
+public class MaterialAmount
+{
+    public string materialName;
+    public int amount;
+    public Sprite image;
 }
 
 public class CraftingStation : MonoBehaviour
@@ -23,9 +32,17 @@ public class CraftingStation : MonoBehaviour
 
     public List<NewCraftingItemHolders> craftingHolders = new List<NewCraftingItemHolders>();
 
+    public GameObject blueprint;
+
     private void Start()
     {
         unlockedRecipes = GameStatus.Instance.blueprints;
+    }
+
+    private void Update()
+    {
+        if(unlockedRecipes.Count > 0)
+            blueprint.SetActive(true);
     }
 
     public void CheckCraft()
