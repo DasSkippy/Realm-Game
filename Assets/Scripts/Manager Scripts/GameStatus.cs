@@ -62,6 +62,8 @@ public class GameStatus : MonoBehaviour
 
     private void Awake()
     {
+        if(GameStatus.Instance == null)
+            blueprints = FindFirstObjectByType<CraftingStation>().unlockedRecipes;
         if(Instance != null)
         {
             Destroy(this.gameObject);

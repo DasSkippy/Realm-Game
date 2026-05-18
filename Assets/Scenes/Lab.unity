@@ -10375,7 +10375,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8a536aae8ed8b04498769797db178a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unlockedRecipes: []
+  unlockedRecipes:
+  - itemName: axe
+    requiredMaterials:
+    - {fileID: 8402501494395801801, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
+    - {fileID: 8402501494395801801, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
+    - {fileID: 1619034757393687962, guid: e777379201b84b642aa022a2b765e82a, type: 3}
+    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
+    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
+    craftedItem: {fileID: 3389785168744779151, guid: 5c6327f293ae8a542a9126a5e934091e, type: 3}
+    materialCounts:
+    - materialName: Wood
+      amount: 2
+      image: {fileID: 0}
+    - materialName: Fiber
+      amount: 1
+      image: {fileID: 0}
+    - materialName: Stone
+      amount: 2
+      image: {fileID: 0}
   currentItems: []
   hammer: {fileID: 3346082188412723564}
   correctItems: 0
