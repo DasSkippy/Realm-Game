@@ -83,6 +83,8 @@ public class GameStatus : MonoBehaviour
                 prefabLookup[p.itemName] = prefab;
             }
         }
+
+        FindFirstObjectByType<TutorialManager>().StartTutorial();
     }
 
     private void Update()
