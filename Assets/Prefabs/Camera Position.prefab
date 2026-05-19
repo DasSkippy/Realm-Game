@@ -78,6 +78,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: forest_key
+  icon: {fileID: 21300000, guid: 534b6dc727d0a7c4583abab5257c5aad, type: 3}
 --- !u!1 &121823681562596778
 GameObject:
   m_ObjectHideFlags: 0
@@ -368,6 +369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: wood
+  icon: {fileID: 21300000, guid: d9d621e6037833f4399e6ea112af16b2, type: 3}
 --- !u!1 &1026974338750934118
 GameObject:
   m_ObjectHideFlags: 0
@@ -414,6 +416,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: cave_key
+  icon: {fileID: 21300000, guid: 9656c1c131bcfcf42a3cdf72020b0609, type: 3}
 --- !u!1 &1145763135570617663
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,6 +495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: electronics
+  icon: {fileID: 21300000, guid: e2b45b27f35bd1a44b555952661c5db8, type: 3}
 --- !u!1 &1503306563008479067
 GameObject:
   m_ObjectHideFlags: 0
@@ -593,6 +597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: apple
+  icon: {fileID: 21300000, guid: 2c4443152fd04d149b10c493dd42190d, type: 3}
 --- !u!114 &4312674808529323787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -605,7 +610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb1331882c715f34fa1b340b56481f5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  feedAmount: 15
+  feedAmount: 25
   healAmount: 10
 --- !u!1 &1894425052708732388
 GameObject:
@@ -709,6 +714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: flask
+  icon: {fileID: 0}
 --- !u!1 &2033283683593422750
 GameObject:
   m_ObjectHideFlags: 0
@@ -809,6 +815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: fiber
+  icon: {fileID: 21300000, guid: 17d852a69710ed84fad73be5c526c34e, type: 3}
 --- !u!1 &2130904933337883425
 GameObject:
   m_ObjectHideFlags: 0
@@ -911,6 +918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: pickaxe
+  icon: {fileID: 21300000, guid: 37a1770be65205b41ae341bb7c461816, type: 3}
 --- !u!95 &7750347907715897953
 Animator:
   serializedVersion: 7
@@ -1097,6 +1105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: monster_goop
+  icon: {fileID: 21300000, guid: e31cb5e622a2fe24baea2ef19db7cead, type: 3}
 --- !u!114 &5992104258045031500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1311,6 +1320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: pistol
+  icon: {fileID: 21300000, guid: cc1ed85864f4a394f80b8a748371a625, type: 3}
 --- !u!114 &8498533152702012976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1828,6 +1838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: axe
+  icon: {fileID: 21300000, guid: cbdfd7c963d900b45af517187fd13492, type: 3}
 --- !u!95 &8263603981766547788
 Animator:
   serializedVersion: 7
@@ -1966,6 +1977,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: can_of_food
+  icon: {fileID: 21300000, guid: d1e3cb3b400aa8f468fcefb5c1686f95, type: 3}
 --- !u!114 &8164864377095319663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2026,6 +2038,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: metal
+  icon: {fileID: 21300000, guid: fd96518a763fe664485b047571c4edcb, type: 3}
 --- !u!1 &4933443293513811724
 GameObject:
   m_ObjectHideFlags: 0
@@ -2339,6 +2352,7 @@ MonoBehaviour:
   throwStrength: 2
   myHotbarText: {fileID: 0}
   HUD: {fileID: 0}
+  blankIcon: {fileID: 21300000, guid: 99bca56e4340bfe448a5530b7bcad5bc, type: 3}
 --- !u!1 &5711008326579599818
 GameObject:
   m_ObjectHideFlags: 0
@@ -2417,6 +2431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: gem
+  icon: {fileID: 21300000, guid: 87f6942f46aebf64d9b729db0612ad5e, type: 3}
 --- !u!1 &6010071716977964576
 GameObject:
   m_ObjectHideFlags: 0
@@ -2549,6 +2564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: stone
+  icon: {fileID: 21300000, guid: 281838aa3d4a8f545b2706520613719e, type: 3}
 --- !u!1 &6433322034728768736
 GameObject:
   m_ObjectHideFlags: 0
@@ -2681,6 +2697,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: yellow_crystal
+  icon: {fileID: 0}
 --- !u!1 &7058058682595442558
 GameObject:
   m_ObjectHideFlags: 0
@@ -3049,6 +3066,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemName: plastic
+  icon: {fileID: 21300000, guid: 37eb64ab7fb36264c8811ed4feb62133, type: 3}
 --- !u!1 &8474397217970727441
 GameObject:
   m_ObjectHideFlags: 0

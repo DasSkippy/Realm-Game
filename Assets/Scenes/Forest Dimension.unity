@@ -848,6 +848,30 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[2].weight
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[3].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[5].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[6].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[7].weight
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[8].weight
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1606,6 +1630,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5863714500529443066, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[2].weight
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[3].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[5].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[6].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[7].weight
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[8].weight
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2989,6 +3037,30 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[2].weight
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[3].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[5].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[6].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[7].weight
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[8].weight
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3519,6 +3591,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5863714500529443066, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[2].weight
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[3].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[5].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[6].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[7].weight
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[8].weight
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -5908,6 +6004,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5863714500529443066, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[2].weight
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[3].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[5].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[6].weight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[7].weight
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885692432083013966, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
+      propertyPath: treasureTable.Array.data[8].weight
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

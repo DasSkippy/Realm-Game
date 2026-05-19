@@ -7,9 +7,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+[System.Serializable]
+public class Icons
+{
+    public Sprite sprite;
+    public string itemName;
+}
+
 public class InventoryHUD : MonoBehaviour
 {
     public List<Transform> slot = new List<Transform>();
+    public List<Image> images = new List<Image>();
     public float percentScale;
     private NewInventory inventory;
     private PlayerControls _controls;
@@ -80,5 +88,10 @@ public class InventoryHUD : MonoBehaviour
     private void DeHighlight(int slotNumber)
     {
         slot[slotNumber].transform.localScale /= percentScale;
+    }
+
+    public void SetIcon(int slotNumber, Sprite image)
+    {
+        images[slotNumber].sprite = image;
     }
 }

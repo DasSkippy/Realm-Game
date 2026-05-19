@@ -38,6 +38,7 @@ public class NewInventory : MonoBehaviour
     private string empty = "empty";
 
     public GameObject HUD;
+    public Sprite blankIcon;
     private PlayerControls _controls;
     private InputAction _drop;
     private InputAction _scroll;
@@ -162,6 +163,7 @@ public class NewInventory : MonoBehaviour
         activeItem = null;
         currentItems--;
         InvItems[currentItemNumber] = empty;
+        HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetIcon(currentItemNumber, blankIcon);
     }
 
     private void SwitchItemPos()
@@ -206,6 +208,7 @@ public class NewInventory : MonoBehaviour
                 {
                     activeItem = items[i];
                     activeItem.gameObject.SetActive(true);
+                    HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetIcon(currentItemNumber, activeItem.icon);
                     DisplayHotbarText();
                     break;
                 }

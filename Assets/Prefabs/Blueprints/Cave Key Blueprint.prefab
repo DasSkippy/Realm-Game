@@ -100,7 +100,6 @@ GameObject:
   - component: {fileID: 3946731359580503227}
   - component: {fileID: 5210971032281907568}
   - component: {fileID: 1731077677434087206}
-  - component: {fileID: 1924329658608946566}
   m_Layer: 7
   m_Name: Cave Key Blueprint
   m_TagString: Item
@@ -217,42 +216,13 @@ MonoBehaviour:
     requiredMaterials:
     - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
     - {fileID: 8147610247215281678, guid: 1ca01e14e6b4d4b4c96e303486f8b910, type: 3}
-    - {fileID: 2336183184733899531, guid: 004dd804705fb71409e2e41feee93bc7, type: 3}
-    craftedItem: {fileID: 516420798472021152, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+    - {fileID: 8147610247215281678, guid: 1ca01e14e6b4d4b4c96e303486f8b910, type: 3}
+    - {fileID: 2082340068628396342, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
+    craftedItem: {fileID: 3605682554810988650, guid: f57787d400387ce4a99331c220f3c795, type: 3}
     materialCounts:
     - materialName: Stone
-      amount: 1
+      amount: 2
       image: {fileID: 0}
     - materialName: Metal
-      amount: 1
+      amount: 2
       image: {fileID: 0}
-    - materialName: Gems
-      amount: 1
-      image: {fileID: 0}
---- !u!54 &1924329658608946566
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6221462816932348936}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 0
-  m_CollisionDetection: 1

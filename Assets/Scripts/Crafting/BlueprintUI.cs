@@ -19,7 +19,7 @@ public class BlueprintUI : MonoBehaviour, IInteractable
 
     private int currentPage;
     private int maxPages;
-    private bool menuOpened;
+    public bool menuOpened;
 
     private void Start()
     {
