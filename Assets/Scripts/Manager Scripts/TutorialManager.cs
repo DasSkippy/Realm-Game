@@ -16,8 +16,8 @@ public class TutorialManager : MonoBehaviour
     {
         SetText("Good Morning Recruit!\n\n" +
             "Here are your tasks for the day:\n" +
-            "  - Please ensure all material quotas are met before time runs out\n" +
-            "  - Load keys to explore and loot parallel dimesnions\n" +
+            "  - Please ensure all resource quotas are met before time runs out\n" +
+            "  - Load keys to explore and loot parallel dimensions\n" +
             "  - You may approach highlighted objects to see tips on how they function\n" +
             "  - Don't Die! :)", 20f);
     }
