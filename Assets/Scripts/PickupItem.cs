@@ -21,7 +21,8 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     public void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        if(GetComponent<Rigidbody>())
+            rb = GetComponent<Rigidbody>();
 
         if (!_gameState)
         {
@@ -31,10 +32,13 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        if (stored)
-            rb.isKinematic = true;
-        else
-            rb.isKinematic = false;
+        if(rb != null)
+        {
+            if (stored)
+                rb.isKinematic = true;
+            else
+                rb.isKinematic = false;
+        }
     }
 
     public virtual void OnInteract(InteractContextParameters p)

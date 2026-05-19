@@ -11,6 +11,14 @@ public class PickupBlueprint : MonoBehaviour, IInteractable
 
     private void Start()
     {
+        foreach(var blueprint in GameStatus.Instance.blueprints)
+        {
+            if(blueprint.itemName == recipe.itemName)
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
         blueprintUI = GameObject.Find("Blueprint Prompt");
     }
     public void OnInteract(InteractContextParameters p)

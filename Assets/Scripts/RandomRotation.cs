@@ -6,7 +6,8 @@ public class RandomRotation : MonoBehaviour
     void Start()
     {
         float randomY = Random.Range(0f, 360f);
-        transform.rotation = Quaternion.Euler(0f, randomY, 0f);
+        Vector3 rot = transform.eulerAngles;
+        transform.rotation = Quaternion.Euler(rot.x, randomY, rot.z);
     }
 
 }
