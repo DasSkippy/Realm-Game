@@ -118,7 +118,7 @@ public class PlayerController : MonoBehaviour
         if (Physics.Raycast(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward), out RaycastHit hit2, maxRaycastDistance, LayerMask.GetMask("Item")))
         {
             InteractContextParameters param = null;
-            //Debug.Log(hit2.collider.name);
+            Debug.Log(hit2.collider.name);
             var interact = hit2.collider.GetComponent<IInteractable>();
 
             if (hit2.collider.CompareTag("Item"))
@@ -132,7 +132,7 @@ public class PlayerController : MonoBehaviour
         if (Physics.Raycast(myCamera.transform.position, myCamera.transform.TransformDirection(Vector3.forward), out RaycastHit hit, maxRaycastDistance))
         {
             InteractContextParameters param = null;
-            //Debug.Log(hit.collider.name);
+            Debug.Log(hit.collider.name);
             var interact = hit.collider.GetComponent<IInteractable>();
 
             if (!hit.collider.CompareTag("Item"))

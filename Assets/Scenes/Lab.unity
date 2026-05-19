@@ -17747,10 +17747,6 @@ PrefabInstance:
       propertyPath: myHotbarText
       value: 
       objectReference: {fileID: 650332569}
-    - target: {fileID: 2130904933337883425, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2296075386425019328, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
       propertyPath: m_Name
       value: Camera Position

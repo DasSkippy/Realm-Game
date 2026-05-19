@@ -62,7 +62,7 @@ public class GameStatus : MonoBehaviour
 
     private void Awake()
     {
-        if(GameStatus.Instance == null)
+        if(GameStatus.Instance == null && FindFirstObjectByType<CraftingStation>())
             blueprints = FindFirstObjectByType<CraftingStation>().unlockedRecipes;
         if(Instance != null)
         {
@@ -86,7 +86,7 @@ public class GameStatus : MonoBehaviour
             }
         }
 
-        FindFirstObjectByType<TutorialManager>().StartTutorial();
+        FindFirstObjectByType<TutorialManager>()?.StartTutorial();
     }
 
     private void Update()
