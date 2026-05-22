@@ -12,6 +12,21 @@ public class TutorialManager : MonoBehaviour
 
     private Coroutine currentCoroutine;
 
+    bool pauseTutorial;
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.T))
+        {
+            pauseTutorial = !pauseTutorial;
+        }
+
+        if(pauseTutorial)
+        {
+            
+        }
+    }
+
     public void StartTutorial()
     {
         SetText("Good Morning Recruit!\n\n" +
