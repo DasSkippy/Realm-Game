@@ -62,7 +62,8 @@ public class AxeBehavior : MonoBehaviour
         if (Input.GetMouseButton(0)) // holding
         {
             myAnimator.SetBool("Swinging", true);
-
+            
+            
             if (Physics.Raycast(myCamera.position, myCamera.forward, out RaycastHit hit, maxDistance, LayerMask.GetMask("Choppable")))
             {
                 GameObject hitObject = hit.collider.gameObject;

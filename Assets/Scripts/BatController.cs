@@ -6,7 +6,7 @@ namespace RealmGame
 {
     public class BatController : EnemyController
     {
-        public enum BatState
+        private enum BatState
         {
             SLEEP,
             STOP,
