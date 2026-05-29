@@ -135,10 +135,10 @@ public class NewInventory : MonoBehaviour
 
     private void OnDrop(InputAction.CallbackContext context)
     {
-        if (activeItem == null)
-        {
-            return;
-        }
+        if (activeItem == null) return;
+
+        Backpack b = activeItem.GetComponent<Backpack>();
+        if (b && !b.IsEmpty()) return;
         
         for (int i = 0; i < pItems.Count; i++)
         {
