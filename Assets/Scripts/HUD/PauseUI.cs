@@ -17,7 +17,12 @@ public class PauseUI : MonoBehaviour
 
     public void Options()
     {
+        gameManager.Options();
+    }
 
+    public void OptionsBack()
+    {
+        gameManager.ExitOptions();
     }
 
     public void MainMenu()
