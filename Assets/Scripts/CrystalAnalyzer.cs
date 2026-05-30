@@ -10,6 +10,7 @@ public class Crystal
     public GameObject crystalObj;
     public string crystalName;
     public string sceneName;
+    public int index;
 }
 
 public class CrystalAnalyzer : MonoBehaviour, IInteractable

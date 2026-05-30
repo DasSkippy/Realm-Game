@@ -9,8 +9,8 @@ using System.Globalization;
 public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI titleText;
-    public GameObject inGameUI, pauseMenu, loseMenu;
-    public bool paused, stopGame;
+    public GameObject inGameUI, pauseMenu, loseMenu, optionsMenu;
+    public bool paused, stopGame, inOptions;
 
     private void Start()
     {
@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
             paused = !paused;
         }
 
-        if (paused && !stopGame)
+        if (paused && !stopGame && !inOptions)
             Pause();
         else if (!paused && !stopGame)
             Resume();
@@ -66,10 +66,26 @@ public class GameManager : MonoBehaviour
     public void Resume()
     {
         pauseMenu.SetActive(false);
+        optionsMenu.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         Time.timeScale = 1f;
         paused = false;
+        inOptions = false;
+    }
+
+    public void Options()
+    {
+        inOptions = true;
+        optionsMenu.SetActive(true);
+        pauseMenu.SetActive(false);
+    }
+
+    public void ExitOptions()
+    {
+        inOptions = false;
+        optionsMenu.SetActive(false);
+        pauseMenu.SetActive(true);
     }
 
     private void Pause()
