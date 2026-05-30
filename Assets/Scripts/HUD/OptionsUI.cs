@@ -1,12 +1,40 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Audio;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
+using System.Collections;
 
 public class OptionsUI : MonoBehaviour
 {
     public Slider volSlider, sensXSlider, sensYSlider;
     public AudioManager audioManager;
     public CameraController cameraController;
+    public TMP_Dropdown dropdown;
+
+    IEnumerator Start()
+    {
+        yield return LocalizationSettings.InitializationOperation;
+
+        dropdown.ClearOptions();
+
+        var locales = LocalizationSettings.AvailableLocales.Locales;
+
+        foreach (var locale in locales)
+            dropdown.options.Add(new TMP_Dropdown.OptionData(locale.LocaleName));
+
+        int currentIndex = locales.IndexOf(LocalizationSettings.SelectedLocale);
+        dropdown.value = currentIndex;
+        dropdown.RefreshShownValue();
+
+        dropdown.onValueChanged.AddListener(ChangeLanguage);
+    }
+
+    void ChangeLanguage(int index)
+    {
+        LocalizationSettings.SelectedLocale =
+            LocalizationSettings.AvailableLocales.Locales[index];
+    }
 
     private void Update()
     {
