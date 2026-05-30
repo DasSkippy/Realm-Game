@@ -18,5 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Forest Dimension.unity
     guid: 573da943e6bc8414fbbae5164973d29e
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 64791648497596a429a7f80478f52e49, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 1fd93dec9a06d9b49a2251bc062c4f07, type: 2}
   m_UseUCBPForAssetBundles: 0

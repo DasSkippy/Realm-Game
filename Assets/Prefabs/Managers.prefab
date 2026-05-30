@@ -1,5 +1,57 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4137330573078184281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8310104284367046996}
+  - component: {fileID: 3720547015680863336}
+  m_Layer: 0
+  m_Name: Tutorial Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8310104284367046996
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4137330573078184281}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3773929241807436399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3720547015680863336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4137330573078184281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177d1b1f071ade14c80d763e23b3a3a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quotaMachine: {fileID: 0}
+  craftingStation: {fileID: 0}
+  analyzer: {fileID: 0}
+  button: {fileID: 0}
+  forestKey: {fileID: 0}
+  player: {fileID: 0}
+  tutorialUI: {fileID: 0}
+  myText: {fileID: 0}
 --- !u!1 &4147614579897746725
 GameObject:
   m_ObjectHideFlags: 0
@@ -31,6 +83,7 @@ Transform:
   m_Children:
   - {fileID: 9069772726242223275}
   - {fileID: 5212038250159797743}
+  - {fileID: 8310104284367046996}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4243332676067332738
@@ -126,3 +179,8 @@ MonoBehaviour:
   titleText: {fileID: 0}
   inGameUI: {fileID: 0}
   pauseMenu: {fileID: 0}
+  loseMenu: {fileID: 0}
+  optionsMenu: {fileID: 0}
+  paused: 0
+  stopGame: 0
+  inOptions: 0

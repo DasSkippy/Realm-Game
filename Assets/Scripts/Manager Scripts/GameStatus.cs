@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using TMPro;
+using UnityEngine.Localization.Settings;
 
 public class CurPickupItem
 {
@@ -28,6 +29,7 @@ public class GameStatus : MonoBehaviour
     public bool hasLoaded;
 
     public int day;
+    private TextMeshProUGUI dayText;
 
     private string[] currentItems = new string[4];
     private int curHealth, curHunger, curStam;
@@ -91,7 +93,22 @@ public class GameStatus : MonoBehaviour
 
     private void Update()
     {
-        GameObject.Find("Day Text").GetComponent<TextMeshProUGUI>().text = "Day: " + day;
+        if (dayText == null)
+        {
+            GameObject obj = GameObject.Find("Day Text");
+
+            if (obj != null)
+                dayText = obj.GetComponent<TextMeshProUGUI>();
+        }
+
+        if (dayText != null)
+        {
+            dayText.text = LocalizationSettings.StringDatabase.GetLocalizedString(
+                "Main Menu",
+                "day_UI",
+                new object[] { day }
+            );
+        }
     }
 
     public void NextDay()
