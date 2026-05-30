@@ -562,6 +562,10 @@ PrefabInstance:
       propertyPath: titleText
       value: 
       objectReference: {fileID: 2021717494}
+    - target: {fileID: 5147093692110245453, guid: 3b98d698b8bce434ca5a8e58f8a7f0b1, type: 3}
+      propertyPath: optionsMenu
+      value: 
+      objectReference: {fileID: 281458246}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -750,6 +754,11 @@ GameObject:
 --- !u!1 &281458245 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7459112254906015050, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+  m_PrefabInstance: {fileID: 281458243}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &281458246 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6835674622391475440, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
   m_PrefabInstance: {fileID: 281458243}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &289794868 stripped

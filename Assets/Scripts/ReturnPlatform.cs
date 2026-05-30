@@ -11,13 +11,14 @@ public class ReturnPlatform : MonoBehaviour, IInteractable
     void Start()
     {
         myAnimator = GetComponent<Animator>();
-
+        GameStatus.Instance.gameObject.GetComponent<DimensionSave>().LoadDim();
     }
 
     public void OnInteract(InteractContextParameters p)
     {
         myAnimator.SetTrigger("Press");
         GameStatus.Instance.Save();
+        GameStatus.Instance.gameObject.GetComponent<DimensionSave>().SaveDim();
         StartCoroutine(DelayedLoad());
     }
 

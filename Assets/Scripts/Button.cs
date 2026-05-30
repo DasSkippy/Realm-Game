@@ -26,6 +26,7 @@ public class Button : MonoBehaviour, IInteractable
         {
             string scene = analyzer.GetScene();
             GameStatus.Instance.Save();
+            GameStatus.Instance.gameObject.GetComponent<DimensionSave>().currentDimensionIndex = analyzer.activeCrystal.index;
             GameStatus.Instance.SaveLab();
             StartCoroutine(DelayedLoad(scene));
         }
