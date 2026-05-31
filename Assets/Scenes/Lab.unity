@@ -16139,17 +16139,6 @@ MonoBehaviour:
   promptText: "This is the Analyzer\n\n  - Load Dimension Keys into the Analyzer
     to visit a dimension\n  - Press The Button to visit the loaded dimension"
   displayTime: 15
---- !u!114 &2082071634 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3169675966375939705, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-  m_PrefabInstance: {fileID: 4303258872413150605}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &2090291502 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5033809291163277127, guid: 396d433c1a4ffef44af4869c0e984982, type: 3}
@@ -16738,6 +16727,26 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3346082188412723564}
   m_Mesh: {fileID: -5585701443973051977, guid: 0f56789fdb8f6e846ae80c436ebe102c, type: 3}
+--- !u!1 &1403685291760337492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8038176985609473619}
+  - component: {fileID: 7279735094589263308}
+  - component: {fileID: 5449552526938134194}
+  - component: {fileID: 8038176985609473621}
+  - component: {fileID: 8038176985609473620}
+  m_Layer: 0
+  m_Name: Backpack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!1001 &1424543319765017807
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17471,10 +17480,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3663351732957491355, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: dropdown
-      value: 
-      objectReference: {fileID: 2082071634}
-    - target: {fileID: 3663351732957491355, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: audioManager
       value: 
       objectReference: {fileID: 688073696}
@@ -17757,6 +17762,51 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!23 &5449552526938134194
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403685291760337492}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 83dec1637b87c7845bd10f3c0a17bd88, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!4 &5475718457424298307
 Transform:
   m_ObjectHideFlags: 0
@@ -17978,6 +18028,14 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
+--- !u!33 &7279735094589263308
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403685291760337492}
+  m_Mesh: {fileID: -5003366202268185646, guid: c8fa40be45fbc6246acb25b76057659b, type: 3}
 --- !u!64 &7721311050029110103
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18008,6 +18066,61 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3201442432501535143}
   m_Mesh: {fileID: -5495902117074765545, guid: 7795d98cacf9442478098d9f2de21138, type: 3}
+--- !u!4 &8038176985609473619
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403685291760337492}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.6964035, z: -0, w: 0.71765053}
+  m_LocalPosition: {x: -8.074778, y: 0.53, z: 55.651688}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 88.278, z: 0}
+--- !u!114 &8038176985609473620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403685291760337492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbcf6ebf06d397f43b2675c17cc6a2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  prompt: {fileID: 0}
+  stored: 0
+  canGrab: 1
+  skipSaveItem: 0
+  itemName: 
+--- !u!64 &8038176985609473621
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403685291760337492}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5003366202268185646, guid: c8fa40be45fbc6246acb25b76057659b, type: 3}
 --- !u!23 &8320209020857053287
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18200,3 +18313,4 @@ SceneRoots:
   - {fileID: 1281110985248927778}
   - {fileID: 853686255}
   - {fileID: 817257367}
+  - {fileID: 8038176985609473619}
