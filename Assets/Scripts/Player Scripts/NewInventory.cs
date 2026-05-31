@@ -86,6 +86,8 @@ public class NewInventory : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        bui = FindFirstObjectByType<BackpackUI>(FindObjectsInactive.Include);
+
         myHotbarText = GameObject.Find("Hotbar Text");
         SetEmpty();
 

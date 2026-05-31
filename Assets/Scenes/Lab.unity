@@ -17430,6 +17430,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3305240790343615344, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: m_Name
+      value: Backpack UI
+      objectReference: {fileID: 0}
     - target: {fileID: 9130196428692285596, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: blueprintUI
       value: 
