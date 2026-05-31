@@ -151,6 +151,8 @@ public class NewInventory : MonoBehaviour
             b.TryDrop(this);
             return;
         }
+        
+        bui.gameObject.SetActive(false);
 
         for (int i = 0; i < pItems.Count; i++)
         {
