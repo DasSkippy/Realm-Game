@@ -38,6 +38,7 @@ public class NewInventory : MonoBehaviour
     private string empty = "empty";
 
     public GameObject HUD;
+    public BackpackUI bui;
     public Sprite blankIcon;
     private PlayerControls _controls;
     private InputAction _drop;
@@ -85,6 +86,8 @@ public class NewInventory : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        bui = FindFirstObjectByType<BackpackUI>(FindObjectsInactive.Include);
+
         myHotbarText = GameObject.Find("Hotbar Text");
         SetEmpty();
 
@@ -95,6 +98,12 @@ public class NewInventory : MonoBehaviour
         sfxSource.playOnAwake = false;
         sfxSource.loop = false;
         sfxSource.spatialBlend = 0f;
+    }
+
+    // i wrapped it
+    public void PlayDropSound()
+    {
+        PlaySound(throwClip);
     }
 
     private void PlaySound(AudioClip clip)
@@ -135,11 +144,18 @@ public class NewInventory : MonoBehaviour
 
     private void OnDrop(InputAction.CallbackContext context)
     {
-        if (activeItem == null)
+        if (activeItem == null) return;
+
+        // weeeee
+        Backpack b = activeItem.GetComponent<Backpack>();
+        if (b && !b.IsEmpty())
         {
+            b.TryDrop(this);
             return;
         }
         
+        bui.gameObject.SetActive(false);
+
         for (int i = 0; i < pItems.Count; i++)
         {
             if (activeItem.itemName == pItems[i].itemName)
@@ -216,6 +232,17 @@ public class NewInventory : MonoBehaviour
         } else
         {
             activeItem = null;
+        }
+        
+        // I have crashed out
+        if (activeItem && activeItem.itemName == "backpack" && !bui.isActiveAndEnabled)
+        {
+            bui.gameObject.SetActive(true);
+            bui.GenText();
+        }
+        else
+        {
+            bui.gameObject.SetActive(false);
         }
     }
 

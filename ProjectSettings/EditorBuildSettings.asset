@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Cave Dimension.unity
     guid: d2956f595eb0d42449f678c82b22dfc1
   - enabled: 1
-    path: Assets/Scenes/MERGE.unity
+    path: Assets/Scenes/Forest Dimension.unity
     guid: 573da943e6bc8414fbbae5164973d29e
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 64791648497596a429a7f80478f52e49, type: 2}

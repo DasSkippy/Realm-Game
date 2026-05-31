@@ -46,6 +46,12 @@ public class PickupItem : MonoBehaviour, IInteractable
         if(canGrab)
         {
             var param = (InteractWithPickupItemContextParameters) p;
+
+            if (_gameState.inventory.activeItem && _gameState.inventory.activeItem.itemName == "backpack")
+            {
+                _gameState.inventory.activeItem.gameObject.GetComponent<Backpack>().TryAddToBag(param.Item);
+                return;
+            } 
             _gameState.inventory.AddItemFromPickup(param.Item);
         }
     }
