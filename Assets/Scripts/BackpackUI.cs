@@ -11,6 +11,14 @@ public class BackpackUI : MonoBehaviour
     public TMP_Text amountText;
     public const int BarSize = 480;
 
+    private GameManager gameManager;
+
+    private void Awake()
+    {
+        backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
+        gameManager = FindFirstObjectByType<GameManager>();
+    }
+
     public void GenText()
     {
         var contents = textTemplate.transform.parent;
@@ -29,7 +37,7 @@ public class BackpackUI : MonoBehaviour
             var text = Instantiate(textTemplate, contents);
             text.name = "Item";
             text.GetComponent<RectTransform>().anchoredPosition -= new Vector2(0,offset);
-            text.GetComponent<TMP_Text>().text = $"{i} x{GetAmountFromType(i)}";
+            text.GetComponent<TMP_Text>().text = $"{gameManager.FormalizeText(i)} x{GetAmountFromType(i)}";
             text.SetActive(true);
             offset += 50;
         }

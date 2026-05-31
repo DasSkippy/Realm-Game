@@ -16,6 +16,7 @@ public class Backpack : MonoBehaviour
     {
         source = gameObject.AddComponent<AudioSource>();
         source.clip = pickup;
+        ui = FindFirstObjectByType<BackpackUI>();
     }
 
     public void TryAddToBag(PickupItem i)
