@@ -32,9 +32,13 @@ public class GameManager : MonoBehaviour
         }
 
         if (paused && !stopGame && !inOptions)
+        {
             Pause();
+        }
         else if (!paused && !stopGame)
+        {
             Resume();
+        }
     }
 
     IEnumerator DelayedLoad()
@@ -65,6 +69,7 @@ public class GameManager : MonoBehaviour
 
     public void Resume()
     {
+        GameStatus.Instance.stopControl = false;
         pauseMenu.SetActive(false);
         optionsMenu.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
@@ -90,6 +95,7 @@ public class GameManager : MonoBehaviour
 
     private void Pause()
     {
+        GameStatus.Instance.stopControl = true;
         pauseMenu.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;

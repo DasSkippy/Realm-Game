@@ -36,10 +36,26 @@ public class BlueprintUI : MonoBehaviour, IInteractable
             CloseMenu();
         }
 
+        if(menuOpened)
+        {
+            GameStatus.Instance.stopControl = true;
+            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            if (scroll > 0f)
+            {
+                SetPage(1);
+            } else if (scroll < 0f)
+            { 
+                SetPage(-1);
+            }
+        } else
+        {
+            GameStatus.Instance.stopControl = false;
+        }
+
         pageNumberText.text = currentPage + "/" + maxPages;
     }
 
-    private void CloseMenu()
+    public void CloseMenu()
     {
         menuOpened = false;
         gameManager.stopGame = false;

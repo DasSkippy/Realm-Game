@@ -15695,10 +15695,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1726729352447099806, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3663351732957491355, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: audioManager
       value: 
@@ -15707,10 +15703,10 @@ PrefabInstance:
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 330585545}
-    - target: {fileID: 7731334786171716538, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
-      propertyPath: m_StringReference.m_TableEntryReference.m_KeyId
-      value: 763681105862656
-      objectReference: {fileID: 0}
+    - target: {fileID: 5969619431585879562, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
+      propertyPath: blueprintUI
+      value: 
+      objectReference: {fileID: 8868869422646760300}
     - target: {fileID: 9130196428692285596, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
       propertyPath: blueprintUI
       value: 

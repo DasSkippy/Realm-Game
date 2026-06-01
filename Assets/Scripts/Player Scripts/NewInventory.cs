@@ -130,46 +130,53 @@ public class NewInventory : MonoBehaviour
     private void OnScroll(InputAction.CallbackContext context)
     {
         float dir = _scroll.ReadValue<float>();
-        if (dir > 0f)
+        if(!GameStatus.Instance.stopControl)
         {
-            HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetNextScrollPos();
-            SwitchItemPos();
-        }
-        if (dir < 0f)
-        {
-            HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetNextScrollNeg();
-            SwitchItemNeg();
+            if (dir < 0f)
+            {
+                HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetNextScrollPos();
+                SwitchItemPos();
+            }
+            if (dir > 0f)
+            {
+                HUD.gameObject.GetComponentInChildren<InventoryHUD>().SetNextScrollNeg();
+                SwitchItemNeg();
+            }
         }
     }
 
     private void OnDrop(InputAction.CallbackContext context)
     {
-        if (activeItem == null) return;
-
-        // weeeee
-        Backpack b = activeItem.GetComponent<Backpack>();
-        if (b && !b.IsEmpty())
+        if(!GameStatus.Instance.stopControl)
         {
-            b.TryDrop(this);
-            return;
-        }
-        
-        bui.gameObject.SetActive(false);
+            if (activeItem == null) return;
 
-        for (int i = 0; i < pItems.Count; i++)
-        {
-            if (activeItem.itemName == pItems[i].itemName)
+            // weeeee
+            Backpack b = activeItem.GetComponent<Backpack>();
+            if (b && !b.IsEmpty())
             {
-                drop = Instantiate(pItems[i], dropLocation.position, dropLocation.rotation);
-                drop.GetComponent<Rigidbody>().AddForce(dropLocation.forward * throwStrength, ForceMode.Impulse);
-                drop.GetComponent<PickupItem>().player = myPlayer;
-                drop.GetComponent<PickupItem>().prompt = myPrompt;
-                drop.GetComponent<PickupItem>().SetActive(true);
-
-                PlaySound(throwClip);
-                RemoveItem();
-                break;
+                b.TryDrop(this);
+                return;
             }
+        
+            bui.gameObject.SetActive(false);
+
+            for (int i = 0; i < pItems.Count; i++)
+            {
+                if (activeItem.itemName == pItems[i].itemName)
+                {
+                    drop = Instantiate(pItems[i], dropLocation.position, dropLocation.rotation);
+                    drop.GetComponent<Rigidbody>().AddForce(dropLocation.forward * throwStrength, ForceMode.Impulse);
+                    drop.GetComponent<PickupItem>().player = myPlayer;
+                    drop.GetComponent<PickupItem>().prompt = myPrompt;
+                    drop.GetComponent<PickupItem>().SetActive(true);
+
+                    PlaySound(throwClip);
+                    RemoveItem();
+                    break;
+                }
+            }
+
         }
     }
 
