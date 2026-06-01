@@ -65,6 +65,9 @@ public class GameStatus : MonoBehaviour
     //Blueprints
     public List<Recipes> blueprints = new List<Recipes>();
 
+    //Backpack
+    private List<string> backpackItems = new List<string>();
+
     private void Awake()
     {
         if(GameStatus.Instance == null && FindFirstObjectByType<CraftingStation>())
@@ -149,6 +152,9 @@ public class GameStatus : MonoBehaviour
             timerBehavior.currentMinute = curMinute;
             timerBehavior.currentSecond = curSecond;
 
+            //Backpack
+            Backpack backpack = FindFirstObjectByType<Backpack>();
+            backpack.Load(backpackItems);
         }
     }
 
@@ -169,6 +175,8 @@ public class GameStatus : MonoBehaviour
         curMinute = timerBehavior.currentMinute;
         curSecond = timerBehavior.currentSecond;
 
+        Backpack backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
+        backpackItems = new List<string>(backpack._items);
     }
 
     public void SaveLab()

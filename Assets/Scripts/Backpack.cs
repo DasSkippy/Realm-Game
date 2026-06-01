@@ -10,13 +10,13 @@ public class Backpack : MonoBehaviour
     public AudioClip pickup;
     public BackpackUI ui;
 
-    private List<string> _items = new();
+    public List<string> _items = new List<string>();
 
-    private void Start()
+    private void Awake()
     {
         source = gameObject.AddComponent<AudioSource>();
         source.clip = pickup;
-        ui = FindFirstObjectByType<BackpackUI>();
+        ui = FindFirstObjectByType<BackpackUI>(FindObjectsInactive.Include);
     }
 
     public void TryAddToBag(PickupItem i)
@@ -60,5 +60,16 @@ public class Backpack : MonoBehaviour
     public bool IsEmpty()
     {
         return _items.Count == 0;
+    }
+
+    public void Load(List<string> itemsToLoad)
+    {
+        _items.Clear();
+        foreach (string item in itemsToLoad)
+        {
+            _items.Add(item);
+        }
+
+        ui.GenText();
     }
 }
