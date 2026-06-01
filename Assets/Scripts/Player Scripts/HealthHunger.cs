@@ -78,11 +78,6 @@ public class HealthHunger : MonoBehaviour
             ableToSprint = false;
         }
 
-        if (stamina == maxStamina)
-        {
-            ableToSprint = true;
-        }
-
         if(!ableToSprint)
         {
             playerController.canSprint = false;
@@ -157,7 +152,7 @@ public class HealthHunger : MonoBehaviour
 
     IEnumerator GetTired()
     {
-        Debug.Log("drain");
+        //Debug.Log("drain");
         stamina -= 1;
         yield return new WaitForSeconds(tiredRate);
         isTicking = false;
@@ -165,9 +160,10 @@ public class HealthHunger : MonoBehaviour
 
     IEnumerator RefillStam()
     {
-        Debug.Log("refill");
+        //Debug.Log("refill");
         stamina += 1;
         hungerTick++;
+        ableToSprint = true;
         if (hungerTick >= hungerTickMax)
         {
             hungerTick = 0;

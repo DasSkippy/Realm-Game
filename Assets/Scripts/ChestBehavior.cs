@@ -40,6 +40,7 @@ public class ChestBehavior : MonoBehaviour, IInteractable
             {
                 GameObject treasure = Instantiate(GetRandomLoot(), t);
                 treasure.GetComponent<PickupItem>().stored = true;
+                treasure.GetComponent<PickupItem>().skipSaveItem = true;
             }
         }
     }
@@ -48,6 +49,7 @@ public class ChestBehavior : MonoBehaviour, IInteractable
     {
         GameObject treasure = Instantiate(GetRandomLargeLoot(), largeSpawn);
         treasure.GetComponent<PickupItem>().stored = true;
+        treasure.GetComponent<PickupItem>().skipSaveItem = true;
     }
 
     private GameObject GetRandomLoot()

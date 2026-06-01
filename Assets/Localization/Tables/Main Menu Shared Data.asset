@@ -71,6 +71,10 @@ MonoBehaviour:
     m_Key: day_UI
     m_Metadata:
       m_Items: []
+  - m_Id: 763681105862656
+    m_Key: help_button
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

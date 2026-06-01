@@ -21,6 +21,9 @@ public class AxeBehavior : MonoBehaviour
     private float wallHitCooldown = 0.4f;
     private float wallHitTimer = 0f;
 
+    private Vector3 startPosition, startScale;
+    private Quaternion startRotation;
+
     void OnEnable()
     {
         myAnimator = GetComponent<Animator>();
@@ -30,6 +33,9 @@ public class AxeBehavior : MonoBehaviour
 
     private void Start()
     {
+        startPosition = transform.localPosition;
+        startRotation = transform.localRotation;
+        startScale = transform.localScale;
         myAnimator = GetComponent<Animator>();
         myCamera = GameObject.Find("Main Camera").transform;
 
@@ -118,7 +124,15 @@ public class AxeBehavior : MonoBehaviour
             // Mouse released
             ResetHold();
             myAnimator.SetBool("Swinging", false);
+            ResetPosition();
         }
+    }
+
+    private void ResetPosition()
+    {
+        transform.localPosition = startPosition;
+        transform.localRotation = startRotation;
+        transform.localScale = startScale;
     }
 
     void StopChopSound()

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class TutorialPrompt : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class TutorialPrompt : MonoBehaviour
     public float displayTime;
     TutorialManager tutorialManager;
 
+    private bool showPrompt;
+
     private void Start()
     {
         distance = 2f;
@@ -19,7 +22,18 @@ public class TutorialPrompt : MonoBehaviour
 
     private void Update()
     {
-        if(!promptShown && Vector3.Distance(player.transform.position, gameObject.transform.position) < distance)
+        showPrompt = GameStatus.Instance.showHelp;
+
+        if (showPrompt)
+        {
+            GetComponent<Outline>().enabled = true;
+        }
+        else
+        {
+            GetComponent<Outline>().enabled = false;
+        }
+
+        if (!promptShown && Vector3.Distance(player.transform.position, gameObject.transform.position) < distance && showPrompt)
         {
             ShowPrompt();
         }
@@ -29,5 +43,12 @@ public class TutorialPrompt : MonoBehaviour
     {
         promptShown = true;
         tutorialManager.SetText(promptText, displayTime);
+        StartCoroutine(ShowingText());
+    }
+
+    private IEnumerator ShowingText()
+    {
+        yield return new WaitForSeconds(displayTime);
+        promptShown = false;
     }
 }

@@ -123,13 +123,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0647493cc79d6884d8138e9d7281e3ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  drops:
+  axeDrops:
   - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
   - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
-  - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
+  - {fileID: 1818092557761358755, guid: e777379201b84b642aa022a2b765e82a, type: 3}
+  - {fileID: 1818092557761358755, guid: e777379201b84b642aa022a2b765e82a, type: 3}
   - {fileID: 3660957849926950260, guid: ce6ee63828691eb46b1d2a52ad4fcc93, type: 3}
+  rockDrops:
   - {fileID: 1818092557761358755, guid: e777379201b84b642aa022a2b765e82a, type: 3}
-  - {fileID: 1818092557761358755, guid: e777379201b84b642aa022a2b765e82a, type: 3}
+  - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
   dropSpot: {fileID: 5897690129251528405}
   myAnimator: {fileID: 0}
 --- !u!95 &3315859821252826196
@@ -368,7 +370,7 @@ Transform:
   m_GameObject: {fileID: 8673887751219129942}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.872, z: 0}
+  m_LocalPosition: {x: 0, y: 0.356, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -28,6 +28,7 @@ public class SmartQuotaMachine : MonoBehaviour, IInteractable
     public int totalQuota;
     public bool quotaMet;
     public TextMeshProUGUI myText;
+    public GameObject myTitle;
 
     public Dictionary<string, int> maxQuota = new Dictionary<string, int>();
     public Dictionary<string, int> curQuota = new Dictionary<string, int>();
@@ -57,6 +58,7 @@ public class SmartQuotaMachine : MonoBehaviour, IInteractable
 
     public void SetDisplay()
     {
+        myTitle.SetActive(true);
         totalQuota = 0;
         myText.text = "";
         foreach (KeyValuePair<string, int> pair in maxQuota)
@@ -107,6 +109,7 @@ public class SmartQuotaMachine : MonoBehaviour, IInteractable
     private void QuotaMet()
     {
         myText.text = "QUOTA MET!\n Sleep to next day";
+        myTitle.SetActive(false);
         quotaMet = true;
     }
 }

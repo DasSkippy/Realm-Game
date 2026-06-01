@@ -12,19 +12,14 @@ public class TutorialManager : MonoBehaviour
 
     private Coroutine currentCoroutine;
 
-    bool pauseTutorial;
+    private void Start()
+    {
+
+    }
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.T))
-        {
-            pauseTutorial = !pauseTutorial;
-        }
-
-        if(pauseTutorial)
-        {
-            
-        }
+        
     }
 
     public void StartTutorial()
@@ -33,7 +28,7 @@ public class TutorialManager : MonoBehaviour
             "Here are your tasks for the day:\n" +
             "  - Please ensure all resource quotas are met before time runs out\n" +
             "  - Load keys to explore and loot parallel dimensions\n" +
-            "  - You may approach highlighted objects to see tips on how they function\n" +
+            "  - Press the Help button in the Pause Menu for more information\n" +
             "  - Don't Die! :)", 20f);
     }
 

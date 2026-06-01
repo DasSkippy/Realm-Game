@@ -20,6 +20,11 @@ public class PauseUI : MonoBehaviour
         gameManager.Options();
     }
 
+    public void Help()
+    {
+        GameStatus.Instance.showHelp = !GameStatus.Instance.showHelp;
+    }
+
     public void OptionsBack()
     {
         gameManager.ExitOptions();

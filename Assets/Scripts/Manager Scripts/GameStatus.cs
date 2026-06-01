@@ -28,6 +28,8 @@ public class GameStatus : MonoBehaviour
     private bool saved;
     public bool hasLoaded;
 
+    public bool showHelp;
+
     public int day;
     private TextMeshProUGUI dayText;
 

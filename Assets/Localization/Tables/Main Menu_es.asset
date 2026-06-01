@@ -74,6 +74,10 @@ MonoBehaviour:
     m_Localized: "\rD\xEDa: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 763681105862656
+    m_Localized: Ayuda
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

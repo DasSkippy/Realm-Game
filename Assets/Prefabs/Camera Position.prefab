@@ -496,6 +496,122 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: electronics
   icon: {fileID: 21300000, guid: e2b45b27f35bd1a44b555952661c5db8, type: 3}
+--- !u!1 &1499726846410361651
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6884554635441905585}
+  - component: {fileID: 2179860484436904679}
+  - component: {fileID: 2524825221474704878}
+  - component: {fileID: 8138954285475246535}
+  - component: {fileID: 1754517923390254857}
+  m_Layer: 0
+  m_Name: Health Pack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &6884554635441905585
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499726846410361651}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.9605745, z: -0, w: 0.27802268}
+  m_LocalPosition: {x: 0.413, y: 0.308, z: 1.222}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4424035161355191035}
+  m_LocalEulerAnglesHint: {x: 0, y: -147.716, z: 0}
+--- !u!33 &2179860484436904679
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499726846410361651}
+  m_Mesh: {fileID: -8812657768829440955, guid: 2e58e1846347f56428ac775006fbb4c0, type: 3}
+--- !u!23 &2524825221474704878
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499726846410361651}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 257
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: dc878c90f1800e74689687a86dae795d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8138954285475246535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499726846410361651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 262f964e34396744a9940ccfb9e357af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemName: health_pack
+  icon: {fileID: 21300000, guid: 309c5bb066a0f1c4990dad9aad886fce, type: 3}
+--- !u!114 &1754517923390254857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499726846410361651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1331882c715f34fa1b340b56481f5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  feedAmount: 0
+  healAmount: 75
 --- !u!1 &1503306563008479067
 GameObject:
   m_ObjectHideFlags: 0
@@ -2268,6 +2384,7 @@ Transform:
   - {fileID: 1616575874039333131}
   - {fileID: 4703688298029224723}
   - {fileID: 6537717208119916005}
+  - {fileID: 6884554635441905585}
   m_Father: {fileID: 3211723644681083519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &488095930019253665
@@ -2306,6 +2423,7 @@ MonoBehaviour:
   - {fileID: 244595971439824050}
   - {fileID: 6551859010569354211}
   - {fileID: 3793465045706185054}
+  - {fileID: 8138954285475246535}
   activeItem: {fileID: 0}
   dropLocation: {fileID: 9115980986046165144}
   pItems:
@@ -2327,6 +2445,7 @@ MonoBehaviour:
   - {fileID: 8837042914615861787, guid: 59ff3d49b1802e54da2c79374620f28e, type: 3}
   - {fileID: 1619034757393687962, guid: e777379201b84b642aa022a2b765e82a, type: 3}
   - {fileID: 3481187125982955414, guid: f1c8cea7199469a48a32f4943ab9a01f, type: 3}
+  - {fileID: 8091210968615017688, guid: ee67471ecb1197947ae22f5a9c96e2f7, type: 3}
   myPlayer: {fileID: 0}
   myPrompt: {fileID: 0}
   throwStrength: 2
@@ -2509,6 +2628,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7887180048313217930}
   - component: {fileID: 6924450578746486852}
+  - component: {fileID: 1044495659229383291}
+  - component: {fileID: 5675810631198751632}
   m_Layer: 0
   m_Name: Stone
   m_TagString: Untagged
@@ -2546,6 +2667,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: stone
   icon: {fileID: 21300000, guid: 281838aa3d4a8f545b2706520613719e, type: 3}
+--- !u!114 &1044495659229383291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6205334634016974445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2664a9632b5941c449f16338e864ed6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxDistance: 4
+  breakTime: 10
+  damage: 0
+--- !u!95 &5675810631198751632
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6205334634016974445}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 263623b9e7320754180a1fe44f36be5f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6433322034728768736
 GameObject:
   m_ObjectHideFlags: 0
