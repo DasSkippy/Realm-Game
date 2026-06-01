@@ -47,7 +47,7 @@ public class PickupItem : MonoBehaviour, IInteractable
         {
             var param = (InteractWithPickupItemContextParameters) p;
 
-            if (_gameState.inventory.activeItem && _gameState.inventory.activeItem.itemName == "backpack")
+            if (_gameState.inventory.activeItem && _gameState.inventory.activeItem.itemName is "backpack" or "large_backpack")
             {
                 _gameState.inventory.activeItem.gameObject.GetComponent<Backpack>().TryAddToBag(param.Item);
                 return;
