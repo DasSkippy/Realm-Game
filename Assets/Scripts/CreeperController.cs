@@ -13,6 +13,7 @@ public class CreeperController : EnemyController
     }
     
     public GameObject player;
+    public AudioSource source;
     public List<GameObject> bushes;
     public float runSpeed;
     public float creepSpeed;
@@ -88,6 +89,7 @@ public class CreeperController : EnemyController
 
         if (_dirTimer > 100)
         {
+            source.Play();
             _dirTimer = 0;
             _state = CreeperState.HUNTING;
         }
