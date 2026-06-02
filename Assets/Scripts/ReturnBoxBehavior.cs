@@ -13,15 +13,19 @@ public class ReturnBoxBehavior : MonoBehaviour, IInteractable
 
     public void OnInteract(InteractContextParameters p)
     {
-        foreach (PickupItem item in inventory.pItems)
+        if(inventory.activeItem?.itemName != "backpack")
         {
-            if(inventory.activeItem?.itemName == item.itemName)
+            foreach (PickupItem item in inventory.pItems)
             {
-                GameStatus.Instance.returnItems.Add(item);
-                Debug.Log("added " + item.itemName);
-                inventory.RemoveItem();
-                break;
+                if(inventory.activeItem?.itemName == item.itemName)
+                {
+                    GameStatus.Instance.returnItems.Add(item);
+                    Debug.Log("added " + item.itemName);
+                    inventory.RemoveItem();
+                    break;
+                }
             }
+
         }
     }
 }
