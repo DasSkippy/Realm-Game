@@ -66,7 +66,7 @@ public class GameStatus : MonoBehaviour
     public List<Recipes> blueprints = new List<Recipes>();
 
     //Backpack
-    private List<string> backpackItems = new List<string>();
+    public List<string> backpackItems = new List<string>();
 
     private void Awake()
     {
