@@ -4,7 +4,7 @@ using System.Collections;
 
 public class TimerBehavior : MonoBehaviour
 {
-    int startingMinute = 20;
+    int startingMinute = 24;
     int startingSecond = 0;
     public int currentMinute;
     public int currentSecond;
