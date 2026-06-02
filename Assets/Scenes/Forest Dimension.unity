@@ -3699,6 +3699,14 @@ PrefabInstance:
       propertyPath: myCamera
       value: 
       objectReference: {fileID: 1209202158}
+    - target: {fileID: 880620368104362505, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
+      propertyPath: walkSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 880620368104362505, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
+      propertyPath: walkStepRate
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 4224579055684696938, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
       propertyPath: m_Name
       value: Player

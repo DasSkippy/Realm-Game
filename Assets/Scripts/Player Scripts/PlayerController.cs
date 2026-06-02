@@ -46,6 +46,8 @@ public class PlayerController : MonoBehaviour
     //Footstep audio
     private AudioSource footstepSource;
     private AudioClip footstepClip;
+    private AudioClip landClip;
+    private bool hasJumped;
     public float walkStepRate = 0.5f;
     public float sprintStepRate = 0.3f;
     private float stepTimer;
@@ -91,12 +93,16 @@ public class PlayerController : MonoBehaviour
 
         //Setup footstep audio from Resources folder
         footstepClip = Resources.Load<AudioClip>("footsteps");
-        footstepSource = gameObject.AddComponent<AudioSource>();
-        footstepSource.clip = footstepClip;
-        footstepSource.playOnAwake = false;
-        footstepSource.loop = false;
-        footstepSource.volume = 0.5f;
-        footstepSource.spatialBlend = 0f;
+        landClip = Resources.Load<AudioClip>("sprint_land");
+        if (footstepSource == null)
+        {
+            footstepSource = gameObject.AddComponent<AudioSource>();
+            footstepSource.clip = footstepClip;
+            footstepSource.playOnAwake = false;
+            footstepSource.loop = false;
+            footstepSource.volume = 0.5f;
+            footstepSource.spatialBlend = 0f;
+        }
     }
 
     /*public void LoadData(GameData data)
@@ -172,7 +178,15 @@ public class PlayerController : MonoBehaviour
 
     private void HandleFootsteps()
     {
-        bool moving = _move.ReadValue<Vector2>().magnitude > 0.1f && isGrounded;
+        if (isGrounded && hasJumped)
+        {
+            hasJumped = false;
+            if (landClip != null)
+                footstepSource.PlayOneShot(landClip);
+        }
+
+        bool inputMoving = _move.ReadValue<Vector2>().magnitude > 0.1f;
+        bool moving = inputMoving && isGrounded;
 
         if (moving)
         {
@@ -184,7 +198,7 @@ public class PlayerController : MonoBehaviour
                 stepTimer = isSprinting ? sprintStepRate : walkStepRate;
             }
         }
-        else
+        else if (!inputMoving)
         {
             stepTimer = 0f;
         }
@@ -207,6 +221,7 @@ public class PlayerController : MonoBehaviour
     private void Jump()
     {
         velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        hasJumped = true;
     }
 
     private void Gravity()

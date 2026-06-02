@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myCamera: {fileID: 0}
-  walkSpeed: 3
+  walkSpeed: 5
   sprintSpeed: 6
   isSprinting: 0
   canSprint: 1
@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Bits: 8
   gamePaused: 0
   canControl: 1
-  walkStepRate: 0.5
+  walkStepRate: 0.6
   sprintStepRate: 0.3
 --- !u!143 &2761622452927163275
 CharacterController:
