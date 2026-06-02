@@ -1751,6 +1751,10 @@ PrefabInstance:
       value: Water_01
       objectReference: {fileID: 0}
     - target: {fileID: 8862930910245695317, guid: c1428714edf6b3f45a1af67fa3e254db, type: 3}
+      propertyPath: m_TagString
+      value: Water
+      objectReference: {fileID: 0}
+    - target: {fileID: 8862930910245695317, guid: c1428714edf6b3f45a1af67fa3e254db, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -3710,6 +3714,10 @@ PrefabInstance:
     - target: {fileID: 4224579055684696938, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4224579055684696938, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 4539883243513936703, guid: fc1276df4c092c14c8151a664b2677eb, type: 3}
       propertyPath: m_LocalPosition.x

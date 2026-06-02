@@ -52,6 +52,12 @@ public class PlayerController : MonoBehaviour
     public float sprintStepRate = 0.3f;
     private float stepTimer;
 
+    //Water audio
+    private AudioSource waterSource;
+    private AudioClip splashClip;
+    private AudioClip waterClip;
+    private bool inWater;
+
     void Awake()
     {
         _controls = new();
@@ -102,6 +108,18 @@ public class PlayerController : MonoBehaviour
             footstepSource.loop = false;
             footstepSource.volume = 0.5f;
             footstepSource.spatialBlend = 0f;
+        }
+
+        splashClip = Resources.Load<AudioClip>("water_splash");
+        waterClip = Resources.Load<AudioClip>("inside_water");
+        if (waterSource == null)
+        {
+            waterSource = gameObject.AddComponent<AudioSource>();
+            waterSource.clip = waterClip;
+            waterSource.playOnAwake = false;
+            waterSource.loop = true;
+            waterSource.volume = 0.5f;
+            waterSource.spatialBlend = 0f;
         }
     }
 
@@ -173,11 +191,14 @@ public class PlayerController : MonoBehaviour
             if (_crouch.WasPerformedThisFrame() || _crouch.WasReleasedThisFrame()) Crouch();
 
             HandleFootsteps();
+            HandleWater();
         }
     }
 
     private void HandleFootsteps()
     {
+        if (inWater) return;
+
         if (isGrounded && hasJumped)
         {
             hasJumped = false;
@@ -201,6 +222,48 @@ public class PlayerController : MonoBehaviour
         else if (!inputMoving)
         {
             stepTimer = 0f;
+        }
+    }
+
+    private void HandleWater()
+    {
+        if (!inWater) return;
+
+        bool inputMoving = _move.ReadValue<Vector2>().magnitude > 0.1f;
+
+        if (inputMoving && !waterSource.isPlaying)
+            waterSource.Play();
+        else if (!inputMoving && waterSource.isPlaying)
+            waterSource.Stop();
+    }
+
+    private bool splashPlayed;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Water") && !splashPlayed)
+        {
+            splashPlayed = true;
+            footstepSource.Stop();
+            stepTimer = 0f;
+            if (splashClip != null)
+                footstepSource.PlayOneShot(splashClip);
+        }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.CompareTag("Water"))
+            inWater = true;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Water"))
+        {
+            inWater = false;
+            splashPlayed = false;
+            waterSource.Stop();
         }
     }
 
