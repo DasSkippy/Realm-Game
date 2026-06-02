@@ -15,7 +15,6 @@ public class BackpackUI : MonoBehaviour
 
     private void Awake()
     {
-        backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
         gameManager = FindFirstObjectByType<GameManager>();
     }
 

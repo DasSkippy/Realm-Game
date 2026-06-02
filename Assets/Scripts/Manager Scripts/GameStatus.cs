@@ -66,7 +66,7 @@ public class GameStatus : MonoBehaviour
     public List<Recipes> blueprints = new List<Recipes>();
 
     //Backpack
-    private List<string> backpackItems = new List<string>();
+    public List<string> backpackItems = new List<string>();
 
     private void Awake()
     {
@@ -153,8 +153,8 @@ public class GameStatus : MonoBehaviour
             timerBehavior.currentSecond = curSecond;
 
             //Backpack
-            Backpack backpack = FindFirstObjectByType<Backpack>();
-            backpack.Load(backpackItems);
+            Backpack backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
+            backpack?.Load(backpackItems);
         }
     }
 

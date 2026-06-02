@@ -64,6 +64,7 @@ public class Backpack : MonoBehaviour
 
     public void Load(List<string> itemsToLoad)
     {
+        if(itemsToLoad.Count == 0) return;
         _items.Clear();
         foreach (string item in itemsToLoad)
         {

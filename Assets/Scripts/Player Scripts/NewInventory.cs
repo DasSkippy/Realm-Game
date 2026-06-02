@@ -244,6 +244,7 @@ public class NewInventory : MonoBehaviour
         // I have crashed out
         if (activeItem && activeItem.itemName is "backpack" or "large_backpack" && !bui.isActiveAndEnabled)
         {
+            bui.backpack = activeItem.GetComponent<Backpack>();
             bui.gameObject.SetActive(true);
             bui.GenText();
         }
