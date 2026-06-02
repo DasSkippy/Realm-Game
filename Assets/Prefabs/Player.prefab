@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   myCamera: {fileID: 0}
-  walkSpeed: 5
+  walkSpeed: 4.5
   sprintSpeed: 6
   isSprinting: 0
   canSprint: 1
