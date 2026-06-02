@@ -4,6 +4,7 @@ using UnityEngine.Audio;
 public class AudioManager : MonoBehaviour
 {
     public AudioMixerGroup masterGroup;
+    public AudioMixerGroup sfxGroup;
 
     void Start()
     {
@@ -14,7 +15,8 @@ public class AudioManager : MonoBehaviour
     {
         foreach (AudioSource source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
         {
-            source.outputAudioMixerGroup = masterGroup;
+            if (source.outputAudioMixerGroup == null)
+                source.outputAudioMixerGroup = sfxGroup;
         }
     }
 }
