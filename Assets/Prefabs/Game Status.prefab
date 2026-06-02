@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9204448156757997281}
   - component: {fileID: 148458208300008287}
+  - component: {fileID: 2508547901778989600}
   m_Layer: 0
   m_Name: Game Status
   m_TagString: Untagged
@@ -44,8 +45,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 442db8cc2698b4e4b9c121d3073f40eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentItems:
-  - 
-  - 
-  - 
-  - 
+  startItems:
+  - {fileID: 516420798472021152, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+  startItemSpawn: {fileID: 0}
+  hasLoaded: 0
+  showHelp: 0
+  stopControl: 0
+  day: 0
+  prefabs:
+  - {fileID: 7694665465538564645, guid: f9a7bbda82b4e3b4d8c44cafac7e6c6a, type: 3}
+  - {fileID: 8424401211070948439, guid: f57787d400387ce4a99331c220f3c795, type: 3}
+  - {fileID: 6119668934461917911, guid: 255153c1341cf4942994aaf3872685fe, type: 3}
+  - {fileID: 4628237498540202661, guid: c287b30c7d522a244aa0be70aa19f6a7, type: 3}
+  - {fileID: 3119063886382680297, guid: b6ff9a2cf6476bb43b378b3fb107a464, type: 3}
+  - {fileID: 216804285663558891, guid: 5c6327f293ae8a542a9126a5e934091e, type: 3}
+  - {fileID: 4761314869518491733, guid: ecb7eed51bfef924780e69e905415b74, type: 3}
+  - {fileID: 6409305663967991459, guid: 13012e69d6a6b0b4d8f328bba7a65624, type: 3}
+  - {fileID: 8812293400240307603, guid: 004dd804705fb71409e2e41feee93bc7, type: 3}
+  - {fileID: 4748945639380299050, guid: 1ca01e14e6b4d4b4c96e303486f8b910, type: 3}
+  - {fileID: 1635009213616362911, guid: e59e3c21600ef9142a950e335a818b81, type: 3}
+  - {fileID: 7789153376897233415, guid: aeb8e20c8e86bac4cbbadd574108d85d, type: 3}
+  - {fileID: 9194279779972074425, guid: 451beb33410858c4d86bf8bfd093f58c, type: 3}
+  returnItems: []
+  blueprints: []
+  backpackItems: []
+--- !u!114 &2508547901778989600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207705229094295441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58f455446496d7244878f86a96729f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentDimensionIndex: 0
+  prefabs: []

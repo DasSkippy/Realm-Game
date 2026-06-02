@@ -18,6 +18,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     public List<Crystal> crystals = new List<Crystal>();
     private NewInventory inventory;
     private GameManager gameManager; 
+    private PortalDoor portalDoor;
 
     public Crystal activeCrystal = null;
     public bool loaded = false;
@@ -26,18 +27,20 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
     {
         inventory = FindFirstObjectByType<NewInventory>();
         gameManager = FindFirstObjectByType<GameManager>();
+        portalDoor = GetComponent<PortalDoor>();
     }
 
     public virtual void OnInteract(InteractContextParameters p)
     {
+        Debug.Log("HELLLOOO!!");
         if (!loaded)
         {
-            LoadAnalyzer(inventory.activeItem.itemName);
+            LoadAnalyzer(inventory.activeItem?.itemName);
         }
         else if (loaded && !inventory.IsFull())
         {
-            inventory.AddItem(activeCrystal.crystalName);
-            EmptyAnalyzer();
+            //inventory.AddItem(activeCrystal.crystalName);
+            portalDoor.StartAnim();
         }
         else if (loaded && inventory.IsFull())
         {
@@ -55,6 +58,7 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
                 loaded = true;
                 inventory.RemoveItem();
                 activeCrystal = crystal;
+                portalDoor.StartAnim();
                 return;
             }
         }
@@ -70,17 +74,19 @@ public class CrystalAnalyzer : MonoBehaviour, IInteractable
                 crystal.crystalObj.SetActive(true);
                 loaded = true;
                 activeCrystal = crystal;
+                portalDoor.LoadSave();
                 return;
             }
         }
     }
 
-    private void EmptyAnalyzer()
+    public void EmptyAnalyzer()
     {
         foreach (Crystal crystal in crystals)
         {
             if (crystal.crystalName == activeCrystal.crystalName)
             {
+                inventory.AddItem(activeCrystal.crystalName);
                 crystal.crystalObj.SetActive(false);
                 loaded = false;
                 activeCrystal = null;

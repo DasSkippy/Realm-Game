@@ -51,6 +51,7 @@ public class GameStatus : MonoBehaviour
     private Vector3 playerPos = new Vector3(-2, 1, 40.3f);
     private Quaternion playerRot;
     private Transform player;
+    private Vector3 playerSpawn = new Vector3(-21.6f, 1.1f, 58);
 
     //Quota
     private Dictionary<string, int> maxQuotaGS = new Dictionary<string, int>();
@@ -222,8 +223,8 @@ public class GameStatus : MonoBehaviour
     private void SavePlayer()
     {
         player = GameObject.Find("Player").transform;
-        playerPos = player.position;
-        playerRot = player.rotation;
+        playerPos = playerSpawn;
+        playerRot = Quaternion.Euler(new Vector3(0, 180, 0));
     }
 
     private void SaveQuota()

@@ -40,9 +40,9 @@ public class CreeperController : EnemyController
     // Update is called once per frame
     void FixedUpdate()
     {
-        print(_state);
+        //print(_state);
         _facingDot = Vector3.Dot(player.transform.forward, transform.forward);
-        print(_facingDot);
+        //print(_facingDot);
         switch (_state)
         {
             case CreeperState.HIDING:
