@@ -77,8 +77,11 @@ public class SmartQuotaMachine : MonoBehaviour, IInteractable
         {
             if (quota.Key == gameManager.FormalizeText(itemName))
             {
-                curQuota[quota.Key]++;
-                inventory.RemoveItem();
+                if (curQuota[quota.Key] < quota.Value)
+                {
+                    curQuota[quota.Key]++;
+                    inventory.RemoveItem();
+                }
             }
         }
         SetDisplay();

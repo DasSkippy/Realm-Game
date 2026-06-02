@@ -4,6 +4,12 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public GameObject optionsUI, mainUI;
+
+    private void Start()
+    {
+        Time.timeScale = 1.0f;
+    }
+    
     public void Play()
     {
         SceneManager.LoadScene("Lab");
