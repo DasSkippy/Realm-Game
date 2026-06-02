@@ -15,44 +15,14 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_GUID: 1f6549425e6f4514da4a6dafb3325893
   m_SerializeEntries:
-  - m_GUID: 01015941102f29f448a02aba524b138d
-    m_Address: French (fr)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0c66953d4aa23e64abaac2f7c4df5a5c
-    m_Address: Japanese (ja)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1d8b7180f6ed0644a946b16ac9145e30
-    m_Address: Chinese (Simplified) (zh-Hans)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3793c5da1a998ac49a49528f22ec8e97
     m_Address: English (en)
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9152c6600491d9d4992d04c435a99c60
-    m_Address: German (de)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dabad58f4d003ae4abc17331e9dd2321
     m_Address: Spanish (es)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f00fe80d952dc1149b48ac1c44148a79
-    m_Address: Italian (it)
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale

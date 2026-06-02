@@ -12,9 +12,11 @@ public class OptionsUI : MonoBehaviour
     public CameraController cameraController;
     public TMP_Dropdown dropdown;
 
+
     IEnumerator Start()
     {
         yield return LocalizationSettings.InitializationOperation;
+
 
         dropdown.ClearOptions();
 
@@ -29,6 +31,12 @@ public class OptionsUI : MonoBehaviour
 
         dropdown.onValueChanged.AddListener(ChangeLanguage);
     }
+    private void Awake()
+    {
+        audioManager = FindFirstObjectByType<AudioManager>();
+        cameraController = FindFirstObjectByType<CameraController>();
+
+    }
 
     void ChangeLanguage(int index)
     {
@@ -39,7 +47,11 @@ public class OptionsUI : MonoBehaviour
     private void Update()
     {
         audioManager.masterGroup.audioMixer.SetFloat("MasterVolume", volSlider.value);
-        cameraController.sensX = sensXSlider.value;
-        cameraController.sensY = sensYSlider.value;
+        if(cameraController != null)
+        {
+            cameraController.sensX = sensXSlider.value;
+            cameraController.sensY = sensYSlider.value;
+
+        }
     }
 }

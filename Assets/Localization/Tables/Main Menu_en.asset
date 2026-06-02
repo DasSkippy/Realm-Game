@@ -78,6 +78,14 @@ MonoBehaviour:
     m_Localized: Help
     m_Metadata:
       m_Items: []
+  - m_Id: 883549671088128
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 883716369506304
+    m_Localized: Quit Game
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

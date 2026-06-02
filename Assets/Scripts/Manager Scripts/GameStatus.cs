@@ -153,8 +153,8 @@ public class GameStatus : MonoBehaviour
             timerBehavior.currentSecond = curSecond;
 
             //Backpack
-            Backpack backpack = FindFirstObjectByType<Backpack>();
-            backpack.Load(backpackItems);
+            Backpack backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
+            backpack?.Load(backpackItems);
         }
     }
 
