@@ -9214,7 +9214,6 @@ MonoBehaviour:
   unlockedRecipes: []
   currentItems: []
   hammer: {fileID: 3346082188412723564}
-  correctItems: 0
   craftedItemLoc: {fileID: 1439716434}
   craftingHolders:
   - {fileID: 303814849}

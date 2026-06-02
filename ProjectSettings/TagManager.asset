@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Item
   - Monster
+  - Water
   layers:
   - Default
   - TransparentFX

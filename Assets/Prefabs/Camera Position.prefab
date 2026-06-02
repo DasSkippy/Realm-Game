@@ -3406,7 +3406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37dcaaabed8b64e2ea538679aeafb6a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSize: 5
+  maxSize: 8
   source: {fileID: 0}
   pickup: {fileID: 0}
   ui: {fileID: 0}

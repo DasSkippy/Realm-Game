@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
 
 [System.Serializable]
 public class Recipes
@@ -21,13 +20,12 @@ public class MaterialAmount
 
 public class CraftingStation : MonoBehaviour
 {
-    //public List<Recipes> lockedRecipes = new List<Recipes>();
     public List<Recipes> unlockedRecipes = new List<Recipes>();
     public List<PickupItem> currentItems = new List<PickupItem>();
+
     private Recipes itemToCraft;
 
     public GameObject hammer;
-    public int correctItems;
     public Transform craftedItemLoc;
 
     public List<NewCraftingItemHolders> craftingHolders = new List<NewCraftingItemHolders>();
@@ -36,29 +34,32 @@ public class CraftingStation : MonoBehaviour
 
     private void Start()
     {
-        unlockedRecipes = GameStatus.Instance.blueprints;
+        if (GameStatus.Instance != null)
+            unlockedRecipes = GameStatus.Instance.blueprints;
     }
 
     private void Update()
     {
-        if(unlockedRecipes.Count > 0)
-            blueprint.SetActive(true);
+        if (blueprint != null)
+            blueprint.SetActive(unlockedRecipes.Count > 0);
     }
 
     public void CheckCraft()
     {
-        List<PickupItem> itemsToCheck = new List<PickupItem>(currentItems);
+        itemToCraft = null;
+        RemovePrompt();
+
         foreach (Recipes recipe in unlockedRecipes)
         {
-            correctItems = 0;
+            List<PickupItem> itemsToCheck = new List<PickupItem>(currentItems);
+            int correctItems = 0;
+
             if (recipe.requiredMaterials.Count != itemsToCheck.Count)
-            {
-                RemovePrompt();
                 continue;
-            }
-            for(int i = 0; i < recipe.requiredMaterials.Count; i++)
+
+            for (int i = 0; i < recipe.requiredMaterials.Count; i++)
             {
-                for(int j = 0; j < itemsToCheck.Count; j++)
+                for (int j = 0; j < itemsToCheck.Count; j++)
                 {
                     if (itemsToCheck[j] == null)
                         continue;
@@ -71,39 +72,47 @@ public class CraftingStation : MonoBehaviour
                     }
                 }
             }
-            if(correctItems == recipe.requiredMaterials.Count)
+
+            if (correctItems == recipe.requiredMaterials.Count)
             {
                 itemToCraft = recipe;
                 PromptCraft();
-                break;
+                return;
             }
         }
     }
 
     private void PromptCraft()
     {
-        Debug.Log("prompt");
-        hammer.SetActive(true);
+        if (hammer != null)
+            hammer.SetActive(true);
     }
 
     private void RemovePrompt()
     {
-        Debug.Log("remove prompt");
-        hammer.SetActive(false);
+        if (hammer != null)
+            hammer.SetActive(false);
     }
 
     public void Craft()
     {
-        hammer.SetActive(false);
+        if (itemToCraft == null)
+            return;
+
+        RemovePrompt();
+
         foreach (var craftingHolder in craftingHolders)
         {
-            if(craftingHolder.currentItem != null)
+            if (craftingHolder != null && craftingHolder.currentItem != null)
             {
                 craftingHolder.UnloadAll();
             }
         }
+
         GameObject drop = Instantiate(itemToCraft.craftedItem.gameObject, craftedItemLoc);
         drop.GetComponent<PickupItem>().stored = true;
+
         currentItems.Clear();
+        itemToCraft = null;
     }
 }
