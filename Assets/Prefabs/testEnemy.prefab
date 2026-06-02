@@ -165,7 +165,7 @@ MonoBehaviour:
   - {fileID: 0}
   runSpeed: 0.5
   creepSpeed: 0.25
-  damage: 20
+  damage: 5
   attackDist: 5
   minHuntCooldown: 600
   maxHuntCooldown: 1200
