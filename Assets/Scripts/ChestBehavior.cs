@@ -13,6 +13,9 @@ public class LootEntry
 public class ChestBehavior : MonoBehaviour, IInteractable
 {
     private Animator myAnimator;
+    private AudioSource sfxSource;
+    private AudioClip treasureClip;
+    private bool opened;
     public List<LootEntry> treasureTable = new List<LootEntry>();
     public List<LootEntry> largeTreasureTable = new List<LootEntry>();
     public bool canSpawnLarge;
@@ -22,11 +25,21 @@ public class ChestBehavior : MonoBehaviour, IInteractable
     private void Start()
     {
         myAnimator = GetComponent<Animator>();
+        treasureClip = Resources.Load<AudioClip>("treasure");
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.loop = false;
+        sfxSource.spatialBlend = 0f;
     }
 
     public void OnInteract(InteractContextParameters p)
     {
         myAnimator.SetTrigger("Open");
+        if (!opened && treasureClip != null)
+        {
+            sfxSource.PlayOneShot(treasureClip);
+            opened = true;
+        }
     }
 
     public void SpawnTreasure()
