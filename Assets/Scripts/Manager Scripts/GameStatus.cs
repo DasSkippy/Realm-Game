@@ -69,6 +69,9 @@ public class GameStatus : MonoBehaviour
     //Backpack
     public List<string> backpackItems = new List<string>();
 
+    //Options
+    private float vol, sensx, sensy;
+
     private void Awake()
     {
         if(GameStatus.Instance == null && FindFirstObjectByType<CraftingStation>())
@@ -156,6 +159,14 @@ public class GameStatus : MonoBehaviour
             //Backpack
             Backpack backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
             backpack?.Load(backpackItems);
+
+            //Options
+            OptionsUI optionsUI = FindFirstObjectByType<OptionsUI>(FindObjectsInactive.Include);
+            optionsUI.sensXSlider.value = sensx;
+            optionsUI.sensYSlider.value = sensy;
+            optionsUI.volSlider.value = vol;
+            FindFirstObjectByType<CameraController>().sensX = sensx;
+            FindFirstObjectByType<CameraController>().sensY = sensy;
         }
     }
 
@@ -178,6 +189,11 @@ public class GameStatus : MonoBehaviour
 
         Backpack backpack = FindFirstObjectByType<Backpack>(FindObjectsInactive.Include);
         backpackItems = new List<string>(backpack._items);
+
+        OptionsUI optionsUI = FindFirstObjectByType<OptionsUI>(FindObjectsInactive.Include);
+        vol = optionsUI.volSlider.value;
+        sensx = optionsUI.sensXSlider.value;
+        sensy = optionsUI.sensYSlider.value;
     }
 
     public void SaveLab()

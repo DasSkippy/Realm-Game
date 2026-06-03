@@ -229,4 +229,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b447c6f27ccf62d458381a3e68e32f5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  masterGroup: {fileID: 24300002, guid: 02780bb30a887cb419126c6e88664168, type: 2}
+  masterGroup: {fileID: 24300002, guid: 06ea332dc2e37b846807cf1ce52d96d4, type: 2}
+  sfxGroup: {fileID: -5904620548520881048, guid: 06ea332dc2e37b846807cf1ce52d96d4, type: 2}

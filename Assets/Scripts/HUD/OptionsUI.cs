@@ -46,7 +46,7 @@ public class OptionsUI : MonoBehaviour
 
     private void Update()
     {
-        audioManager.masterGroup.audioMixer.SetFloat("MasterVolume", volSlider.value);
+        audioManager.sfxGroup.audioMixer.SetFloat("MasterVolume", volSlider.value);
         if(cameraController != null)
         {
             cameraController.sensX = sensXSlider.value;
@@ -54,4 +54,11 @@ public class OptionsUI : MonoBehaviour
 
         }
     }
+
+    //public void Load()
+    //{
+    //    audioManager.sfxGroup.audioMixer.SetFloat("MasterVolume", volSlider.value);
+    //    cameraController.sensX = sensXSlider.value;
+    //    cameraController.sensY = sensYSlider.value;
+    //}
 }

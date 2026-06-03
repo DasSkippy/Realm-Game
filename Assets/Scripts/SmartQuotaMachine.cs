@@ -69,6 +69,7 @@ public class SmartQuotaMachine : MonoBehaviour, IInteractable
                 totalQuota++;
             }
         }
+        CheckQuota();
     }
 
     public void LoadBin(string itemName)
@@ -85,7 +86,6 @@ public class SmartQuotaMachine : MonoBehaviour, IInteractable
             }
         }
         SetDisplay();
-        CheckQuota();
     }
 
     public virtual void OnInteract(InteractContextParameters p)
