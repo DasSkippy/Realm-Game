@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System;
 using TMPro;
@@ -72,6 +73,10 @@ public class GameStatus : MonoBehaviour
     //Options
     private float vol, sensx, sensy;
 
+    //Scene transition audio
+    private AudioSource transitionSource;
+    private AudioClip transitionClip;
+
     private void Awake()
     {
         if(GameStatus.Instance == null && FindFirstObjectByType<CraftingStation>())
@@ -99,6 +104,24 @@ public class GameStatus : MonoBehaviour
         }
 
         FindFirstObjectByType<TutorialManager>()?.StartTutorial();
+
+        transitionClip = Resources.Load<AudioClip>("scene_transition");
+        transitionSource = gameObject.AddComponent<AudioSource>();
+        transitionSource.playOnAwake = false;
+        transitionSource.loop = false;
+        transitionSource.spatialBlend = 0f;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (transitionClip != null)
+            transitionSource.PlayOneShot(transitionClip);
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     private void Update()
