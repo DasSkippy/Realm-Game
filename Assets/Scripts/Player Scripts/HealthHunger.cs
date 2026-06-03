@@ -28,6 +28,10 @@ public class HealthHunger : MonoBehaviour
 
     private GameManager gameManager;
 
+    private AudioSource dmgSource;
+    private AudioClip dmgClip;
+    private int previousHealth;
+
     private void Start()
     {
         playerController = FindFirstObjectByType<PlayerController>();
@@ -38,6 +42,12 @@ public class HealthHunger : MonoBehaviour
         ableToSprint = true;
         barColor = bar.color;
         gameManager = FindFirstObjectByType<GameManager>();
+        previousHealth = health;
+        dmgClip = Resources.Load<AudioClip>("player_damage");
+        dmgSource = gameObject.AddComponent<AudioSource>();
+        dmgSource.playOnAwake = false;
+        dmgSource.loop = false;
+        dmgSource.spatialBlend = 0f;
     }
 
     private void Update()
@@ -108,6 +118,10 @@ public class HealthHunger : MonoBehaviour
             barColor.a = 1f;
             bar.color = barColor;
         }
+
+        if (health < previousHealth && dmgClip != null)
+            dmgSource.PlayOneShot(dmgClip);
+        previousHealth = health;
 
     }
 
