@@ -9,6 +9,7 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         InvokeRepeating(nameof(RouteAudio), 0f, 1f);
+        sfxGroup.audioMixer.SetFloat("MasterVolume", FindFirstObjectByType<OptionsUI>(FindObjectsInactive.Include).volSlider.value);
     }
 
     void RouteAudio()
