@@ -86,6 +86,10 @@ MonoBehaviour:
     m_Localized: Quit Game
     m_Metadata:
       m_Items: []
+  - m_Id: 1850228030922752
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -88,6 +88,10 @@ MonoBehaviour:
       Salir Del Juego'
     m_Metadata:
       m_Items: []
+  - m_Id: 1850228030922752
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

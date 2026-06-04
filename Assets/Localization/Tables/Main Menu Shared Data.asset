@@ -83,6 +83,10 @@ MonoBehaviour:
     m_Key: quit_button
     m_Metadata:
       m_Items: []
+  - m_Id: 1850228030922752
+    m_Key: credits
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
