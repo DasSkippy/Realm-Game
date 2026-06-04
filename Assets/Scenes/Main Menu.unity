@@ -1145,6 +1145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   masterGroup: {fileID: 24300002, guid: 02780bb30a887cb419126c6e88664168, type: 2}
+  sfxGroup: {fileID: -5904620548520881048, guid: 06ea332dc2e37b846807cf1ce52d96d4, type: 2}
 --- !u!4 &394770223
 Transform:
   m_ObjectHideFlags: 0
