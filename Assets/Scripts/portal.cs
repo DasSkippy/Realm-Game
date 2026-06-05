@@ -20,6 +20,7 @@ public class portal : MonoBehaviour
 
     IEnumerator DelayedLoad(string scene)
     {
+        GameStatus.Instance.PlayTransitionSound();
         yield return null; // wait 1 frame
         SceneManager.LoadScene(scene);
     }

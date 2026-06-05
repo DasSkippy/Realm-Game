@@ -106,20 +106,16 @@ public class GameStatus : MonoBehaviour
         FindFirstObjectByType<TutorialManager>()?.StartTutorial();
 
         transitionClip = Resources.Load<AudioClip>("scene_transition");
-        transitionSource = gameObject.GetComponent<AudioSource>();
-
-        //SceneManager.sceneLoaded += OnSceneLoaded;
+        transitionSource = gameObject.AddComponent<AudioSource>();
+        transitionSource.playOnAwake = false;
+        transitionSource.loop = false;
+        transitionSource.spatialBlend = 0f;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    public void PlayTransitionSound()
     {
-        if (transitionClip != null)
+        if (transitionClip != null && transitionSource != null)
             transitionSource.PlayOneShot(transitionClip);
-    }
-
-    private void OnDestroy()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     private void Update()

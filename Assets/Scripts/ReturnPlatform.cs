@@ -24,6 +24,7 @@ public class ReturnPlatform : MonoBehaviour, IInteractable
 
     IEnumerator DelayedLoad()
     {
+        GameStatus.Instance.PlayTransitionSound();
         yield return null; // wait 1 frame
         SceneManager.LoadScene("Lab");
     }
