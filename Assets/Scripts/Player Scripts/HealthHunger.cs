@@ -31,6 +31,7 @@ public class HealthHunger : MonoBehaviour
     private AudioSource dmgSource;
     private AudioClip dmgClip;
     private int previousHealth;
+    private bool dmgReady;
 
     private void Start()
     {
@@ -119,9 +120,10 @@ public class HealthHunger : MonoBehaviour
             bar.color = barColor;
         }
 
-        if (health < previousHealth && dmgClip != null)
+        if (dmgReady && health < previousHealth && dmgClip != null)
             dmgSource.PlayOneShot(dmgClip);
         previousHealth = health;
+        dmgReady = true;
 
     }
 
