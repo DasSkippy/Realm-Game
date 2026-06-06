@@ -733,15 +733,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1328897383562407627, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7.0000005
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1328897383562407627, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
       propertyPath: m_LocalScale.y
-      value: 7.0000005
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1328897383562407627, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
       propertyPath: m_LocalScale.z
-      value: 7.0000005
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1328897383562407627, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
       propertyPath: m_LocalPosition.x
@@ -793,11 +793,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
---- !u!1 &154907225 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1328897383562048235, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
-  m_PrefabInstance: {fileID: 154907224}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &165446232 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 304418710458897339, guid: a3ddd8921788a30409025f5e9faf8a56, type: 3}
@@ -1217,6 +1212,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5986494818450672631, guid: 66e410d7436f1ac44bb77e93ee974c75, type: 3}
   m_PrefabInstance: {fileID: 1000774405}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &346480366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 346480367}
+  m_Layer: 0
+  m_Name: Bush (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &346480367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 346480366}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -36.24, y: -4.66, z: 36.07}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2024227931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &366157529 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5863714500529443066, guid: 52f25d9766573854e8694e08f071ff4c, type: 3}
@@ -1402,11 +1428,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
---- !u!1 &373668770 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1328897383562048235, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
-  m_PrefabInstance: {fileID: 373668769}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &380990027
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1680,6 +1701,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5407059886852743212, guid: 74350b3ecf92c8b448e1148cb6311261, type: 3}
   m_PrefabInstance: {fileID: 1595650428}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &424789414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 424789415}
+  m_Layer: 0
+  m_Name: Bush
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &424789415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424789414}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.21, y: -2.745, z: 2.582}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2024227931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &437925548 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6058239335416139923, guid: f384fe810f0b7384a8343541c36319fc, type: 3}
@@ -2842,11 +2894,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
---- !u!1 &680613401 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1328897383562048235, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
-  m_PrefabInstance: {fileID: 680613400}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &692057054
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2999,6 +3046,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7d02d6dfa429b8419df37af4410e245, type: 3}
+--- !u!1 &718321414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 718321415}
+  m_Layer: 0
+  m_Name: Bush (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &718321415
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718321414}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 17.49, y: -2.011, z: 22.08}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2024227931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &719832966
 GameObject:
   m_ObjectHideFlags: 0
@@ -3704,6 +3782,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3771857762035133975, guid: 60d8d250eac955c4396ee6239f8be878, type: 3}
   m_PrefabInstance: {fileID: 2126472184}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &923166332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 923166333}
+  m_Layer: 0
+  m_Name: Bush (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &923166333
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923166332}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.83, y: -4.66, z: 39.93}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2024227931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &927145797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3717,37 +3826,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1341827003}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
-      propertyPath: source
-      value: 
-      objectReference: {fileID: 1219664208}
-    - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
-      propertyPath: maxHuntCooldown
-      value: 1200
-      objectReference: {fileID: 0}
-    - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
-      propertyPath: minHuntCooldown
-      value: 600
+      propertyPath: runSpeed
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
       propertyPath: bushes.Array.size
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
       propertyPath: 'bushes.Array.data[0]'
       value: 
-      objectReference: {fileID: 154907225}
+      objectReference: {fileID: 424789414}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
       propertyPath: 'bushes.Array.data[1]'
       value: 
-      objectReference: {fileID: 373668770}
+      objectReference: {fileID: 718321414}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
       propertyPath: 'bushes.Array.data[2]'
       value: 
-      objectReference: {fileID: 1949172060}
+      objectReference: {fileID: 923166332}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
       propertyPath: 'bushes.Array.data[3]'
       value: 
-      objectReference: {fileID: 680613401}
+      objectReference: {fileID: 346480366}
     - target: {fileID: 7570510533301804766, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
       propertyPath: 'bushes.Array.data[4]'
       value: 
@@ -3803,10 +3904,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8400114864986230453, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1219664208}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
 --- !u!1 &943710422
 GameObject:
@@ -5413,108 +5511,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 514421939046714621, guid: 2ec0baf179bd18448a8527e3ac6c9195, type: 3}
   m_PrefabInstance: {fileID: 1485239231}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1219664207 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8400114864986230453, guid: 4cd53f34cd9414c19b4cf97f9412d84d, type: 3}
-  m_PrefabInstance: {fileID: 927145797}
-  m_PrefabAsset: {fileID: 0}
---- !u!82 &1219664208
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1219664207}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 70bdc8316bdac446995bc729bdd9edb0, type: 3}
-  m_Resource: {fileID: 8300000, guid: 70bdc8316bdac446995bc729bdd9edb0, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 0.48
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1235680185
 GameObject:
   m_ObjectHideFlags: 0
@@ -7804,11 +7800,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
---- !u!1 &1949172060 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1328897383562048235, guid: 698bb5b43ca394a47958a6ddc23afe30, type: 3}
-  m_PrefabInstance: {fileID: 1949172059}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1958502904
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8233,6 +8224,41 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7d02d6dfa429b8419df37af4410e245, type: 3}
+--- !u!1 &2024227930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2024227931}
+  m_Layer: 0
+  m_Name: BushTransforms
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2024227931
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024227930}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 37.26292, y: 28.339325, z: -74.89716}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 424789415}
+  - {fileID: 718321415}
+  - {fileID: 923166333}
+  - {fileID: 346480367}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2028950969 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 689794847834531883, guid: 86cd19f8f5a10fe46a6e6fde408be585, type: 3}
@@ -8781,3 +8807,4 @@ SceneRoots:
   - {fileID: 927145797}
   - {fileID: 1958502904}
   - {fileID: 270784531}
+  - {fileID: 2024227931}
