@@ -63,7 +63,7 @@ public class CreeperController : EnemyController
     {
         GameObject bush = GetClosestBush();
         transform.LookAt(player.transform);
-        if ((bush.transform.position - transform.position).sqrMagnitude > 5)
+        if ((bush.transform.position - transform.position).sqrMagnitude > 1)
         {
             transform.position = Vector3.MoveTowards(
                 transform.position, 
